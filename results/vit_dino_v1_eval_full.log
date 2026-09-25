@@ -1,0 +1,342 @@
+Using device: cuda
+Arch: vit_dino  |  layers=['l1', 'l10', 'l2', 'l3', 'l4', 'l5', 'l6', 'l7', 'l8', 'l9']  |  projected=False
+ID (imagenet): N=1000, L=10, D=384
+Layers: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]  K=10
+
+Encoding imagenet train set (ID)...
+
+imagenetd_background (n=3145)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   103.8111   0.858
+  cross_var_mu             2.3135     2.3357   0.545
+  gp_var                   0.3061     0.3115   0.632
+  neighbor_cons            0.5570     0.5858   0.592
+
+imagenetd_material (n=573)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   108.6149   0.918
+  cross_var_mu             2.3135     2.7489   0.662
+  gp_var                   0.3061     0.3182   0.716
+  neighbor_cons            0.5570     0.6171   0.714
+
+imagenetd_texture (n=498)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   115.7058   0.947
+  cross_var_mu             2.3135     3.2857   0.742
+  gp_var                   0.3061     0.3356   0.805
+  neighbor_cons            0.5570     0.6179   0.719
+
+imagenetc_brightness_s1 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   123.7723   0.993
+  cross_var_mu             2.3135     0.2064   0.000
+  gp_var                   0.3061     0.2889   0.189
+  neighbor_cons            0.5570     0.7441   0.996
+
+imagenetc_brightness_s3 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   121.6162   0.992
+  cross_var_mu             2.3135     0.1938   0.000
+  gp_var                   0.3061     0.2892   0.202
+  neighbor_cons            0.5570     0.7380   0.994
+
+imagenetc_brightness_s5 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   119.5063   0.990
+  cross_var_mu             2.3135     0.1835   0.000
+  gp_var                   0.3061     0.2896   0.218
+  neighbor_cons            0.5570     0.7361   0.994
+
+imagenetc_contrast_s1 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   123.0966   0.993
+  cross_var_mu             2.3135     0.2048   0.000
+  gp_var                   0.3061     0.2886   0.176
+  neighbor_cons            0.5570     0.7430   0.995
+
+imagenetc_contrast_s3 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   121.5993   0.992
+  cross_var_mu             2.3135     0.2006   0.000
+  gp_var                   0.3061     0.2886   0.175
+  neighbor_cons            0.5570     0.7399   0.995
+
+imagenetc_contrast_s5 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   119.6726   0.991
+  cross_var_mu             2.3135     0.1989   0.000
+  gp_var                   0.3061     0.2887   0.181
+  neighbor_cons            0.5570     0.7436   0.996
+
+imagenetc_defocus_blur_s1 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   128.9742   0.996
+  cross_var_mu             2.3135     0.2370   0.000
+  gp_var                   0.3061     0.2887   0.178
+  neighbor_cons            0.5570     0.7690   0.999
+
+imagenetc_defocus_blur_s3 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   125.8737   0.995
+  cross_var_mu             2.3135     0.2291   0.000
+  gp_var                   0.3061     0.2886   0.177
+  neighbor_cons            0.5570     0.7773   0.999
+
+imagenetc_defocus_blur_s5 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   122.9315   0.993
+  cross_var_mu             2.3135     0.2240   0.000
+  gp_var                   0.3061     0.2888   0.182
+  neighbor_cons            0.5570     0.7785   0.999
+
+imagenetc_elastic_transform_s1 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   125.5305   0.994
+  cross_var_mu             2.3135     0.2195   0.000
+  gp_var                   0.3061     0.2888   0.184
+  neighbor_cons            0.5570     0.7490   0.996
+
+imagenetc_elastic_transform_s3 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   126.4502   0.995
+  cross_var_mu             2.3135     0.2239   0.000
+  gp_var                   0.3061     0.2889   0.189
+  neighbor_cons            0.5570     0.7500   0.997
+
+imagenetc_elastic_transform_s5 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   126.8215   0.995
+  cross_var_mu             2.3135     0.2237   0.000
+  gp_var                   0.3061     0.2890   0.194
+  neighbor_cons            0.5570     0.7454   0.996
+
+imagenetc_fog_s1 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   125.7447   0.994
+  cross_var_mu             2.3135     0.2234   0.000
+  gp_var                   0.3061     0.2889   0.190
+  neighbor_cons            0.5570     0.7459   0.996
+
+imagenetc_fog_s3 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   125.8852   0.994
+  cross_var_mu             2.3135     0.2281   0.000
+  gp_var                   0.3061     0.2890   0.193
+  neighbor_cons            0.5570     0.7463   0.997
+
+imagenetc_fog_s5 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   124.8131   0.994
+  cross_var_mu             2.3135     0.2185   0.000
+  gp_var                   0.3061     0.2890   0.194
+  neighbor_cons            0.5570     0.7469   0.997
+
+imagenetc_frost_s1 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   120.7415   0.992
+  cross_var_mu             2.3135     0.1943   0.000
+  gp_var                   0.3061     0.2892   0.201
+  neighbor_cons            0.5570     0.7457   0.996
+
+imagenetc_frost_s3 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   118.2004   0.990
+  cross_var_mu             2.3135     0.1858   0.000
+  gp_var                   0.3061     0.2895   0.213
+  neighbor_cons            0.5570     0.7485   0.997
+
+imagenetc_frost_s5 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   117.9509   0.990
+  cross_var_mu             2.3135     0.1855   0.000
+  gp_var                   0.3061     0.2895   0.213
+  neighbor_cons            0.5570     0.7495   0.997
+
+imagenetc_gaussian_noise_s1 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   126.4585   0.995
+  cross_var_mu             2.3135     0.2109   0.000
+  gp_var                   0.3061     0.2893   0.205
+  neighbor_cons            0.5570     0.7764   0.999
+
+imagenetc_gaussian_noise_s3 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   127.5761   0.996
+  cross_var_mu             2.3135     0.2224   0.000
+  gp_var                   0.3061     0.2898   0.228
+  neighbor_cons            0.5570     0.7814   0.999
+
+imagenetc_gaussian_noise_s5 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   125.0872   0.995
+  cross_var_mu             2.3135     0.2109   0.000
+  gp_var                   0.3061     0.2905   0.256
+  neighbor_cons            0.5570     0.7753   0.999
+
+imagenetc_glass_blur_s1 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   126.2209   0.995
+  cross_var_mu             2.3135     0.2262   0.000
+  gp_var                   0.3061     0.2887   0.178
+  neighbor_cons            0.5570     0.7537   0.997
+
+imagenetc_glass_blur_s3 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   126.0952   0.995
+  cross_var_mu             2.3135     0.2257   0.000
+  gp_var                   0.3061     0.2888   0.185
+  neighbor_cons            0.5570     0.7521   0.997
+
+imagenetc_glass_blur_s5 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   126.5140   0.995
+  cross_var_mu             2.3135     0.2215   0.000
+  gp_var                   0.3061     0.2888   0.185
+  neighbor_cons            0.5570     0.7720   0.999
+
+imagenetc_impulse_noise_s1 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   128.2558   0.996
+  cross_var_mu             2.3135     0.2217   0.000
+  gp_var                   0.3061     0.2893   0.208
+  neighbor_cons            0.5570     0.7736   0.999
+
+imagenetc_impulse_noise_s3 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   128.9457   0.997
+  cross_var_mu             2.3135     0.2281   0.000
+  gp_var                   0.3061     0.2899   0.232
+  neighbor_cons            0.5570     0.7765   0.999
+
+imagenetc_impulse_noise_s5 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   125.7001   0.995
+  cross_var_mu             2.3135     0.2149   0.000
+  gp_var                   0.3061     0.2906   0.259
+  neighbor_cons            0.5570     0.7771   0.999
+
+imagenetc_jpeg_compression_s1 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   124.8703   0.994
+  cross_var_mu             2.3135     0.2108   0.000
+  gp_var                   0.3061     0.2887   0.178
+  neighbor_cons            0.5570     0.7509   0.997
+
+imagenetc_jpeg_compression_s3 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   124.6763   0.994
+  cross_var_mu             2.3135     0.2106   0.000
+  gp_var                   0.3061     0.2886   0.174
+  neighbor_cons            0.5570     0.7519   0.997
+
+imagenetc_jpeg_compression_s5 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   123.4826   0.994
+  cross_var_mu             2.3135     0.2114   0.000
+  gp_var                   0.3061     0.2885   0.169
+  neighbor_cons            0.5570     0.7527   0.997
+
+imagenetc_motion_blur_s1 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   127.0407   0.995
+  cross_var_mu             2.3135     0.2383   0.000
+  gp_var                   0.3061     0.2888   0.185
+  neighbor_cons            0.5570     0.7551   0.997
+
+imagenetc_motion_blur_s3 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   125.5235   0.995
+  cross_var_mu             2.3135     0.2418   0.000
+  gp_var                   0.3061     0.2888   0.185
+  neighbor_cons            0.5570     0.7557   0.998
+
+imagenetc_motion_blur_s5 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   123.6610   0.994
+  cross_var_mu             2.3135     0.2345   0.000
+  gp_var                   0.3061     0.2889   0.187
+  neighbor_cons            0.5570     0.7573   0.998
+
+imagenetc_pixelate_s1 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   123.6753   0.994
+  cross_var_mu             2.3135     0.2030   0.000
+  gp_var                   0.3061     0.2885   0.170
+  neighbor_cons            0.5570     0.7427   0.995
+
+imagenetc_pixelate_s3 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   124.0573   0.994
+  cross_var_mu             2.3135     0.2083   0.000
+  gp_var                   0.3061     0.2883   0.162
+  neighbor_cons            0.5570     0.7385   0.995
+
+imagenetc_pixelate_s5 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   125.0061   0.995
+  cross_var_mu             2.3135     0.2238   0.000
+  gp_var                   0.3061     0.2883   0.161
+  neighbor_cons            0.5570     0.7353   0.993
+
+imagenetc_shot_noise_s1 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   126.0292   0.995
+  cross_var_mu             2.3135     0.2084   0.000
+  gp_var                   0.3061     0.2892   0.202
+  neighbor_cons            0.5570     0.7754   0.999
+
+imagenetc_shot_noise_s3 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   127.1055   0.996
+  cross_var_mu             2.3135     0.2199   0.000
+  gp_var                   0.3061     0.2897   0.222
+  neighbor_cons            0.5570     0.7834   0.999
+
+imagenetc_shot_noise_s5 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   125.2789   0.995
+  cross_var_mu             2.3135     0.2119   0.000
+  gp_var                   0.3061     0.2903   0.247
+  neighbor_cons            0.5570     0.7755   0.999
+
+imagenetc_snow_s1 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   121.6074   0.993
+  cross_var_mu             2.3135     0.1961   0.000
+  gp_var                   0.3061     0.2889   0.188
+  neighbor_cons            0.5570     0.7364   0.995
+
+imagenetc_snow_s3 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   121.2993   0.992
+  cross_var_mu             2.3135     0.1970   0.000
+  gp_var                   0.3061     0.2891   0.197
+  neighbor_cons            0.5570     0.7320   0.994
+
+imagenetc_snow_s5 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   119.8507   0.991
+  cross_var_mu             2.3135     0.1928   0.000
+  gp_var                   0.3061     0.2896   0.219
+  neighbor_cons            0.5570     0.7400   0.996
+
+imagenetc_zoom_blur_s1 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   126.8913   0.995
+  cross_var_mu             2.3135     0.2326   0.000
+  gp_var                   0.3061     0.2886   0.174
+  neighbor_cons            0.5570     0.7513   0.997
+
+imagenetc_zoom_blur_s3 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   125.9455   0.995
+  cross_var_mu             2.3135     0.2277   0.000
+  gp_var                   0.3061     0.2885   0.172
+  neighbor_cons            0.5570     0.7501   0.997
+
+imagenetc_zoom_blur_s5 (n=50000)
+  Signal                  ID mean   OOD mean     AUC
+  kl                      93.4851   125.5750   0.995
+  cross_var_mu             2.3135     0.2267   0.000
+  gp_var                   0.3061     0.2885   0.172
+  neighbor_cons            0.5570     0.7503   0.997

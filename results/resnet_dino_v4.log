@@ -1,0 +1,1127 @@
+Using device: cuda
+Arch: resnet_dino  |  layers=['l1', 'l2', 'l3', 'l4']  |  target_dim=256
+Loaded train (ID): N=1000, L=4, D=256
+Loaded test (visalign): N=200, ID=100, OOD=100
+Encoder: attention (heads=4, layers=2)
+Epoch    1/1000 | loss=    5003.2 | kl_w=0.000 | R²_train=0.000 | R²_test=-0.097
+Epoch    2/1000 | loss=    4927.6 | kl_w=0.000 | R²_train=0.000 | R²_test=-0.097
+Epoch    3/1000 | loss=    4832.7 | kl_w=0.001 | R²_train=-0.000 | R²_test=-0.097
+Epoch    4/1000 | loss=    4764.6 | kl_w=0.001 | R²_train=-0.000 | R²_test=-0.097
+Epoch    5/1000 | loss=    4685.0 | kl_w=0.002 | R²_train=-0.000 | R²_test=-0.097
+Epoch    6/1000 | loss=    4607.5 | kl_w=0.002 | R²_train=-0.000 | R²_test=-0.097
+Epoch    7/1000 | loss=    4539.5 | kl_w=0.002 | R²_train=-0.000 | R²_test=-0.097
+Epoch    8/1000 | loss=    4460.3 | kl_w=0.003 | R²_train=-0.000 | R²_test=-0.097
+Epoch    9/1000 | loss=    4386.6 | kl_w=0.003 | R²_train=-0.000 | R²_test=-0.097
+Epoch   10/1000 | loss=    4264.3 | kl_w=0.004 | R²_train=0.000 | R²_test=-0.097
+  [step   159] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[0.825, 0.834, 0.817, 0.777] | gp_outputscale=[0.719, 0.719, 0.719, 0.724] | noise(mean/layer)=[0.161, 0.161, 0.161, 0.161]
+Epoch   11/1000 | loss=    4012.4 | kl_w=0.004 | R²_train=-0.000 | R²_test=-0.098
+Epoch   12/1000 | loss=    3727.5 | kl_w=0.004 | R²_train=-0.001 | R²_test=-0.098
+Epoch   13/1000 | loss=    3514.4 | kl_w=0.005 | R²_train=-0.000 | R²_test=-0.098
+Epoch   14/1000 | loss=    3295.0 | kl_w=0.005 | R²_train=-0.000 | R²_test=-0.097
+Epoch   15/1000 | loss=    3119.3 | kl_w=0.006 | R²_train=0.000 | R²_test=-0.099
+Epoch   16/1000 | loss=    2918.9 | kl_w=0.006 | R²_train=-0.000 | R²_test=-0.098
+Epoch   17/1000 | loss=    2754.8 | kl_w=0.006 | R²_train=-0.000 | R²_test=-0.099
+Epoch   18/1000 | loss=    2611.8 | kl_w=0.007 | R²_train=-0.000 | R²_test=-0.098
+Epoch   19/1000 | loss=    2526.3 | kl_w=0.007 | R²_train=0.000 | R²_test=-0.098
+Epoch   20/1000 | loss=    2427.3 | kl_w=0.008 | R²_train=-0.000 | R²_test=-0.097
+  [step   319] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[0.961, 0.938, 1.012, 0.958] | gp_outputscale=[0.696, 0.689, 0.682, 0.680] | noise(mean/layer)=[0.164, 0.167, 0.170, 0.170]
+Epoch   21/1000 | loss=    2376.9 | kl_w=0.008 | R²_train=-0.000 | R²_test=-0.097
+Epoch   22/1000 | loss=    2325.7 | kl_w=0.008 | R²_train=-0.000 | R²_test=-0.098
+Epoch   23/1000 | loss=    2277.1 | kl_w=0.009 | R²_train=-0.000 | R²_test=-0.097
+Epoch   24/1000 | loss=    2264.1 | kl_w=0.009 | R²_train=-0.000 | R²_test=-0.097
+Epoch   25/1000 | loss=    2228.3 | kl_w=0.010 | R²_train=-0.000 | R²_test=-0.097
+Epoch   26/1000 | loss=    2219.5 | kl_w=0.010 | R²_train=-0.000 | R²_test=-0.098
+Epoch   27/1000 | loss=    2207.4 | kl_w=0.010 | R²_train=-0.000 | R²_test=-0.097
+Epoch   28/1000 | loss=    2205.5 | kl_w=0.011 | R²_train=-0.000 | R²_test=-0.098
+Epoch   29/1000 | loss=    2197.3 | kl_w=0.011 | R²_train=-0.000 | R²_test=-0.097
+Epoch   30/1000 | loss=    2178.3 | kl_w=0.012 | R²_train=-0.000 | R²_test=-0.098
+  [step   479] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[0.995, 1.011, 1.075, 1.011] | gp_outputscale=[0.692, 0.684, 0.679, 0.675] | noise(mean/layer)=[0.163, 0.169, 0.176, 0.177]
+Epoch   31/1000 | loss=    2181.5 | kl_w=0.012 | R²_train=-0.000 | R²_test=-0.098
+Epoch   32/1000 | loss=    2168.2 | kl_w=0.012 | R²_train=-0.000 | R²_test=-0.097
+Epoch   33/1000 | loss=    2157.7 | kl_w=0.013 | R²_train=-0.000 | R²_test=-0.097
+Epoch   34/1000 | loss=    2153.4 | kl_w=0.013 | R²_train=-0.000 | R²_test=-0.098
+Epoch   35/1000 | loss=    2150.2 | kl_w=0.014 | R²_train=-0.000 | R²_test=-0.098
+Epoch   36/1000 | loss=    2138.7 | kl_w=0.014 | R²_train=-0.000 | R²_test=-0.098
+Epoch   37/1000 | loss=    2135.3 | kl_w=0.014 | R²_train=-0.000 | R²_test=-0.097
+Epoch   38/1000 | loss=    2127.2 | kl_w=0.015 | R²_train=-0.000 | R²_test=-0.098
+Epoch   39/1000 | loss=    2112.6 | kl_w=0.015 | R²_train=-0.000 | R²_test=-0.097
+Epoch   40/1000 | loss=    2112.0 | kl_w=0.016 | R²_train=-0.000 | R²_test=-0.099
+  [step   639] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[1.016, 1.033, 1.101, 1.031] | gp_outputscale=[0.690, 0.682, 0.677, 0.672] | noise(mean/layer)=[0.160, 0.169, 0.183, 0.183]
+Epoch   41/1000 | loss=    2106.3 | kl_w=0.016 | R²_train=-0.000 | R²_test=-0.098
+Epoch   42/1000 | loss=    2100.3 | kl_w=0.016 | R²_train=-0.000 | R²_test=-0.097
+Epoch   43/1000 | loss=    2098.7 | kl_w=0.017 | R²_train=-0.000 | R²_test=-0.097
+Epoch   44/1000 | loss=    2093.0 | kl_w=0.017 | R²_train=-0.000 | R²_test=-0.098
+Epoch   45/1000 | loss=    2089.6 | kl_w=0.018 | R²_train=-0.000 | R²_test=-0.096
+Epoch   46/1000 | loss=    2090.1 | kl_w=0.018 | R²_train=-0.000 | R²_test=-0.098
+Epoch   47/1000 | loss=    2076.5 | kl_w=0.018 | R²_train=-0.000 | R²_test=-0.098
+Epoch   48/1000 | loss=    2073.0 | kl_w=0.019 | R²_train=-0.000 | R²_test=-0.098
+Epoch   49/1000 | loss=    2064.1 | kl_w=0.019 | R²_train=-0.000 | R²_test=-0.097
+Epoch   50/1000 | loss=    2051.7 | kl_w=0.020 | R²_train=-0.000 | R²_test=-0.098
+  [step   799] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[1.037, 1.058, 1.126, 1.047] | gp_outputscale=[0.688, 0.680, 0.675, 0.670] | noise(mean/layer)=[0.157, 0.170, 0.189, 0.190]
+Epoch   51/1000 | loss=    2050.4 | kl_w=0.020 | R²_train=-0.000 | R²_test=-0.098
+Epoch   52/1000 | loss=    2053.8 | kl_w=0.020 | R²_train=-0.000 | R²_test=-0.097
+Epoch   53/1000 | loss=    2050.7 | kl_w=0.021 | R²_train=-0.000 | R²_test=-0.098
+Epoch   54/1000 | loss=    2043.0 | kl_w=0.021 | R²_train=-0.000 | R²_test=-0.097
+Epoch   55/1000 | loss=    2040.4 | kl_w=0.022 | R²_train=-0.000 | R²_test=-0.097
+Epoch   56/1000 | loss=    2037.0 | kl_w=0.022 | R²_train=-0.000 | R²_test=-0.099
+Epoch   57/1000 | loss=    2032.1 | kl_w=0.022 | R²_train=-0.000 | R²_test=-0.096
+Epoch   58/1000 | loss=    2028.7 | kl_w=0.023 | R²_train=-0.000 | R²_test=-0.099
+Epoch   59/1000 | loss=    2015.9 | kl_w=0.023 | R²_train=-0.000 | R²_test=-0.096
+Epoch   60/1000 | loss=    2019.1 | kl_w=0.024 | R²_train=-0.001 | R²_test=-0.098
+  [step   959] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[1.063, 1.090, 1.154, 1.065] | gp_outputscale=[0.686, 0.678, 0.673, 0.668] | noise(mean/layer)=[0.154, 0.170, 0.196, 0.196]
+Epoch   61/1000 | loss=    2009.7 | kl_w=0.024 | R²_train=-0.000 | R²_test=-0.100
+Epoch   62/1000 | loss=    2003.6 | kl_w=0.024 | R²_train=-0.000 | R²_test=-0.097
+Epoch   63/1000 | loss=    1998.2 | kl_w=0.025 | R²_train=-0.000 | R²_test=-0.098
+Epoch   64/1000 | loss=    1992.1 | kl_w=0.025 | R²_train=-0.000 | R²_test=-0.099
+Epoch   65/1000 | loss=    1997.5 | kl_w=0.026 | R²_train=-0.000 | R²_test=-0.098
+Epoch   66/1000 | loss=    1988.2 | kl_w=0.026 | R²_train=-0.000 | R²_test=-0.098
+Epoch   67/1000 | loss=    1981.4 | kl_w=0.026 | R²_train=-0.001 | R²_test=-0.099
+Epoch   68/1000 | loss=    1972.3 | kl_w=0.027 | R²_train=-0.000 | R²_test=-0.096
+Epoch   69/1000 | loss=    1972.6 | kl_w=0.027 | R²_train=-0.000 | R²_test=-0.095
+Epoch   70/1000 | loss=    1971.5 | kl_w=0.028 | R²_train=-0.001 | R²_test=-0.100
+  [step  1119] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[1.100, 1.132, 1.187, 1.089] | gp_outputscale=[0.682, 0.675, 0.671, 0.665] | noise(mean/layer)=[0.149, 0.169, 0.202, 0.202]
+Epoch   71/1000 | loss=    1961.6 | kl_w=0.028 | R²_train=-0.000 | R²_test=-0.094
+Epoch   72/1000 | loss=    1948.8 | kl_w=0.028 | R²_train=-0.001 | R²_test=-0.100
+Epoch   73/1000 | loss=    1943.9 | kl_w=0.029 | R²_train=-0.000 | R²_test=-0.097
+Epoch   74/1000 | loss=    1950.0 | kl_w=0.029 | R²_train=-0.001 | R²_test=-0.099
+Epoch   75/1000 | loss=    1944.6 | kl_w=0.030 | R²_train=-0.000 | R²_test=-0.098
+Epoch   76/1000 | loss=    1932.8 | kl_w=0.030 | R²_train=-0.001 | R²_test=-0.099
+Epoch   77/1000 | loss=    1927.4 | kl_w=0.030 | R²_train=-0.001 | R²_test=-0.096
+Epoch   78/1000 | loss=    1922.0 | kl_w=0.031 | R²_train=-0.001 | R²_test=-0.101
+Epoch   79/1000 | loss=    1919.9 | kl_w=0.031 | R²_train=-0.001 | R²_test=-0.099
+Epoch   80/1000 | loss=    1915.7 | kl_w=0.032 | R²_train=-0.001 | R²_test=-0.096
+  [step  1279] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[1.147, 1.185, 1.221, 1.120] | gp_outputscale=[0.679, 0.672, 0.669, 0.661] | noise(mean/layer)=[0.144, 0.168, 0.207, 0.208]
+Epoch   81/1000 | loss=    1907.9 | kl_w=0.032 | R²_train=-0.001 | R²_test=-0.100
+Epoch   82/1000 | loss=    1900.2 | kl_w=0.032 | R²_train=-0.001 | R²_test=-0.098
+Epoch   83/1000 | loss=    1895.6 | kl_w=0.033 | R²_train=-0.001 | R²_test=-0.098
+Epoch   84/1000 | loss=    1889.3 | kl_w=0.033 | R²_train=-0.001 | R²_test=-0.100
+Epoch   85/1000 | loss=    1886.5 | kl_w=0.034 | R²_train=-0.000 | R²_test=-0.097
+Epoch   86/1000 | loss=    1877.2 | kl_w=0.034 | R²_train=-0.000 | R²_test=-0.099
+Epoch   87/1000 | loss=    1872.0 | kl_w=0.034 | R²_train=-0.000 | R²_test=-0.098
+Epoch   88/1000 | loss=    1870.1 | kl_w=0.035 | R²_train=-0.001 | R²_test=-0.097
+Epoch   89/1000 | loss=    1865.2 | kl_w=0.035 | R²_train=-0.001 | R²_test=-0.099
+Epoch   90/1000 | loss=    1862.6 | kl_w=0.036 | R²_train=-0.000 | R²_test=-0.096
+  [step  1439] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[1.195, 1.239, 1.252, 1.154] | gp_outputscale=[0.675, 0.668, 0.667, 0.657] | noise(mean/layer)=[0.138, 0.167, 0.213, 0.214]
+Epoch   91/1000 | loss=    1860.0 | kl_w=0.036 | R²_train=-0.001 | R²_test=-0.099
+Epoch   92/1000 | loss=    1860.6 | kl_w=0.036 | R²_train=-0.001 | R²_test=-0.098
+Epoch   93/1000 | loss=    1848.8 | kl_w=0.037 | R²_train=-0.000 | R²_test=-0.096
+Epoch   94/1000 | loss=    1842.6 | kl_w=0.037 | R²_train=-0.000 | R²_test=-0.100
+Epoch   95/1000 | loss=    1838.6 | kl_w=0.038 | R²_train=-0.001 | R²_test=-0.098
+Epoch   96/1000 | loss=    1834.4 | kl_w=0.038 | R²_train=-0.000 | R²_test=-0.099
+Epoch   97/1000 | loss=    1833.4 | kl_w=0.038 | R²_train=-0.001 | R²_test=-0.095
+Epoch   98/1000 | loss=    1832.2 | kl_w=0.039 | R²_train=-0.001 | R²_test=-0.099
+Epoch   99/1000 | loss=    1827.9 | kl_w=0.039 | R²_train=-0.001 | R²_test=-0.096
+Epoch  100/1000 | loss=    1820.2 | kl_w=0.040 | R²_train=-0.000 | R²_test=-0.097
+  [step  1599] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[1.240, 1.286, 1.282, 1.187] | gp_outputscale=[0.672, 0.666, 0.665, 0.654] | noise(mean/layer)=[0.132, 0.165, 0.218, 0.219]
+Epoch  101/1000 | loss=    1812.7 | kl_w=0.040 | R²_train=-0.000 | R²_test=-0.099
+Epoch  102/1000 | loss=    1815.1 | kl_w=0.040 | R²_train=-0.001 | R²_test=-0.098
+Epoch  103/1000 | loss=    1816.5 | kl_w=0.041 | R²_train=-0.000 | R²_test=-0.098
+Epoch  104/1000 | loss=    1807.4 | kl_w=0.041 | R²_train=-0.000 | R²_test=-0.100
+Epoch  105/1000 | loss=    1803.5 | kl_w=0.042 | R²_train=-0.001 | R²_test=-0.096
+Epoch  106/1000 | loss=    1795.1 | kl_w=0.042 | R²_train=-0.000 | R²_test=-0.098
+Epoch  107/1000 | loss=    1794.2 | kl_w=0.042 | R²_train=-0.000 | R²_test=-0.096
+Epoch  108/1000 | loss=    1794.8 | kl_w=0.043 | R²_train=-0.000 | R²_test=-0.097
+Epoch  109/1000 | loss=    1789.7 | kl_w=0.043 | R²_train=-0.000 | R²_test=-0.099
+Epoch  110/1000 | loss=    1777.6 | kl_w=0.044 | R²_train=-0.001 | R²_test=-0.098
+  [step  1759] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[1.287, 1.329, 1.312, 1.222] | gp_outputscale=[0.668, 0.663, 0.663, 0.650] | noise(mean/layer)=[0.126, 0.162, 0.223, 0.224]
+Epoch  111/1000 | loss=    1780.8 | kl_w=0.044 | R²_train=-0.000 | R²_test=-0.096
+Epoch  112/1000 | loss=    1774.9 | kl_w=0.044 | R²_train=-0.000 | R²_test=-0.099
+Epoch  113/1000 | loss=    1775.0 | kl_w=0.045 | R²_train=-0.000 | R²_test=-0.099
+Epoch  114/1000 | loss=    1767.2 | kl_w=0.045 | R²_train=-0.000 | R²_test=-0.097
+Epoch  115/1000 | loss=    1770.4 | kl_w=0.046 | R²_train=-0.001 | R²_test=-0.100
+Epoch  116/1000 | loss=    1762.7 | kl_w=0.046 | R²_train=-0.000 | R²_test=-0.095
+Epoch  117/1000 | loss=    1755.1 | kl_w=0.046 | R²_train=-0.000 | R²_test=-0.099
+Epoch  118/1000 | loss=    1757.4 | kl_w=0.047 | R²_train=-0.000 | R²_test=-0.097
+Epoch  119/1000 | loss=    1751.7 | kl_w=0.047 | R²_train=-0.000 | R²_test=-0.097
+Epoch  120/1000 | loss=    1750.5 | kl_w=0.048 | R²_train=-0.000 | R²_test=-0.099
+  [step  1919] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[1.340, 1.373, 1.343, 1.259] | gp_outputscale=[0.664, 0.660, 0.661, 0.645] | noise(mean/layer)=[0.119, 0.160, 0.227, 0.228]
+Epoch  121/1000 | loss=    1749.8 | kl_w=0.048 | R²_train=-0.000 | R²_test=-0.097
+Epoch  122/1000 | loss=    1752.7 | kl_w=0.048 | R²_train=-0.000 | R²_test=-0.099
+Epoch  123/1000 | loss=    1739.7 | kl_w=0.049 | R²_train=-0.000 | R²_test=-0.098
+Epoch  124/1000 | loss=    1733.3 | kl_w=0.049 | R²_train=-0.000 | R²_test=-0.096
+Epoch  125/1000 | loss=    1737.8 | kl_w=0.050 | R²_train=-0.000 | R²_test=-0.099
+Epoch  126/1000 | loss=    1731.8 | kl_w=0.050 | R²_train=-0.000 | R²_test=-0.098
+Epoch  127/1000 | loss=    1732.1 | kl_w=0.050 | R²_train=-0.000 | R²_test=-0.097
+Epoch  128/1000 | loss=    1724.0 | kl_w=0.051 | R²_train=-0.000 | R²_test=-0.097
+Epoch  129/1000 | loss=    1723.8 | kl_w=0.051 | R²_train=-0.000 | R²_test=-0.097
+Epoch  130/1000 | loss=    1721.4 | kl_w=0.052 | R²_train=-0.000 | R²_test=-0.098
+  [step  2079] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[1.398, 1.417, 1.375, 1.300] | gp_outputscale=[0.659, 0.657, 0.658, 0.640] | noise(mean/layer)=[0.113, 0.157, 0.232, 0.232]
+Epoch  131/1000 | loss=    1711.9 | kl_w=0.052 | R²_train=-0.000 | R²_test=-0.099
+Epoch  132/1000 | loss=    1713.6 | kl_w=0.052 | R²_train=-0.000 | R²_test=-0.095
+Epoch  133/1000 | loss=    1711.3 | kl_w=0.053 | R²_train=-0.001 | R²_test=-0.102
+Epoch  134/1000 | loss=    1708.1 | kl_w=0.053 | R²_train=-0.000 | R²_test=-0.095
+Epoch  135/1000 | loss=    1702.9 | kl_w=0.054 | R²_train=-0.000 | R²_test=-0.098
+Epoch  136/1000 | loss=    1704.3 | kl_w=0.054 | R²_train=-0.000 | R²_test=-0.100
+Epoch  137/1000 | loss=    1697.8 | kl_w=0.054 | R²_train=-0.000 | R²_test=-0.097
+Epoch  138/1000 | loss=    1698.6 | kl_w=0.055 | R²_train=-0.000 | R²_test=-0.098
+Epoch  139/1000 | loss=    1697.5 | kl_w=0.055 | R²_train=-0.000 | R²_test=-0.098
+Epoch  140/1000 | loss=    1695.2 | kl_w=0.056 | R²_train=-0.001 | R²_test=-0.097
+  [step  2239] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[1.463, 1.464, 1.408, 1.345] | gp_outputscale=[0.653, 0.654, 0.656, 0.635] | noise(mean/layer)=[0.108, 0.155, 0.236, 0.237]
+Epoch  141/1000 | loss=    1683.9 | kl_w=0.056 | R²_train=-0.000 | R²_test=-0.097
+Epoch  142/1000 | loss=    1684.5 | kl_w=0.056 | R²_train=-0.000 | R²_test=-0.098
+Epoch  143/1000 | loss=    1679.3 | kl_w=0.057 | R²_train=-0.000 | R²_test=-0.098
+Epoch  144/1000 | loss=    1679.5 | kl_w=0.057 | R²_train=-0.000 | R²_test=-0.099
+Epoch  145/1000 | loss=    1668.1 | kl_w=0.058 | R²_train=-0.000 | R²_test=-0.096
+Epoch  146/1000 | loss=    1677.4 | kl_w=0.058 | R²_train=-0.000 | R²_test=-0.099
+Epoch  147/1000 | loss=    1669.1 | kl_w=0.058 | R²_train=-0.000 | R²_test=-0.097
+Epoch  148/1000 | loss=    1666.8 | kl_w=0.059 | R²_train=-0.000 | R²_test=-0.097
+Epoch  149/1000 | loss=    1662.5 | kl_w=0.059 | R²_train=-0.000 | R²_test=-0.099
+Epoch  150/1000 | loss=    1663.4 | kl_w=0.060 | R²_train=-0.000 | R²_test=-0.098
+  [step  2399] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[1.533, 1.514, 1.442, 1.393] | gp_outputscale=[0.646, 0.650, 0.653, 0.629] | noise(mean/layer)=[0.103, 0.153, 0.240, 0.240]
+Epoch  151/1000 | loss=    1651.7 | kl_w=0.060 | R²_train=-0.000 | R²_test=-0.098
+Epoch  152/1000 | loss=    1652.5 | kl_w=0.060 | R²_train=-0.000 | R²_test=-0.098
+Epoch  153/1000 | loss=    1652.3 | kl_w=0.061 | R²_train=-0.000 | R²_test=-0.097
+Epoch  154/1000 | loss=    1654.6 | kl_w=0.061 | R²_train=-0.000 | R²_test=-0.099
+Epoch  155/1000 | loss=    1647.4 | kl_w=0.062 | R²_train=-0.000 | R²_test=-0.097
+Epoch  156/1000 | loss=    1637.5 | kl_w=0.062 | R²_train=-0.000 | R²_test=-0.098
+Epoch  157/1000 | loss=    1636.7 | kl_w=0.062 | R²_train=-0.000 | R²_test=-0.097
+Epoch  158/1000 | loss=    1643.4 | kl_w=0.063 | R²_train=-0.000 | R²_test=-0.098
+Epoch  159/1000 | loss=    1636.2 | kl_w=0.063 | R²_train=-0.000 | R²_test=-0.098
+Epoch  160/1000 | loss=    1635.4 | kl_w=0.064 | R²_train=-0.000 | R²_test=-0.097
+  [step  2559] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[1.610, 1.567, 1.477, 1.446] | gp_outputscale=[0.639, 0.646, 0.650, 0.622] | noise(mean/layer)=[0.098, 0.151, 0.243, 0.244]
+Epoch  161/1000 | loss=    1629.3 | kl_w=0.064 | R²_train=-0.000 | R²_test=-0.099
+Epoch  162/1000 | loss=    1625.7 | kl_w=0.064 | R²_train=-0.000 | R²_test=-0.097
+Epoch  163/1000 | loss=    1622.4 | kl_w=0.065 | R²_train=-0.000 | R²_test=-0.098
+Epoch  164/1000 | loss=    1622.0 | kl_w=0.065 | R²_train=-0.000 | R²_test=-0.098
+Epoch  165/1000 | loss=    1618.9 | kl_w=0.066 | R²_train=-0.001 | R²_test=-0.099
+Epoch  166/1000 | loss=    1618.4 | kl_w=0.066 | R²_train=-0.000 | R²_test=-0.098
+Epoch  167/1000 | loss=    1614.0 | kl_w=0.066 | R²_train=-0.000 | R²_test=-0.099
+Epoch  168/1000 | loss=    1617.0 | kl_w=0.067 | R²_train=-0.000 | R²_test=-0.098
+Epoch  169/1000 | loss=    1607.6 | kl_w=0.067 | R²_train=-0.000 | R²_test=-0.097
+Epoch  170/1000 | loss=    1609.8 | kl_w=0.068 | R²_train=-0.000 | R²_test=-0.097
+  [step  2719] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[1.692, 1.623, 1.514, 1.501] | gp_outputscale=[0.631, 0.642, 0.648, 0.615] | noise(mean/layer)=[0.094, 0.150, 0.247, 0.247]
+Epoch  171/1000 | loss=    1603.6 | kl_w=0.068 | R²_train=-0.000 | R²_test=-0.098
+Epoch  172/1000 | loss=    1608.6 | kl_w=0.068 | R²_train=-0.000 | R²_test=-0.097
+Epoch  173/1000 | loss=    1603.5 | kl_w=0.069 | R²_train=-0.000 | R²_test=-0.098
+Epoch  174/1000 | loss=    1589.8 | kl_w=0.069 | R²_train=-0.000 | R²_test=-0.096
+Epoch  175/1000 | loss=    1592.8 | kl_w=0.070 | R²_train=-0.000 | R²_test=-0.100
+Epoch  176/1000 | loss=    1593.2 | kl_w=0.070 | R²_train=-0.000 | R²_test=-0.095
+Epoch  177/1000 | loss=    1589.5 | kl_w=0.070 | R²_train=-0.000 | R²_test=-0.098
+Epoch  178/1000 | loss=    1588.2 | kl_w=0.071 | R²_train=0.000 | R²_test=-0.097
+Epoch  179/1000 | loss=    1584.8 | kl_w=0.071 | R²_train=0.000 | R²_test=-0.098
+Epoch  180/1000 | loss=    1580.1 | kl_w=0.072 | R²_train=0.000 | R²_test=-0.097
+  [step  2879] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[1.779, 1.681, 1.551, 1.559] | gp_outputscale=[0.622, 0.638, 0.645, 0.608] | noise(mean/layer)=[0.090, 0.148, 0.250, 0.250]
+Epoch  181/1000 | loss=    1582.1 | kl_w=0.072 | R²_train=-0.000 | R²_test=-0.098
+Epoch  182/1000 | loss=    1576.7 | kl_w=0.072 | R²_train=-0.000 | R²_test=-0.097
+Epoch  183/1000 | loss=    1577.5 | kl_w=0.073 | R²_train=0.000 | R²_test=-0.098
+Epoch  184/1000 | loss=    1575.1 | kl_w=0.073 | R²_train=0.000 | R²_test=-0.098
+Epoch  185/1000 | loss=    1573.3 | kl_w=0.074 | R²_train=0.000 | R²_test=-0.096
+Epoch  186/1000 | loss=    1571.9 | kl_w=0.074 | R²_train=0.000 | R²_test=-0.097
+Epoch  187/1000 | loss=    1561.1 | kl_w=0.074 | R²_train=-0.000 | R²_test=-0.098
+Epoch  188/1000 | loss=    1564.4 | kl_w=0.075 | R²_train=-0.000 | R²_test=-0.096
+Epoch  189/1000 | loss=    1564.7 | kl_w=0.075 | R²_train=0.000 | R²_test=-0.098
+Epoch  190/1000 | loss=    1563.4 | kl_w=0.076 | R²_train=0.000 | R²_test=-0.097
+  [step  3039] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[1.871, 1.743, 1.590, 1.620] | gp_outputscale=[0.613, 0.633, 0.641, 0.600] | noise(mean/layer)=[0.087, 0.147, 0.253, 0.253]
+Epoch  191/1000 | loss=    1561.3 | kl_w=0.076 | R²_train=0.000 | R²_test=-0.099
+Epoch  192/1000 | loss=    1552.8 | kl_w=0.076 | R²_train=0.000 | R²_test=-0.097
+Epoch  193/1000 | loss=    1558.6 | kl_w=0.077 | R²_train=0.000 | R²_test=-0.097
+Epoch  194/1000 | loss=    1548.5 | kl_w=0.077 | R²_train=0.000 | R²_test=-0.096
+Epoch  195/1000 | loss=    1549.7 | kl_w=0.078 | R²_train=0.001 | R²_test=-0.096
+Epoch  196/1000 | loss=    1546.7 | kl_w=0.078 | R²_train=0.001 | R²_test=-0.097
+Epoch  197/1000 | loss=    1545.0 | kl_w=0.078 | R²_train=0.001 | R²_test=-0.097
+Epoch  198/1000 | loss=    1542.8 | kl_w=0.079 | R²_train=0.001 | R²_test=-0.096
+Epoch  199/1000 | loss=    1539.4 | kl_w=0.079 | R²_train=0.001 | R²_test=-0.097
+Epoch  200/1000 | loss=    1542.5 | kl_w=0.080 | R²_train=0.002 | R²_test=-0.095
+  [step  3199] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[1.967, 1.806, 1.629, 1.682] | gp_outputscale=[0.602, 0.628, 0.638, 0.592] | noise(mean/layer)=[0.085, 0.147, 0.256, 0.256]
+Epoch  201/1000 | loss=    1534.4 | kl_w=0.080 | R²_train=0.003 | R²_test=-0.096
+Epoch  202/1000 | loss=    1531.2 | kl_w=0.080 | R²_train=0.003 | R²_test=-0.096
+Epoch  203/1000 | loss=    1537.3 | kl_w=0.081 | R²_train=0.004 | R²_test=-0.094
+Epoch  204/1000 | loss=    1534.5 | kl_w=0.081 | R²_train=0.005 | R²_test=-0.093
+Epoch  205/1000 | loss=    1522.0 | kl_w=0.082 | R²_train=0.006 | R²_test=-0.093
+Epoch  206/1000 | loss=    1519.7 | kl_w=0.082 | R²_train=0.008 | R²_test=-0.090
+Epoch  207/1000 | loss=    1518.9 | kl_w=0.082 | R²_train=0.009 | R²_test=-0.088
+Epoch  208/1000 | loss=    1521.6 | kl_w=0.083 | R²_train=0.009 | R²_test=-0.090
+Epoch  209/1000 | loss=    1522.2 | kl_w=0.083 | R²_train=0.010 | R²_test=-0.087
+Epoch  210/1000 | loss=    1516.7 | kl_w=0.084 | R²_train=0.012 | R²_test=-0.086
+  [step  3359] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[2.068, 1.873, 1.669, 1.745] | gp_outputscale=[0.590, 0.622, 0.635, 0.583] | noise(mean/layer)=[0.083, 0.146, 0.258, 0.259]
+Epoch  211/1000 | loss=    1515.0 | kl_w=0.084 | R²_train=0.013 | R²_test=-0.085
+Epoch  212/1000 | loss=    1511.5 | kl_w=0.084 | R²_train=0.012 | R²_test=-0.085
+Epoch  213/1000 | loss=    1516.9 | kl_w=0.085 | R²_train=0.011 | R²_test=-0.087
+Epoch  214/1000 | loss=    1508.9 | kl_w=0.085 | R²_train=0.012 | R²_test=-0.087
+Epoch  215/1000 | loss=    1505.1 | kl_w=0.086 | R²_train=0.013 | R²_test=-0.086
+Epoch  216/1000 | loss=    1507.9 | kl_w=0.086 | R²_train=0.014 | R²_test=-0.086
+Epoch  217/1000 | loss=    1501.1 | kl_w=0.086 | R²_train=0.014 | R²_test=-0.086
+Epoch  218/1000 | loss=    1503.2 | kl_w=0.087 | R²_train=0.015 | R²_test=-0.083
+Epoch  219/1000 | loss=    1506.5 | kl_w=0.087 | R²_train=0.016 | R²_test=-0.085
+Epoch  220/1000 | loss=    1497.8 | kl_w=0.088 | R²_train=0.017 | R²_test=-0.083
+  [step  3519] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[2.171, 1.944, 1.712, 1.809] | gp_outputscale=[0.578, 0.617, 0.631, 0.574] | noise(mean/layer)=[0.081, 0.146, 0.261, 0.261]
+Epoch  221/1000 | loss=    1500.8 | kl_w=0.088 | R²_train=0.017 | R²_test=-0.084
+Epoch  222/1000 | loss=    1504.1 | kl_w=0.088 | R²_train=0.017 | R²_test=-0.082
+Epoch  223/1000 | loss=    1492.9 | kl_w=0.089 | R²_train=0.017 | R²_test=-0.083
+Epoch  224/1000 | loss=    1486.6 | kl_w=0.089 | R²_train=0.017 | R²_test=-0.082
+Epoch  225/1000 | loss=    1486.8 | kl_w=0.090 | R²_train=0.018 | R²_test=-0.082
+Epoch  226/1000 | loss=    1489.9 | kl_w=0.090 | R²_train=0.018 | R²_test=-0.081
+Epoch  227/1000 | loss=    1486.9 | kl_w=0.090 | R²_train=0.017 | R²_test=-0.082
+Epoch  228/1000 | loss=    1491.5 | kl_w=0.091 | R²_train=0.019 | R²_test=-0.082
+Epoch  229/1000 | loss=    1487.0 | kl_w=0.091 | R²_train=0.019 | R²_test=-0.080
+Epoch  230/1000 | loss=    1478.2 | kl_w=0.092 | R²_train=0.018 | R²_test=-0.082
+  [step  3679] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[2.278, 2.017, 1.756, 1.873] | gp_outputscale=[0.564, 0.610, 0.627, 0.565] | noise(mean/layer)=[0.080, 0.146, 0.263, 0.264]
+Epoch  231/1000 | loss=    1479.2 | kl_w=0.092 | R²_train=0.020 | R²_test=-0.080
+Epoch  232/1000 | loss=    1477.0 | kl_w=0.092 | R²_train=0.020 | R²_test=-0.081
+Epoch  233/1000 | loss=    1477.8 | kl_w=0.093 | R²_train=0.018 | R²_test=-0.080
+Epoch  234/1000 | loss=    1478.3 | kl_w=0.093 | R²_train=0.019 | R²_test=-0.082
+Epoch  235/1000 | loss=    1473.8 | kl_w=0.094 | R²_train=0.016 | R²_test=-0.083
+Epoch  236/1000 | loss=    1475.6 | kl_w=0.094 | R²_train=0.013 | R²_test=-0.085
+Epoch  237/1000 | loss=    1475.8 | kl_w=0.094 | R²_train=0.016 | R²_test=-0.087
+Epoch  238/1000 | loss=    1478.6 | kl_w=0.095 | R²_train=0.008 | R²_test=-0.091
+Epoch  239/1000 | loss=    1478.5 | kl_w=0.095 | R²_train=0.012 | R²_test=-0.090
+Epoch  240/1000 | loss=    1469.1 | kl_w=0.096 | R²_train=0.014 | R²_test=-0.089
+  [step  3839] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[2.382, 2.099, 1.802, 1.931] | gp_outputscale=[0.551, 0.603, 0.623, 0.557] | noise(mean/layer)=[0.079, 0.146, 0.265, 0.266]
+Epoch  241/1000 | loss=    1470.2 | kl_w=0.096 | R²_train=0.015 | R²_test=-0.087
+Epoch  242/1000 | loss=    1471.6 | kl_w=0.096 | R²_train=0.013 | R²_test=-0.086
+Epoch  243/1000 | loss=    1459.1 | kl_w=0.097 | R²_train=0.017 | R²_test=-0.085
+Epoch  244/1000 | loss=    1457.9 | kl_w=0.097 | R²_train=0.018 | R²_test=-0.082
+Epoch  245/1000 | loss=    1459.4 | kl_w=0.098 | R²_train=0.020 | R²_test=-0.082
+Epoch  246/1000 | loss=    1459.9 | kl_w=0.098 | R²_train=0.020 | R²_test=-0.082
+Epoch  247/1000 | loss=    1457.2 | kl_w=0.098 | R²_train=0.021 | R²_test=-0.083
+Epoch  248/1000 | loss=    1453.3 | kl_w=0.099 | R²_train=0.019 | R²_test=-0.082
+Epoch  249/1000 | loss=    1456.7 | kl_w=0.099 | R²_train=0.021 | R²_test=-0.082
+Epoch  250/1000 | loss=    1450.6 | kl_w=0.100 | R²_train=0.022 | R²_test=-0.080
+  [step  3999] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[2.492, 2.175, 1.847, 1.995] | gp_outputscale=[0.536, 0.596, 0.619, 0.547] | noise(mean/layer)=[0.078, 0.146, 0.267, 0.268]
+Epoch  251/1000 | loss=    1450.2 | kl_w=0.100 | R²_train=0.020 | R²_test=-0.081
+Epoch  252/1000 | loss=    1449.7 | kl_w=0.100 | R²_train=0.022 | R²_test=-0.080
+Epoch  253/1000 | loss=    1449.9 | kl_w=0.101 | R²_train=0.022 | R²_test=-0.079
+Epoch  254/1000 | loss=    1452.1 | kl_w=0.101 | R²_train=0.024 | R²_test=-0.079
+Epoch  255/1000 | loss=    1446.8 | kl_w=0.102 | R²_train=0.023 | R²_test=-0.079
+Epoch  256/1000 | loss=    1443.6 | kl_w=0.102 | R²_train=0.022 | R²_test=-0.081
+Epoch  257/1000 | loss=    1448.5 | kl_w=0.102 | R²_train=0.024 | R²_test=-0.077
+Epoch  258/1000 | loss=    1442.1 | kl_w=0.103 | R²_train=0.023 | R²_test=-0.080
+Epoch  259/1000 | loss=    1446.9 | kl_w=0.103 | R²_train=0.024 | R²_test=-0.079
+Epoch  260/1000 | loss=    1434.0 | kl_w=0.104 | R²_train=0.025 | R²_test=-0.077
+  [step  4159] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[2.604, 2.253, 1.892, 2.059] | gp_outputscale=[0.520, 0.589, 0.615, 0.537] | noise(mean/layer)=[0.077, 0.146, 0.269, 0.270]
+Epoch  261/1000 | loss=    1442.0 | kl_w=0.104 | R²_train=0.027 | R²_test=-0.076
+Epoch  262/1000 | loss=    1441.7 | kl_w=0.104 | R²_train=0.026 | R²_test=-0.076
+Epoch  263/1000 | loss=    1436.5 | kl_w=0.105 | R²_train=0.026 | R²_test=-0.077
+Epoch  264/1000 | loss=    1435.9 | kl_w=0.105 | R²_train=0.026 | R²_test=-0.077
+Epoch  265/1000 | loss=    1438.3 | kl_w=0.106 | R²_train=0.027 | R²_test=-0.075
+Epoch  266/1000 | loss=    1439.4 | kl_w=0.106 | R²_train=0.028 | R²_test=-0.075
+Epoch  267/1000 | loss=    1439.3 | kl_w=0.106 | R²_train=0.028 | R²_test=-0.075
+Epoch  268/1000 | loss=    1432.1 | kl_w=0.107 | R²_train=0.028 | R²_test=-0.076
+Epoch  269/1000 | loss=    1429.3 | kl_w=0.107 | R²_train=0.027 | R²_test=-0.076
+Epoch  270/1000 | loss=    1431.5 | kl_w=0.108 | R²_train=0.028 | R²_test=-0.074
+  [step  4319] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[2.718, 2.328, 1.938, 2.124] | gp_outputscale=[0.503, 0.582, 0.611, 0.528] | noise(mean/layer)=[0.076, 0.146, 0.271, 0.271]
+Epoch  271/1000 | loss=    1433.5 | kl_w=0.108 | R²_train=0.029 | R²_test=-0.074
+Epoch  272/1000 | loss=    1433.5 | kl_w=0.108 | R²_train=0.029 | R²_test=-0.073
+Epoch  273/1000 | loss=    1429.0 | kl_w=0.109 | R²_train=0.031 | R²_test=-0.072
+Epoch  274/1000 | loss=    1427.9 | kl_w=0.109 | R²_train=0.030 | R²_test=-0.072
+Epoch  275/1000 | loss=    1430.3 | kl_w=0.110 | R²_train=0.032 | R²_test=-0.071
+Epoch  276/1000 | loss=    1429.6 | kl_w=0.110 | R²_train=0.032 | R²_test=-0.072
+Epoch  277/1000 | loss=    1423.8 | kl_w=0.110 | R²_train=0.032 | R²_test=-0.070
+Epoch  278/1000 | loss=    1425.8 | kl_w=0.111 | R²_train=0.033 | R²_test=-0.071
+Epoch  279/1000 | loss=    1420.9 | kl_w=0.111 | R²_train=0.032 | R²_test=-0.070
+Epoch  280/1000 | loss=    1424.8 | kl_w=0.112 | R²_train=0.035 | R²_test=-0.068
+  [step  4479] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[2.831, 2.404, 1.985, 2.187] | gp_outputscale=[0.486, 0.574, 0.606, 0.518] | noise(mean/layer)=[0.076, 0.147, 0.273, 0.273]
+Epoch  281/1000 | loss=    1421.8 | kl_w=0.112 | R²_train=0.034 | R²_test=-0.070
+Epoch  282/1000 | loss=    1416.9 | kl_w=0.112 | R²_train=0.035 | R²_test=-0.068
+Epoch  283/1000 | loss=    1421.4 | kl_w=0.113 | R²_train=0.035 | R²_test=-0.070
+Epoch  284/1000 | loss=    1420.7 | kl_w=0.113 | R²_train=0.036 | R²_test=-0.065
+Epoch  285/1000 | loss=    1421.9 | kl_w=0.114 | R²_train=0.036 | R²_test=-0.067
+Epoch  286/1000 | loss=    1415.8 | kl_w=0.114 | R²_train=0.037 | R²_test=-0.064
+Epoch  287/1000 | loss=    1417.3 | kl_w=0.114 | R²_train=0.038 | R²_test=-0.064
+Epoch  288/1000 | loss=    1423.5 | kl_w=0.115 | R²_train=0.039 | R²_test=-0.063
+Epoch  289/1000 | loss=    1417.6 | kl_w=0.115 | R²_train=0.039 | R²_test=-0.063
+Epoch  290/1000 | loss=    1414.7 | kl_w=0.116 | R²_train=0.038 | R²_test=-0.064
+  [step  4639] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[2.946, 2.480, 2.032, 2.249] | gp_outputscale=[0.469, 0.566, 0.601, 0.508] | noise(mean/layer)=[0.076, 0.147, 0.274, 0.275]
+Epoch  291/1000 | loss=    1425.0 | kl_w=0.116 | R²_train=0.040 | R²_test=-0.062
+Epoch  292/1000 | loss=    1412.2 | kl_w=0.116 | R²_train=0.040 | R²_test=-0.062
+Epoch  293/1000 | loss=    1409.4 | kl_w=0.117 | R²_train=0.042 | R²_test=-0.061
+Epoch  294/1000 | loss=    1414.1 | kl_w=0.117 | R²_train=0.043 | R²_test=-0.058
+Epoch  295/1000 | loss=    1418.1 | kl_w=0.118 | R²_train=0.042 | R²_test=-0.060
+Epoch  296/1000 | loss=    1409.6 | kl_w=0.118 | R²_train=0.043 | R²_test=-0.060
+Epoch  297/1000 | loss=    1411.1 | kl_w=0.118 | R²_train=0.043 | R²_test=-0.058
+Epoch  298/1000 | loss=    1414.8 | kl_w=0.119 | R²_train=0.044 | R²_test=-0.056
+Epoch  299/1000 | loss=    1414.9 | kl_w=0.119 | R²_train=0.043 | R²_test=-0.058
+Epoch  300/1000 | loss=    1405.4 | kl_w=0.120 | R²_train=0.045 | R²_test=-0.055
+  [step  4799] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[3.059, 2.554, 2.081, 2.311] | gp_outputscale=[0.451, 0.557, 0.596, 0.498] | noise(mean/layer)=[0.075, 0.148, 0.276, 0.276]
+Epoch  301/1000 | loss=    1410.1 | kl_w=0.120 | R²_train=0.046 | R²_test=-0.058
+Epoch  302/1000 | loss=    1406.8 | kl_w=0.120 | R²_train=0.045 | R²_test=-0.055
+Epoch  303/1000 | loss=    1408.0 | kl_w=0.121 | R²_train=0.045 | R²_test=-0.057
+Epoch  304/1000 | loss=    1404.7 | kl_w=0.121 | R²_train=0.042 | R²_test=-0.058
+Epoch  305/1000 | loss=    1406.1 | kl_w=0.122 | R²_train=0.045 | R²_test=-0.059
+Epoch  306/1000 | loss=    1411.2 | kl_w=0.122 | R²_train=0.046 | R²_test=-0.055
+Epoch  307/1000 | loss=    1401.1 | kl_w=0.122 | R²_train=0.044 | R²_test=-0.055
+Epoch  308/1000 | loss=    1403.2 | kl_w=0.123 | R²_train=0.047 | R²_test=-0.053
+Epoch  309/1000 | loss=    1407.9 | kl_w=0.123 | R²_train=0.048 | R²_test=-0.055
+Epoch  310/1000 | loss=    1403.4 | kl_w=0.124 | R²_train=0.047 | R²_test=-0.055
+  [step  4959] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[3.171, 2.630, 2.130, 2.372] | gp_outputscale=[0.434, 0.549, 0.591, 0.488] | noise(mean/layer)=[0.075, 0.148, 0.277, 0.278]
+Epoch  311/1000 | loss=    1404.7 | kl_w=0.124 | R²_train=0.049 | R²_test=-0.052
+Epoch  312/1000 | loss=    1402.7 | kl_w=0.124 | R²_train=0.047 | R²_test=-0.055
+Epoch  313/1000 | loss=    1399.5 | kl_w=0.125 | R²_train=0.046 | R²_test=-0.060
+Epoch  314/1000 | loss=    1400.0 | kl_w=0.125 | R²_train=0.050 | R²_test=-0.052
+Epoch  315/1000 | loss=    1399.0 | kl_w=0.126 | R²_train=0.047 | R²_test=-0.056
+Epoch  316/1000 | loss=    1400.0 | kl_w=0.126 | R²_train=0.051 | R²_test=-0.053
+Epoch  317/1000 | loss=    1394.9 | kl_w=0.126 | R²_train=0.049 | R²_test=-0.052
+Epoch  318/1000 | loss=    1402.2 | kl_w=0.127 | R²_train=0.050 | R²_test=-0.054
+Epoch  319/1000 | loss=    1401.1 | kl_w=0.127 | R²_train=0.051 | R²_test=-0.051
+Epoch  320/1000 | loss=    1402.7 | kl_w=0.128 | R²_train=0.052 | R²_test=-0.048
+  [step  5119] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[3.283, 2.704, 2.179, 2.433] | gp_outputscale=[0.416, 0.540, 0.585, 0.478] | noise(mean/layer)=[0.075, 0.149, 0.279, 0.279]
+Epoch  321/1000 | loss=    1404.5 | kl_w=0.128 | R²_train=0.053 | R²_test=-0.049
+Epoch  322/1000 | loss=    1397.9 | kl_w=0.128 | R²_train=0.052 | R²_test=-0.049
+Epoch  323/1000 | loss=    1400.6 | kl_w=0.129 | R²_train=0.051 | R²_test=-0.054
+Epoch  324/1000 | loss=    1393.9 | kl_w=0.129 | R²_train=0.050 | R²_test=-0.054
+Epoch  325/1000 | loss=    1399.5 | kl_w=0.130 | R²_train=0.052 | R²_test=-0.049
+Epoch  326/1000 | loss=    1394.2 | kl_w=0.130 | R²_train=0.049 | R²_test=-0.052
+Epoch  327/1000 | loss=    1398.9 | kl_w=0.130 | R²_train=0.047 | R²_test=-0.057
+Epoch  328/1000 | loss=    1398.3 | kl_w=0.131 | R²_train=0.049 | R²_test=-0.053
+Epoch  329/1000 | loss=    1406.5 | kl_w=0.131 | R²_train=0.036 | R²_test=-0.068
+Epoch  330/1000 | loss=    1408.4 | kl_w=0.132 | R²_train=0.043 | R²_test=-0.058
+  [step  5279] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[3.391, 2.777, 2.229, 2.494] | gp_outputscale=[0.399, 0.530, 0.580, 0.468] | noise(mean/layer)=[0.075, 0.149, 0.280, 0.280]
+Epoch  331/1000 | loss=    1395.8 | kl_w=0.132 | R²_train=0.038 | R²_test=-0.068
+Epoch  332/1000 | loss=    1405.2 | kl_w=0.132 | R²_train=0.037 | R²_test=-0.067
+Epoch  333/1000 | loss=    1407.8 | kl_w=0.133 | R²_train=0.032 | R²_test=-0.077
+Epoch  334/1000 | loss=    1407.2 | kl_w=0.133 | R²_train=0.038 | R²_test=-0.065
+Epoch  335/1000 | loss=    1402.3 | kl_w=0.134 | R²_train=0.044 | R²_test=-0.055
+Epoch  336/1000 | loss=    1398.8 | kl_w=0.134 | R²_train=0.046 | R²_test=-0.056
+Epoch  337/1000 | loss=    1393.3 | kl_w=0.134 | R²_train=0.048 | R²_test=-0.054
+Epoch  338/1000 | loss=    1399.0 | kl_w=0.135 | R²_train=0.045 | R²_test=-0.060
+Epoch  339/1000 | loss=    1398.1 | kl_w=0.135 | R²_train=0.045 | R²_test=-0.058
+Epoch  340/1000 | loss=    1404.3 | kl_w=0.136 | R²_train=0.038 | R²_test=-0.068
+  [step  5439] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[3.500, 2.850, 2.282, 2.549] | gp_outputscale=[0.381, 0.521, 0.573, 0.459] | noise(mean/layer)=[0.075, 0.150, 0.281, 0.281]
+Epoch  341/1000 | loss=    1404.5 | kl_w=0.136 | R²_train=0.047 | R²_test=-0.056
+Epoch  342/1000 | loss=    1399.1 | kl_w=0.136 | R²_train=0.049 | R²_test=-0.055
+Epoch  343/1000 | loss=    1393.8 | kl_w=0.137 | R²_train=0.049 | R²_test=-0.055
+Epoch  344/1000 | loss=    1395.2 | kl_w=0.137 | R²_train=0.049 | R²_test=-0.052
+Epoch  345/1000 | loss=    1391.4 | kl_w=0.138 | R²_train=0.045 | R²_test=-0.061
+Epoch  346/1000 | loss=    1403.2 | kl_w=0.138 | R²_train=0.046 | R²_test=-0.059
+Epoch  347/1000 | loss=    1401.4 | kl_w=0.138 | R²_train=0.049 | R²_test=-0.055
+Epoch  348/1000 | loss=    1392.3 | kl_w=0.139 | R²_train=0.046 | R²_test=-0.055
+Epoch  349/1000 | loss=    1403.4 | kl_w=0.139 | R²_train=0.048 | R²_test=-0.054
+Epoch  350/1000 | loss=    1399.5 | kl_w=0.140 | R²_train=0.049 | R²_test=-0.054
+  [step  5599] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[3.607, 2.920, 2.335, 2.609] | gp_outputscale=[0.364, 0.511, 0.567, 0.449] | noise(mean/layer)=[0.075, 0.150, 0.282, 0.283]
+Epoch  351/1000 | loss=    1390.2 | kl_w=0.140 | R²_train=0.051 | R²_test=-0.050
+Epoch  352/1000 | loss=    1391.9 | kl_w=0.140 | R²_train=0.050 | R²_test=-0.053
+Epoch  353/1000 | loss=    1393.7 | kl_w=0.141 | R²_train=0.050 | R²_test=-0.053
+Epoch  354/1000 | loss=    1393.5 | kl_w=0.141 | R²_train=0.053 | R²_test=-0.051
+Epoch  355/1000 | loss=    1393.6 | kl_w=0.142 | R²_train=0.055 | R²_test=-0.050
+Epoch  356/1000 | loss=    1398.9 | kl_w=0.142 | R²_train=0.053 | R²_test=-0.048
+Epoch  357/1000 | loss=    1392.4 | kl_w=0.142 | R²_train=0.054 | R²_test=-0.048
+Epoch  358/1000 | loss=    1389.3 | kl_w=0.143 | R²_train=0.052 | R²_test=-0.054
+Epoch  359/1000 | loss=    1396.6 | kl_w=0.143 | R²_train=0.056 | R²_test=-0.047
+Epoch  360/1000 | loss=    1390.6 | kl_w=0.144 | R²_train=0.056 | R²_test=-0.050
+  [step  5759] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[3.714, 2.989, 2.386, 2.668] | gp_outputscale=[0.348, 0.502, 0.561, 0.438] | noise(mean/layer)=[0.075, 0.151, 0.283, 0.284]
+Epoch  361/1000 | loss=    1396.9 | kl_w=0.144 | R²_train=0.056 | R²_test=-0.049
+Epoch  362/1000 | loss=    1388.6 | kl_w=0.144 | R²_train=0.056 | R²_test=-0.050
+Epoch  363/1000 | loss=    1390.5 | kl_w=0.145 | R²_train=0.056 | R²_test=-0.047
+Epoch  364/1000 | loss=    1392.2 | kl_w=0.145 | R²_train=0.055 | R²_test=-0.046
+Epoch  365/1000 | loss=    1393.3 | kl_w=0.146 | R²_train=0.057 | R²_test=-0.046
+Epoch  366/1000 | loss=    1389.0 | kl_w=0.146 | R²_train=0.058 | R²_test=-0.044
+Epoch  367/1000 | loss=    1390.3 | kl_w=0.146 | R²_train=0.058 | R²_test=-0.049
+Epoch  368/1000 | loss=    1383.8 | kl_w=0.147 | R²_train=0.059 | R²_test=-0.043
+Epoch  369/1000 | loss=    1391.5 | kl_w=0.147 | R²_train=0.059 | R²_test=-0.043
+Epoch  370/1000 | loss=    1390.1 | kl_w=0.148 | R²_train=0.058 | R²_test=-0.051
+  [step  5919] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[3.821, 3.059, 2.437, 2.728] | gp_outputscale=[0.332, 0.492, 0.554, 0.428] | noise(mean/layer)=[0.075, 0.151, 0.284, 0.285]
+Epoch  371/1000 | loss=    1389.9 | kl_w=0.148 | R²_train=0.060 | R²_test=-0.047
+Epoch  372/1000 | loss=    1391.4 | kl_w=0.148 | R²_train=0.058 | R²_test=-0.047
+Epoch  373/1000 | loss=    1384.7 | kl_w=0.149 | R²_train=0.061 | R²_test=-0.042
+Epoch  374/1000 | loss=    1385.8 | kl_w=0.149 | R²_train=0.060 | R²_test=-0.046
+Epoch  375/1000 | loss=    1392.7 | kl_w=0.150 | R²_train=0.060 | R²_test=-0.043
+Epoch  376/1000 | loss=    1389.3 | kl_w=0.150 | R²_train=0.063 | R²_test=-0.040
+Epoch  377/1000 | loss=    1388.3 | kl_w=0.150 | R²_train=0.060 | R²_test=-0.044
+Epoch  378/1000 | loss=    1392.3 | kl_w=0.151 | R²_train=0.061 | R²_test=-0.048
+Epoch  379/1000 | loss=    1391.2 | kl_w=0.151 | R²_train=0.063 | R²_test=-0.041
+Epoch  380/1000 | loss=    1385.2 | kl_w=0.152 | R²_train=0.061 | R²_test=-0.041
+  [step  6079] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[3.930, 3.128, 2.489, 2.787] | gp_outputscale=[0.316, 0.482, 0.548, 0.418] | noise(mean/layer)=[0.075, 0.152, 0.285, 0.285]
+Epoch  381/1000 | loss=    1390.6 | kl_w=0.152 | R²_train=0.062 | R²_test=-0.038
+Epoch  382/1000 | loss=    1388.8 | kl_w=0.152 | R²_train=0.063 | R²_test=-0.039
+Epoch  383/1000 | loss=    1389.2 | kl_w=0.153 | R²_train=0.063 | R²_test=-0.042
+Epoch  384/1000 | loss=    1388.5 | kl_w=0.153 | R²_train=0.064 | R²_test=-0.038
+Epoch  385/1000 | loss=    1391.4 | kl_w=0.154 | R²_train=0.063 | R²_test=-0.043
+Epoch  386/1000 | loss=    1387.0 | kl_w=0.154 | R²_train=0.063 | R²_test=-0.042
+Epoch  387/1000 | loss=    1395.0 | kl_w=0.154 | R²_train=0.064 | R²_test=-0.041
+Epoch  388/1000 | loss=    1394.5 | kl_w=0.155 | R²_train=0.064 | R²_test=-0.041
+Epoch  389/1000 | loss=    1394.9 | kl_w=0.155 | R²_train=0.065 | R²_test=-0.039
+Epoch  390/1000 | loss=    1390.9 | kl_w=0.156 | R²_train=0.065 | R²_test=-0.040
+  [step  6239] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[4.036, 3.197, 2.541, 2.846] | gp_outputscale=[0.301, 0.472, 0.541, 0.408] | noise(mean/layer)=[0.075, 0.152, 0.286, 0.286]
+Epoch  391/1000 | loss=    1395.8 | kl_w=0.156 | R²_train=0.066 | R²_test=-0.040
+Epoch  392/1000 | loss=    1388.7 | kl_w=0.156 | R²_train=0.066 | R²_test=-0.038
+Epoch  393/1000 | loss=    1390.1 | kl_w=0.157 | R²_train=0.067 | R²_test=-0.040
+Epoch  394/1000 | loss=    1391.5 | kl_w=0.157 | R²_train=0.064 | R²_test=-0.043
+Epoch  395/1000 | loss=    1386.3 | kl_w=0.158 | R²_train=0.066 | R²_test=-0.040
+Epoch  396/1000 | loss=    1389.8 | kl_w=0.158 | R²_train=0.068 | R²_test=-0.038
+Epoch  397/1000 | loss=    1390.3 | kl_w=0.158 | R²_train=0.066 | R²_test=-0.039
+Epoch  398/1000 | loss=    1392.2 | kl_w=0.159 | R²_train=0.067 | R²_test=-0.040
+Epoch  399/1000 | loss=    1390.3 | kl_w=0.159 | R²_train=0.067 | R²_test=-0.044
+Epoch  400/1000 | loss=    1389.4 | kl_w=0.160 | R²_train=0.065 | R²_test=-0.043
+  [step  6399] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[4.140, 3.266, 2.595, 2.904] | gp_outputscale=[0.287, 0.462, 0.534, 0.398] | noise(mean/layer)=[0.076, 0.152, 0.287, 0.287]
+Epoch  401/1000 | loss=    1389.1 | kl_w=0.160 | R²_train=0.065 | R²_test=-0.041
+Epoch  402/1000 | loss=    1390.4 | kl_w=0.160 | R²_train=0.067 | R²_test=-0.040
+Epoch  403/1000 | loss=    1392.7 | kl_w=0.161 | R²_train=0.067 | R²_test=-0.037
+Epoch  404/1000 | loss=    1394.0 | kl_w=0.161 | R²_train=0.066 | R²_test=-0.043
+Epoch  405/1000 | loss=    1390.7 | kl_w=0.162 | R²_train=0.068 | R²_test=-0.040
+Epoch  406/1000 | loss=    1388.7 | kl_w=0.162 | R²_train=0.068 | R²_test=-0.039
+Epoch  407/1000 | loss=    1397.8 | kl_w=0.162 | R²_train=0.068 | R²_test=-0.038
+Epoch  408/1000 | loss=    1390.1 | kl_w=0.163 | R²_train=0.063 | R²_test=-0.044
+Epoch  409/1000 | loss=    1395.1 | kl_w=0.163 | R²_train=0.066 | R²_test=-0.038
+Epoch  410/1000 | loss=    1399.7 | kl_w=0.164 | R²_train=0.066 | R²_test=-0.036
+  [step  6559] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[4.244, 3.334, 2.651, 2.963] | gp_outputscale=[0.273, 0.452, 0.526, 0.388] | noise(mean/layer)=[0.076, 0.152, 0.288, 0.288]
+Epoch  411/1000 | loss=    1392.2 | kl_w=0.164 | R²_train=0.067 | R²_test=-0.040
+Epoch  412/1000 | loss=    1398.4 | kl_w=0.164 | R²_train=0.067 | R²_test=-0.036
+Epoch  413/1000 | loss=    1392.5 | kl_w=0.165 | R²_train=0.067 | R²_test=-0.037
+Epoch  414/1000 | loss=    1393.4 | kl_w=0.165 | R²_train=0.068 | R²_test=-0.034
+Epoch  415/1000 | loss=    1388.7 | kl_w=0.166 | R²_train=0.065 | R²_test=-0.036
+Epoch  416/1000 | loss=    1393.9 | kl_w=0.166 | R²_train=0.066 | R²_test=-0.040
+Epoch  417/1000 | loss=    1398.5 | kl_w=0.166 | R²_train=0.066 | R²_test=-0.039
+Epoch  418/1000 | loss=    1400.0 | kl_w=0.167 | R²_train=0.066 | R²_test=-0.039
+Epoch  419/1000 | loss=    1398.2 | kl_w=0.167 | R²_train=0.066 | R²_test=-0.038
+Epoch  420/1000 | loss=    1399.6 | kl_w=0.168 | R²_train=0.066 | R²_test=-0.041
+  [step  6719] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[4.345, 3.399, 2.711, 3.022] | gp_outputscale=[0.261, 0.442, 0.518, 0.377] | noise(mean/layer)=[0.076, 0.153, 0.289, 0.289]
+Epoch  421/1000 | loss=    1403.1 | kl_w=0.168 | R²_train=0.069 | R²_test=-0.033
+Epoch  422/1000 | loss=    1397.1 | kl_w=0.168 | R²_train=0.071 | R²_test=-0.032
+Epoch  423/1000 | loss=    1399.2 | kl_w=0.169 | R²_train=0.072 | R²_test=-0.033
+Epoch  424/1000 | loss=    1398.3 | kl_w=0.169 | R²_train=0.071 | R²_test=-0.036
+Epoch  425/1000 | loss=    1397.4 | kl_w=0.170 | R²_train=0.068 | R²_test=-0.034
+Epoch  426/1000 | loss=    1398.9 | kl_w=0.170 | R²_train=0.072 | R²_test=-0.035
+Epoch  427/1000 | loss=    1400.2 | kl_w=0.170 | R²_train=0.074 | R²_test=-0.031
+Epoch  428/1000 | loss=    1394.3 | kl_w=0.171 | R²_train=0.073 | R²_test=-0.029
+Epoch  429/1000 | loss=    1398.1 | kl_w=0.171 | R²_train=0.073 | R²_test=-0.037
+Epoch  430/1000 | loss=    1407.0 | kl_w=0.172 | R²_train=0.073 | R²_test=-0.031
+  [step  6879] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[4.446, 3.460, 2.772, 3.080] | gp_outputscale=[0.249, 0.433, 0.510, 0.367] | noise(mean/layer)=[0.076, 0.153, 0.289, 0.289]
+Epoch  431/1000 | loss=    1400.2 | kl_w=0.172 | R²_train=0.075 | R²_test=-0.031
+Epoch  432/1000 | loss=    1398.0 | kl_w=0.172 | R²_train=0.075 | R²_test=-0.031
+Epoch  433/1000 | loss=    1397.1 | kl_w=0.173 | R²_train=0.071 | R²_test=-0.033
+Epoch  434/1000 | loss=    1401.5 | kl_w=0.173 | R²_train=0.074 | R²_test=-0.031
+Epoch  435/1000 | loss=    1402.2 | kl_w=0.174 | R²_train=0.072 | R²_test=-0.029
+Epoch  436/1000 | loss=    1403.4 | kl_w=0.174 | R²_train=0.068 | R²_test=-0.035
+Epoch  437/1000 | loss=    1407.6 | kl_w=0.174 | R²_train=0.071 | R²_test=-0.031
+Epoch  438/1000 | loss=    1402.8 | kl_w=0.175 | R²_train=0.069 | R²_test=-0.037
+Epoch  439/1000 | loss=    1406.7 | kl_w=0.175 | R²_train=0.063 | R²_test=-0.045
+Epoch  440/1000 | loss=    1414.6 | kl_w=0.176 | R²_train=0.063 | R²_test=-0.044
+  [step  7039] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[4.545, 3.522, 2.840, 3.138] | gp_outputscale=[0.238, 0.424, 0.500, 0.357] | noise(mean/layer)=[0.076, 0.153, 0.290, 0.290]
+Epoch  441/1000 | loss=    1412.5 | kl_w=0.176 | R²_train=0.067 | R²_test=-0.033
+Epoch  442/1000 | loss=    1409.6 | kl_w=0.176 | R²_train=0.070 | R²_test=-0.031
+Epoch  443/1000 | loss=    1410.5 | kl_w=0.177 | R²_train=0.073 | R²_test=-0.028
+Epoch  444/1000 | loss=    1405.1 | kl_w=0.177 | R²_train=0.078 | R²_test=-0.024
+Epoch  445/1000 | loss=    1401.0 | kl_w=0.178 | R²_train=0.077 | R²_test=-0.027
+Epoch  446/1000 | loss=    1400.1 | kl_w=0.178 | R²_train=0.077 | R²_test=-0.027
+Epoch  447/1000 | loss=    1402.2 | kl_w=0.178 | R²_train=0.076 | R²_test=-0.029
+Epoch  448/1000 | loss=    1399.0 | kl_w=0.179 | R²_train=0.077 | R²_test=-0.027
+Epoch  449/1000 | loss=    1405.4 | kl_w=0.179 | R²_train=0.080 | R²_test=-0.026
+Epoch  450/1000 | loss=    1401.0 | kl_w=0.180 | R²_train=0.081 | R²_test=-0.024
+  [step  7199] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[4.639, 3.584, 2.908, 3.196] | gp_outputscale=[0.229, 0.415, 0.491, 0.348] | noise(mean/layer)=[0.076, 0.154, 0.291, 0.291]
+Epoch  451/1000 | loss=    1404.6 | kl_w=0.180 | R²_train=0.076 | R²_test=-0.030
+Epoch  452/1000 | loss=    1400.5 | kl_w=0.180 | R²_train=0.081 | R²_test=-0.027
+Epoch  453/1000 | loss=    1400.2 | kl_w=0.181 | R²_train=0.077 | R²_test=-0.030
+Epoch  454/1000 | loss=    1404.7 | kl_w=0.181 | R²_train=0.081 | R²_test=-0.026
+Epoch  455/1000 | loss=    1400.5 | kl_w=0.182 | R²_train=0.075 | R²_test=-0.025
+Epoch  456/1000 | loss=    1412.5 | kl_w=0.182 | R²_train=0.077 | R²_test=-0.025
+Epoch  457/1000 | loss=    1411.4 | kl_w=0.182 | R²_train=0.076 | R²_test=-0.030
+Epoch  458/1000 | loss=    1413.4 | kl_w=0.183 | R²_train=0.079 | R²_test=-0.035
+Epoch  459/1000 | loss=    1408.3 | kl_w=0.183 | R²_train=0.080 | R²_test=-0.035
+Epoch  460/1000 | loss=    1415.0 | kl_w=0.184 | R²_train=0.076 | R²_test=-0.035
+  [step  7359] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[4.736, 3.649, 2.974, 3.253] | gp_outputscale=[0.219, 0.406, 0.481, 0.338] | noise(mean/layer)=[0.076, 0.154, 0.291, 0.291]
+Epoch  461/1000 | loss=    1410.7 | kl_w=0.184 | R²_train=0.078 | R²_test=-0.036
+Epoch  462/1000 | loss=    1405.6 | kl_w=0.184 | R²_train=0.077 | R²_test=-0.036
+Epoch  463/1000 | loss=    1409.4 | kl_w=0.185 | R²_train=0.084 | R²_test=-0.029
+Epoch  464/1000 | loss=    1408.1 | kl_w=0.185 | R²_train=0.085 | R²_test=-0.029
+Epoch  465/1000 | loss=    1411.2 | kl_w=0.186 | R²_train=0.085 | R²_test=-0.026
+Epoch  466/1000 | loss=    1401.8 | kl_w=0.186 | R²_train=0.084 | R²_test=-0.029
+Epoch  467/1000 | loss=    1409.3 | kl_w=0.186 | R²_train=0.082 | R²_test=-0.033
+Epoch  468/1000 | loss=    1405.1 | kl_w=0.187 | R²_train=0.086 | R²_test=-0.024
+Epoch  469/1000 | loss=    1412.4 | kl_w=0.187 | R²_train=0.084 | R²_test=-0.028
+Epoch  470/1000 | loss=    1414.9 | kl_w=0.188 | R²_train=0.082 | R²_test=-0.035
+  [step  7519] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[4.832, 3.710, 3.038, 3.313] | gp_outputscale=[0.211, 0.398, 0.472, 0.328] | noise(mean/layer)=[0.076, 0.154, 0.292, 0.292]
+Epoch  471/1000 | loss=    1406.5 | kl_w=0.188 | R²_train=0.087 | R²_test=-0.027
+Epoch  472/1000 | loss=    1405.9 | kl_w=0.188 | R²_train=0.087 | R²_test=-0.027
+Epoch  473/1000 | loss=    1409.0 | kl_w=0.189 | R²_train=0.089 | R²_test=-0.026
+Epoch  474/1000 | loss=    1408.9 | kl_w=0.189 | R²_train=0.087 | R²_test=-0.026
+Epoch  475/1000 | loss=    1406.7 | kl_w=0.190 | R²_train=0.089 | R²_test=-0.023
+Epoch  476/1000 | loss=    1411.5 | kl_w=0.190 | R²_train=0.090 | R²_test=-0.025
+Epoch  477/1000 | loss=    1413.2 | kl_w=0.190 | R²_train=0.087 | R²_test=-0.023
+Epoch  478/1000 | loss=    1414.9 | kl_w=0.191 | R²_train=0.086 | R²_test=-0.020
+Epoch  479/1000 | loss=    1408.2 | kl_w=0.191 | R²_train=0.088 | R²_test=-0.017
+Epoch  480/1000 | loss=    1412.6 | kl_w=0.192 | R²_train=0.089 | R²_test=-0.017
+  [step  7679] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[4.927, 3.775, 3.099, 3.372] | gp_outputscale=[0.203, 0.390, 0.463, 0.319] | noise(mean/layer)=[0.076, 0.154, 0.292, 0.292]
+Epoch  481/1000 | loss=    1417.2 | kl_w=0.192 | R²_train=0.072 | R²_test=-0.033
+Epoch  482/1000 | loss=    1428.5 | kl_w=0.192 | R²_train=0.083 | R²_test=-0.022
+Epoch  483/1000 | loss=    1414.4 | kl_w=0.193 | R²_train=0.079 | R²_test=-0.026
+Epoch  484/1000 | loss=    1417.2 | kl_w=0.193 | R²_train=0.084 | R²_test=-0.020
+Epoch  485/1000 | loss=    1411.8 | kl_w=0.194 | R²_train=0.088 | R²_test=-0.017
+Epoch  486/1000 | loss=    1413.2 | kl_w=0.194 | R²_train=0.089 | R²_test=-0.016
+Epoch  487/1000 | loss=    1412.9 | kl_w=0.194 | R²_train=0.088 | R²_test=-0.018
+Epoch  488/1000 | loss=    1416.1 | kl_w=0.195 | R²_train=0.089 | R²_test=-0.016
+Epoch  489/1000 | loss=    1415.9 | kl_w=0.195 | R²_train=0.086 | R²_test=-0.022
+Epoch  490/1000 | loss=    1419.5 | kl_w=0.196 | R²_train=0.088 | R²_test=-0.018
+  [step  7839] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[5.020, 3.837, 3.158, 3.432] | gp_outputscale=[0.196, 0.382, 0.454, 0.310] | noise(mean/layer)=[0.077, 0.154, 0.293, 0.293]
+Epoch  491/1000 | loss=    1416.5 | kl_w=0.196 | R²_train=0.086 | R²_test=-0.019
+Epoch  492/1000 | loss=    1420.9 | kl_w=0.196 | R²_train=0.086 | R²_test=-0.021
+Epoch  493/1000 | loss=    1421.6 | kl_w=0.197 | R²_train=0.087 | R²_test=-0.016
+Epoch  494/1000 | loss=    1417.9 | kl_w=0.197 | R²_train=0.090 | R²_test=-0.016
+Epoch  495/1000 | loss=    1420.7 | kl_w=0.198 | R²_train=0.090 | R²_test=-0.018
+Epoch  496/1000 | loss=    1428.6 | kl_w=0.198 | R²_train=0.089 | R²_test=-0.016
+Epoch  497/1000 | loss=    1420.6 | kl_w=0.198 | R²_train=0.088 | R²_test=-0.020
+Epoch  498/1000 | loss=    1427.1 | kl_w=0.199 | R²_train=0.086 | R²_test=-0.021
+Epoch  499/1000 | loss=    1421.0 | kl_w=0.199 | R²_train=0.088 | R²_test=-0.018
+Epoch  500/1000 | loss=    1419.9 | kl_w=0.200 | R²_train=0.088 | R²_test=-0.023
+  [step  7999] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[5.112, 3.899, 3.218, 3.490] | gp_outputscale=[0.189, 0.374, 0.445, 0.301] | noise(mean/layer)=[0.077, 0.154, 0.293, 0.293]
+Epoch  501/1000 | loss=    1414.0 | kl_w=0.200 | R²_train=0.090 | R²_test=-0.019
+Epoch  502/1000 | loss=    1418.3 | kl_w=0.200 | R²_train=0.091 | R²_test=-0.017
+Epoch  503/1000 | loss=    1421.3 | kl_w=0.200 | R²_train=0.091 | R²_test=-0.016
+Epoch  504/1000 | loss=    1416.9 | kl_w=0.200 | R²_train=0.090 | R²_test=-0.017
+Epoch  505/1000 | loss=    1417.5 | kl_w=0.200 | R²_train=0.091 | R²_test=-0.017
+Epoch  506/1000 | loss=    1418.8 | kl_w=0.200 | R²_train=0.092 | R²_test=-0.017
+Epoch  507/1000 | loss=    1420.3 | kl_w=0.200 | R²_train=0.093 | R²_test=-0.016
+Epoch  508/1000 | loss=    1420.2 | kl_w=0.200 | R²_train=0.092 | R²_test=-0.019
+Epoch  509/1000 | loss=    1419.9 | kl_w=0.200 | R²_train=0.092 | R²_test=-0.019
+Epoch  510/1000 | loss=    1419.0 | kl_w=0.200 | R²_train=0.093 | R²_test=-0.019
+  [step  8159] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[5.200, 3.962, 3.276, 3.547] | gp_outputscale=[0.183, 0.366, 0.436, 0.292] | noise(mean/layer)=[0.077, 0.154, 0.294, 0.294]
+Epoch  511/1000 | loss=    1414.0 | kl_w=0.200 | R²_train=0.093 | R²_test=-0.019
+Epoch  512/1000 | loss=    1415.9 | kl_w=0.200 | R²_train=0.095 | R²_test=-0.015
+Epoch  513/1000 | loss=    1409.3 | kl_w=0.200 | R²_train=0.095 | R²_test=-0.017
+Epoch  514/1000 | loss=    1415.2 | kl_w=0.200 | R²_train=0.096 | R²_test=-0.017
+Epoch  515/1000 | loss=    1413.1 | kl_w=0.200 | R²_train=0.095 | R²_test=-0.016
+Epoch  516/1000 | loss=    1411.4 | kl_w=0.200 | R²_train=0.095 | R²_test=-0.015
+Epoch  517/1000 | loss=    1414.7 | kl_w=0.200 | R²_train=0.097 | R²_test=-0.015
+Epoch  518/1000 | loss=    1413.6 | kl_w=0.200 | R²_train=0.097 | R²_test=-0.013
+Epoch  519/1000 | loss=    1420.7 | kl_w=0.200 | R²_train=0.097 | R²_test=-0.011
+Epoch  520/1000 | loss=    1404.1 | kl_w=0.200 | R²_train=0.097 | R²_test=-0.011
+  [step  8319] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[5.289, 4.023, 3.332, 3.604] | gp_outputscale=[0.178, 0.359, 0.427, 0.283] | noise(mean/layer)=[0.077, 0.154, 0.294, 0.294]
+Epoch  521/1000 | loss=    1414.6 | kl_w=0.200 | R²_train=0.096 | R²_test=-0.013
+Epoch  522/1000 | loss=    1413.2 | kl_w=0.200 | R²_train=0.097 | R²_test=-0.013
+Epoch  523/1000 | loss=    1412.5 | kl_w=0.200 | R²_train=0.096 | R²_test=-0.013
+Epoch  524/1000 | loss=    1413.7 | kl_w=0.200 | R²_train=0.097 | R²_test=-0.014
+Epoch  525/1000 | loss=    1414.1 | kl_w=0.200 | R²_train=0.098 | R²_test=-0.013
+Epoch  526/1000 | loss=    1411.3 | kl_w=0.200 | R²_train=0.098 | R²_test=-0.013
+Epoch  527/1000 | loss=    1409.3 | kl_w=0.200 | R²_train=0.096 | R²_test=-0.013
+Epoch  528/1000 | loss=    1415.0 | kl_w=0.200 | R²_train=0.098 | R²_test=-0.011
+Epoch  529/1000 | loss=    1413.6 | kl_w=0.200 | R²_train=0.096 | R²_test=-0.011
+Epoch  530/1000 | loss=    1408.1 | kl_w=0.200 | R²_train=0.098 | R²_test=-0.009
+  [step  8479] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[5.379, 4.087, 3.389, 3.661] | gp_outputscale=[0.172, 0.351, 0.418, 0.275] | noise(mean/layer)=[0.077, 0.154, 0.294, 0.294]
+Epoch  531/1000 | loss=    1408.9 | kl_w=0.200 | R²_train=0.097 | R²_test=-0.013
+Epoch  532/1000 | loss=    1414.2 | kl_w=0.200 | R²_train=0.097 | R²_test=-0.012
+Epoch  533/1000 | loss=    1400.9 | kl_w=0.200 | R²_train=0.098 | R²_test=-0.010
+Epoch  534/1000 | loss=    1404.8 | kl_w=0.200 | R²_train=0.099 | R²_test=-0.011
+Epoch  535/1000 | loss=    1407.6 | kl_w=0.200 | R²_train=0.099 | R²_test=-0.011
+Epoch  536/1000 | loss=    1403.4 | kl_w=0.200 | R²_train=0.098 | R²_test=-0.011
+Epoch  537/1000 | loss=    1400.3 | kl_w=0.200 | R²_train=0.100 | R²_test=-0.008
+Epoch  538/1000 | loss=    1405.7 | kl_w=0.200 | R²_train=0.100 | R²_test=-0.009
+Epoch  539/1000 | loss=    1410.3 | kl_w=0.200 | R²_train=0.100 | R²_test=-0.009
+Epoch  540/1000 | loss=    1407.1 | kl_w=0.200 | R²_train=0.099 | R²_test=-0.009
+  [step  8639] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[5.469, 4.145, 3.445, 3.720] | gp_outputscale=[0.168, 0.344, 0.409, 0.267] | noise(mean/layer)=[0.077, 0.155, 0.295, 0.295]
+Epoch  541/1000 | loss=    1403.0 | kl_w=0.200 | R²_train=0.100 | R²_test=-0.010
+Epoch  542/1000 | loss=    1405.4 | kl_w=0.200 | R²_train=0.099 | R²_test=-0.012
+Epoch  543/1000 | loss=    1407.6 | kl_w=0.200 | R²_train=0.101 | R²_test=-0.009
+Epoch  544/1000 | loss=    1406.1 | kl_w=0.200 | R²_train=0.101 | R²_test=-0.010
+Epoch  545/1000 | loss=    1404.1 | kl_w=0.200 | R²_train=0.100 | R²_test=-0.009
+Epoch  546/1000 | loss=    1402.5 | kl_w=0.200 | R²_train=0.100 | R²_test=-0.010
+Epoch  547/1000 | loss=    1407.7 | kl_w=0.200 | R²_train=0.103 | R²_test=-0.009
+Epoch  548/1000 | loss=    1399.0 | kl_w=0.200 | R²_train=0.101 | R²_test=-0.009
+Epoch  549/1000 | loss=    1404.7 | kl_w=0.200 | R²_train=0.102 | R²_test=-0.009
+Epoch  550/1000 | loss=    1404.1 | kl_w=0.200 | R²_train=0.101 | R²_test=-0.013
+  [step  8799] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[5.557, 4.205, 3.500, 3.778] | gp_outputscale=[0.163, 0.337, 0.400, 0.259] | noise(mean/layer)=[0.077, 0.155, 0.295, 0.295]
+Epoch  551/1000 | loss=    1407.0 | kl_w=0.200 | R²_train=0.102 | R²_test=-0.009
+Epoch  552/1000 | loss=    1395.2 | kl_w=0.200 | R²_train=0.100 | R²_test=-0.010
+Epoch  553/1000 | loss=    1402.7 | kl_w=0.200 | R²_train=0.101 | R²_test=-0.012
+Epoch  554/1000 | loss=    1395.5 | kl_w=0.200 | R²_train=0.103 | R²_test=-0.011
+Epoch  555/1000 | loss=    1394.1 | kl_w=0.200 | R²_train=0.101 | R²_test=-0.009
+Epoch  556/1000 | loss=    1406.5 | kl_w=0.200 | R²_train=0.101 | R²_test=-0.012
+Epoch  557/1000 | loss=    1392.6 | kl_w=0.200 | R²_train=0.102 | R²_test=-0.010
+Epoch  558/1000 | loss=    1398.8 | kl_w=0.200 | R²_train=0.102 | R²_test=-0.011
+Epoch  559/1000 | loss=    1397.9 | kl_w=0.200 | R²_train=0.104 | R²_test=-0.008
+Epoch  560/1000 | loss=    1399.4 | kl_w=0.200 | R²_train=0.102 | R²_test=-0.011
+  [step  8959] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[5.643, 4.265, 3.554, 3.836] | gp_outputscale=[0.159, 0.330, 0.391, 0.251] | noise(mean/layer)=[0.077, 0.155, 0.295, 0.295]
+Epoch  561/1000 | loss=    1403.6 | kl_w=0.200 | R²_train=0.103 | R²_test=-0.009
+Epoch  562/1000 | loss=    1398.7 | kl_w=0.200 | R²_train=0.104 | R²_test=-0.007
+Epoch  563/1000 | loss=    1398.6 | kl_w=0.200 | R²_train=0.103 | R²_test=-0.010
+Epoch  564/1000 | loss=    1398.9 | kl_w=0.200 | R²_train=0.104 | R²_test=-0.008
+Epoch  565/1000 | loss=    1397.5 | kl_w=0.200 | R²_train=0.103 | R²_test=-0.007
+Epoch  566/1000 | loss=    1407.6 | kl_w=0.200 | R²_train=0.103 | R²_test=-0.007
+Epoch  567/1000 | loss=    1394.5 | kl_w=0.200 | R²_train=0.103 | R²_test=-0.010
+Epoch  568/1000 | loss=    1403.2 | kl_w=0.200 | R²_train=0.103 | R²_test=-0.010
+Epoch  569/1000 | loss=    1397.5 | kl_w=0.200 | R²_train=0.104 | R²_test=-0.010
+Epoch  570/1000 | loss=    1395.9 | kl_w=0.200 | R²_train=0.105 | R²_test=-0.010
+  [step  9119] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[5.727, 4.323, 3.606, 3.894] | gp_outputscale=[0.156, 0.324, 0.381, 0.243] | noise(mean/layer)=[0.077, 0.155, 0.296, 0.296]
+Epoch  571/1000 | loss=    1392.4 | kl_w=0.200 | R²_train=0.104 | R²_test=-0.011
+Epoch  572/1000 | loss=    1390.4 | kl_w=0.200 | R²_train=0.101 | R²_test=-0.013
+Epoch  573/1000 | loss=    1403.2 | kl_w=0.200 | R²_train=0.105 | R²_test=-0.010
+Epoch  574/1000 | loss=    1398.6 | kl_w=0.200 | R²_train=0.105 | R²_test=-0.010
+Epoch  575/1000 | loss=    1400.0 | kl_w=0.200 | R²_train=0.100 | R²_test=-0.013
+Epoch  576/1000 | loss=    1401.6 | kl_w=0.200 | R²_train=0.101 | R²_test=-0.010
+Epoch  577/1000 | loss=    1404.8 | kl_w=0.200 | R²_train=0.100 | R²_test=-0.008
+Epoch  578/1000 | loss=    1401.8 | kl_w=0.200 | R²_train=0.096 | R²_test=-0.011
+Epoch  579/1000 | loss=    1405.2 | kl_w=0.200 | R²_train=0.097 | R²_test=-0.011
+Epoch  580/1000 | loss=    1400.5 | kl_w=0.200 | R²_train=0.099 | R²_test=-0.012
+  [step  9279] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[5.810, 4.378, 3.659, 3.953] | gp_outputscale=[0.152, 0.317, 0.372, 0.236] | noise(mean/layer)=[0.077, 0.155, 0.296, 0.296]
+Epoch  581/1000 | loss=    1396.5 | kl_w=0.200 | R²_train=0.101 | R²_test=-0.012
+Epoch  582/1000 | loss=    1397.4 | kl_w=0.200 | R²_train=0.102 | R²_test=-0.009
+Epoch  583/1000 | loss=    1396.0 | kl_w=0.200 | R²_train=0.101 | R²_test=-0.010
+Epoch  584/1000 | loss=    1393.8 | kl_w=0.200 | R²_train=0.102 | R²_test=-0.009
+Epoch  585/1000 | loss=    1404.3 | kl_w=0.200 | R²_train=0.105 | R²_test=-0.005
+Epoch  586/1000 | loss=    1396.8 | kl_w=0.200 | R²_train=0.104 | R²_test=-0.007
+Epoch  587/1000 | loss=    1397.7 | kl_w=0.200 | R²_train=0.104 | R²_test=-0.007
+Epoch  588/1000 | loss=    1393.5 | kl_w=0.200 | R²_train=0.105 | R²_test=-0.007
+Epoch  589/1000 | loss=    1395.0 | kl_w=0.200 | R²_train=0.104 | R²_test=-0.008
+Epoch  590/1000 | loss=    1394.4 | kl_w=0.200 | R²_train=0.106 | R²_test=-0.007
+  [step  9439] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[5.893, 4.436, 3.713, 4.011] | gp_outputscale=[0.149, 0.310, 0.362, 0.229] | noise(mean/layer)=[0.077, 0.155, 0.296, 0.296]
+Epoch  591/1000 | loss=    1391.6 | kl_w=0.200 | R²_train=0.105 | R²_test=-0.006
+Epoch  592/1000 | loss=    1401.2 | kl_w=0.200 | R²_train=0.105 | R²_test=-0.007
+Epoch  593/1000 | loss=    1398.9 | kl_w=0.200 | R²_train=0.106 | R²_test=-0.006
+Epoch  594/1000 | loss=    1395.4 | kl_w=0.200 | R²_train=0.104 | R²_test=-0.008
+Epoch  595/1000 | loss=    1390.4 | kl_w=0.200 | R²_train=0.104 | R²_test=-0.009
+Epoch  596/1000 | loss=    1393.6 | kl_w=0.200 | R²_train=0.104 | R²_test=-0.007
+Epoch  597/1000 | loss=    1394.9 | kl_w=0.200 | R²_train=0.108 | R²_test=-0.004
+Epoch  598/1000 | loss=    1397.6 | kl_w=0.200 | R²_train=0.106 | R²_test=-0.006
+Epoch  599/1000 | loss=    1395.5 | kl_w=0.200 | R²_train=0.104 | R²_test=-0.008
+Epoch  600/1000 | loss=    1400.8 | kl_w=0.200 | R²_train=0.106 | R²_test=-0.008
+  [step  9599] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[5.976, 4.489, 3.763, 4.069] | gp_outputscale=[0.146, 0.305, 0.353, 0.222] | noise(mean/layer)=[0.077, 0.155, 0.296, 0.296]
+Epoch  601/1000 | loss=    1387.3 | kl_w=0.200 | R²_train=0.106 | R²_test=-0.007
+Epoch  602/1000 | loss=    1396.1 | kl_w=0.200 | R²_train=0.108 | R²_test=-0.006
+Epoch  603/1000 | loss=    1388.6 | kl_w=0.200 | R²_train=0.106 | R²_test=-0.006
+Epoch  604/1000 | loss=    1399.7 | kl_w=0.200 | R²_train=0.108 | R²_test=-0.007
+Epoch  605/1000 | loss=    1390.4 | kl_w=0.200 | R²_train=0.108 | R²_test=-0.005
+Epoch  606/1000 | loss=    1389.2 | kl_w=0.200 | R²_train=0.107 | R²_test=-0.008
+Epoch  607/1000 | loss=    1396.5 | kl_w=0.200 | R²_train=0.109 | R²_test=-0.005
+Epoch  608/1000 | loss=    1393.0 | kl_w=0.200 | R²_train=0.109 | R²_test=-0.005
+Epoch  609/1000 | loss=    1391.4 | kl_w=0.200 | R²_train=0.107 | R²_test=-0.005
+Epoch  610/1000 | loss=    1387.2 | kl_w=0.200 | R²_train=0.108 | R²_test=-0.004
+  [step  9759] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[6.057, 4.542, 3.810, 4.126] | gp_outputscale=[0.144, 0.299, 0.344, 0.216] | noise(mean/layer)=[0.077, 0.155, 0.297, 0.297]
+Epoch  611/1000 | loss=    1392.8 | kl_w=0.200 | R²_train=0.109 | R²_test=-0.003
+Epoch  612/1000 | loss=    1387.9 | kl_w=0.200 | R²_train=0.108 | R²_test=-0.007
+Epoch  613/1000 | loss=    1390.3 | kl_w=0.200 | R²_train=0.108 | R²_test=-0.007
+Epoch  614/1000 | loss=    1389.5 | kl_w=0.200 | R²_train=0.110 | R²_test=-0.004
+Epoch  615/1000 | loss=    1393.2 | kl_w=0.200 | R²_train=0.107 | R²_test=-0.008
+Epoch  616/1000 | loss=    1388.9 | kl_w=0.200 | R²_train=0.108 | R²_test=-0.010
+Epoch  617/1000 | loss=    1388.0 | kl_w=0.200 | R²_train=0.108 | R²_test=-0.008
+Epoch  618/1000 | loss=    1391.5 | kl_w=0.200 | R²_train=0.109 | R²_test=-0.006
+Epoch  619/1000 | loss=    1396.9 | kl_w=0.200 | R²_train=0.110 | R²_test=-0.004
+Epoch  620/1000 | loss=    1386.2 | kl_w=0.200 | R²_train=0.112 | R²_test=-0.003
+  [step  9919] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[6.140, 4.591, 3.856, 4.184] | gp_outputscale=[0.141, 0.295, 0.336, 0.209] | noise(mean/layer)=[0.077, 0.155, 0.297, 0.297]
+Epoch  621/1000 | loss=    1389.2 | kl_w=0.200 | R²_train=0.110 | R²_test=-0.004
+Epoch  622/1000 | loss=    1386.2 | kl_w=0.200 | R²_train=0.109 | R²_test=-0.007
+Epoch  623/1000 | loss=    1393.0 | kl_w=0.200 | R²_train=0.109 | R²_test=-0.007
+Epoch  624/1000 | loss=    1390.8 | kl_w=0.200 | R²_train=0.110 | R²_test=-0.007
+Epoch  625/1000 | loss=    1383.5 | kl_w=0.200 | R²_train=0.110 | R²_test=-0.006
+Epoch  626/1000 | loss=    1380.0 | kl_w=0.200 | R²_train=0.111 | R²_test=-0.006
+Epoch  627/1000 | loss=    1384.5 | kl_w=0.200 | R²_train=0.111 | R²_test=-0.005
+Epoch  628/1000 | loss=    1388.5 | kl_w=0.200 | R²_train=0.112 | R²_test=-0.003
+Epoch  629/1000 | loss=    1390.0 | kl_w=0.200 | R²_train=0.113 | R²_test=-0.003
+Epoch  630/1000 | loss=    1383.2 | kl_w=0.200 | R²_train=0.113 | R²_test=-0.003
+  [step 10079] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[6.220, 4.640, 3.898, 4.242] | gp_outputscale=[0.139, 0.290, 0.328, 0.203] | noise(mean/layer)=[0.077, 0.155, 0.297, 0.297]
+Epoch  631/1000 | loss=    1392.2 | kl_w=0.200 | R²_train=0.113 | R²_test=-0.006
+Epoch  632/1000 | loss=    1387.2 | kl_w=0.200 | R²_train=0.114 | R²_test=-0.002
+Epoch  633/1000 | loss=    1384.3 | kl_w=0.200 | R²_train=0.112 | R²_test=-0.004
+Epoch  634/1000 | loss=    1387.8 | kl_w=0.200 | R²_train=0.114 | R²_test=-0.002
+Epoch  635/1000 | loss=    1385.1 | kl_w=0.200 | R²_train=0.112 | R²_test=-0.005
+Epoch  636/1000 | loss=    1387.9 | kl_w=0.200 | R²_train=0.112 | R²_test=-0.005
+Epoch  637/1000 | loss=    1387.0 | kl_w=0.200 | R²_train=0.113 | R²_test=-0.003
+Epoch  638/1000 | loss=    1386.6 | kl_w=0.200 | R²_train=0.112 | R²_test=-0.004
+Epoch  639/1000 | loss=    1384.2 | kl_w=0.200 | R²_train=0.114 | R²_test=-0.002
+Epoch  640/1000 | loss=    1384.7 | kl_w=0.200 | R²_train=0.112 | R²_test=-0.005
+  [step 10239] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[6.303, 4.690, 3.938, 4.298] | gp_outputscale=[0.137, 0.286, 0.320, 0.198] | noise(mean/layer)=[0.077, 0.155, 0.297, 0.297]
+Epoch  641/1000 | loss=    1392.8 | kl_w=0.200 | R²_train=0.116 | R²_test=-0.001
+Epoch  642/1000 | loss=    1388.2 | kl_w=0.200 | R²_train=0.114 | R²_test=-0.004
+Epoch  643/1000 | loss=    1388.6 | kl_w=0.200 | R²_train=0.116 | R²_test=-0.001
+Epoch  644/1000 | loss=    1383.8 | kl_w=0.200 | R²_train=0.117 | R²_test=-0.002
+Epoch  645/1000 | loss=    1383.9 | kl_w=0.200 | R²_train=0.114 | R²_test=-0.003
+Epoch  646/1000 | loss=    1383.2 | kl_w=0.200 | R²_train=0.117 | R²_test=-0.003
+Epoch  647/1000 | loss=    1381.5 | kl_w=0.200 | R²_train=0.118 | R²_test=-0.002
+Epoch  648/1000 | loss=    1381.9 | kl_w=0.200 | R²_train=0.116 | R²_test=-0.003
+Epoch  649/1000 | loss=    1383.4 | kl_w=0.200 | R²_train=0.116 | R²_test=-0.002
+Epoch  650/1000 | loss=    1382.9 | kl_w=0.200 | R²_train=0.117 | R²_test=-0.001
+  [step 10399] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[6.384, 4.739, 3.974, 4.353] | gp_outputscale=[0.135, 0.283, 0.314, 0.193] | noise(mean/layer)=[0.077, 0.155, 0.297, 0.297]
+Epoch  651/1000 | loss=    1384.7 | kl_w=0.200 | R²_train=0.115 | R²_test=-0.003
+Epoch  652/1000 | loss=    1380.6 | kl_w=0.200 | R²_train=0.116 | R²_test=-0.002
+Epoch  653/1000 | loss=    1384.9 | kl_w=0.200 | R²_train=0.118 | R²_test=-0.001
+Epoch  654/1000 | loss=    1380.9 | kl_w=0.200 | R²_train=0.117 | R²_test=-0.001
+Epoch  655/1000 | loss=    1383.1 | kl_w=0.200 | R²_train=0.119 | R²_test=0.000
+Epoch  656/1000 | loss=    1385.8 | kl_w=0.200 | R²_train=0.117 | R²_test=-0.003
+Epoch  657/1000 | loss=    1378.7 | kl_w=0.200 | R²_train=0.118 | R²_test=-0.003
+Epoch  658/1000 | loss=    1386.1 | kl_w=0.200 | R²_train=0.119 | R²_test=-0.000
+Epoch  659/1000 | loss=    1375.4 | kl_w=0.200 | R²_train=0.119 | R²_test=0.000
+Epoch  660/1000 | loss=    1380.1 | kl_w=0.200 | R²_train=0.119 | R²_test=-0.001
+  [step 10559] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[6.465, 4.790, 4.007, 4.408] | gp_outputscale=[0.133, 0.279, 0.307, 0.188] | noise(mean/layer)=[0.077, 0.155, 0.297, 0.298]
+Epoch  661/1000 | loss=    1380.3 | kl_w=0.200 | R²_train=0.118 | R²_test=-0.000
+Epoch  662/1000 | loss=    1379.9 | kl_w=0.200 | R²_train=0.119 | R²_test=-0.002
+Epoch  663/1000 | loss=    1378.2 | kl_w=0.200 | R²_train=0.121 | R²_test=-0.000
+Epoch  664/1000 | loss=    1383.1 | kl_w=0.200 | R²_train=0.120 | R²_test=-0.001
+Epoch  665/1000 | loss=    1373.8 | kl_w=0.200 | R²_train=0.121 | R²_test=-0.001
+Epoch  666/1000 | loss=    1377.0 | kl_w=0.200 | R²_train=0.122 | R²_test=0.000
+Epoch  667/1000 | loss=    1380.7 | kl_w=0.200 | R²_train=0.121 | R²_test=-0.000
+Epoch  668/1000 | loss=    1383.5 | kl_w=0.200 | R²_train=0.121 | R²_test=0.002
+Epoch  669/1000 | loss=    1377.5 | kl_w=0.200 | R²_train=0.120 | R²_test=0.002
+Epoch  670/1000 | loss=    1374.8 | kl_w=0.200 | R²_train=0.119 | R²_test=0.000
+  [step 10719] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[6.545, 4.836, 4.041, 4.461] | gp_outputscale=[0.132, 0.277, 0.301, 0.183] | noise(mean/layer)=[0.077, 0.155, 0.298, 0.298]
+Epoch  671/1000 | loss=    1381.1 | kl_w=0.200 | R²_train=0.122 | R²_test=0.001
+Epoch  672/1000 | loss=    1380.9 | kl_w=0.200 | R²_train=0.121 | R²_test=0.001
+Epoch  673/1000 | loss=    1376.4 | kl_w=0.200 | R²_train=0.122 | R²_test=0.000
+Epoch  674/1000 | loss=    1386.4 | kl_w=0.200 | R²_train=0.118 | R²_test=-0.002
+Epoch  675/1000 | loss=    1382.0 | kl_w=0.200 | R²_train=0.114 | R²_test=-0.005
+Epoch  676/1000 | loss=    1380.8 | kl_w=0.200 | R²_train=0.121 | R²_test=0.002
+Epoch  677/1000 | loss=    1380.7 | kl_w=0.200 | R²_train=0.123 | R²_test=0.002
+Epoch  678/1000 | loss=    1378.2 | kl_w=0.200 | R²_train=0.123 | R²_test=0.003
+Epoch  679/1000 | loss=    1380.8 | kl_w=0.200 | R²_train=0.119 | R²_test=-0.001
+Epoch  680/1000 | loss=    1379.9 | kl_w=0.200 | R²_train=0.123 | R²_test=0.003
+  [step 10879] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[6.625, 4.883, 4.078, 4.514] | gp_outputscale=[0.130, 0.274, 0.295, 0.178] | noise(mean/layer)=[0.077, 0.155, 0.298, 0.298]
+Epoch  681/1000 | loss=    1376.1 | kl_w=0.200 | R²_train=0.121 | R²_test=0.003
+Epoch  682/1000 | loss=    1370.3 | kl_w=0.200 | R²_train=0.122 | R²_test=0.002
+Epoch  683/1000 | loss=    1375.8 | kl_w=0.200 | R²_train=0.123 | R²_test=0.003
+Epoch  684/1000 | loss=    1376.9 | kl_w=0.200 | R²_train=0.122 | R²_test=0.002
+Epoch  685/1000 | loss=    1381.6 | kl_w=0.200 | R²_train=0.119 | R²_test=-0.006
+Epoch  686/1000 | loss=    1384.8 | kl_w=0.200 | R²_train=0.112 | R²_test=-0.008
+Epoch  687/1000 | loss=    1391.5 | kl_w=0.200 | R²_train=0.119 | R²_test=-0.008
+Epoch  688/1000 | loss=    1382.2 | kl_w=0.200 | R²_train=0.116 | R²_test=-0.002
+Epoch  689/1000 | loss=    1382.0 | kl_w=0.200 | R²_train=0.120 | R²_test=0.001
+Epoch  690/1000 | loss=    1374.1 | kl_w=0.200 | R²_train=0.118 | R²_test=-0.004
+  [step 11039] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[6.704, 4.932, 4.117, 4.569] | gp_outputscale=[0.128, 0.270, 0.287, 0.174] | noise(mean/layer)=[0.077, 0.155, 0.298, 0.298]
+Epoch  691/1000 | loss=    1385.4 | kl_w=0.200 | R²_train=0.123 | R²_test=0.002
+Epoch  692/1000 | loss=    1385.3 | kl_w=0.200 | R²_train=0.123 | R²_test=0.002
+Epoch  693/1000 | loss=    1374.3 | kl_w=0.200 | R²_train=0.122 | R²_test=-0.001
+Epoch  694/1000 | loss=    1380.6 | kl_w=0.200 | R²_train=0.123 | R²_test=0.001
+Epoch  695/1000 | loss=    1377.3 | kl_w=0.200 | R²_train=0.122 | R²_test=-0.001
+Epoch  696/1000 | loss=    1375.4 | kl_w=0.200 | R²_train=0.124 | R²_test=0.003
+Epoch  697/1000 | loss=    1376.4 | kl_w=0.200 | R²_train=0.123 | R²_test=0.002
+Epoch  698/1000 | loss=    1377.8 | kl_w=0.200 | R²_train=0.124 | R²_test=0.001
+Epoch  699/1000 | loss=    1376.8 | kl_w=0.200 | R²_train=0.125 | R²_test=0.002
+Epoch  700/1000 | loss=    1371.5 | kl_w=0.200 | R²_train=0.126 | R²_test=0.002
+  [step 11199] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[6.781, 4.975, 4.150, 4.621] | gp_outputscale=[0.127, 0.268, 0.282, 0.170] | noise(mean/layer)=[0.077, 0.155, 0.298, 0.298]
+Epoch  701/1000 | loss=    1368.2 | kl_w=0.200 | R²_train=0.125 | R²_test=-0.000
+Epoch  702/1000 | loss=    1383.2 | kl_w=0.200 | R²_train=0.126 | R²_test=0.002
+Epoch  703/1000 | loss=    1377.9 | kl_w=0.200 | R²_train=0.125 | R²_test=0.003
+Epoch  704/1000 | loss=    1377.0 | kl_w=0.200 | R²_train=0.126 | R²_test=0.001
+Epoch  705/1000 | loss=    1378.2 | kl_w=0.200 | R²_train=0.127 | R²_test=0.003
+Epoch  706/1000 | loss=    1371.2 | kl_w=0.200 | R²_train=0.126 | R²_test=0.003
+Epoch  707/1000 | loss=    1371.4 | kl_w=0.200 | R²_train=0.126 | R²_test=0.004
+Epoch  708/1000 | loss=    1376.1 | kl_w=0.200 | R²_train=0.128 | R²_test=0.004
+Epoch  709/1000 | loss=    1374.2 | kl_w=0.200 | R²_train=0.129 | R²_test=0.005
+Epoch  710/1000 | loss=    1371.4 | kl_w=0.200 | R²_train=0.127 | R²_test=0.004
+  [step 11359] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[6.858, 5.019, 4.175, 4.672] | gp_outputscale=[0.126, 0.267, 0.278, 0.166] | noise(mean/layer)=[0.077, 0.155, 0.298, 0.298]
+Epoch  711/1000 | loss=    1377.5 | kl_w=0.200 | R²_train=0.130 | R²_test=0.005
+Epoch  712/1000 | loss=    1371.9 | kl_w=0.200 | R²_train=0.129 | R²_test=0.006
+Epoch  713/1000 | loss=    1369.5 | kl_w=0.200 | R²_train=0.128 | R²_test=0.005
+Epoch  714/1000 | loss=    1369.9 | kl_w=0.200 | R²_train=0.130 | R²_test=0.006
+Epoch  715/1000 | loss=    1369.1 | kl_w=0.200 | R²_train=0.128 | R²_test=0.004
+Epoch  716/1000 | loss=    1370.7 | kl_w=0.200 | R²_train=0.129 | R²_test=0.007
+Epoch  717/1000 | loss=    1373.6 | kl_w=0.200 | R²_train=0.131 | R²_test=0.008
+Epoch  718/1000 | loss=    1369.9 | kl_w=0.200 | R²_train=0.132 | R²_test=0.007
+Epoch  719/1000 | loss=    1374.1 | kl_w=0.200 | R²_train=0.129 | R²_test=0.003
+Epoch  720/1000 | loss=    1373.0 | kl_w=0.200 | R²_train=0.129 | R²_test=0.005
+  [step 11519] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[6.935, 5.064, 4.199, 4.724] | gp_outputscale=[0.125, 0.265, 0.274, 0.163] | noise(mean/layer)=[0.077, 0.155, 0.298, 0.298]
+Epoch  721/1000 | loss=    1369.7 | kl_w=0.200 | R²_train=0.131 | R²_test=0.005
+Epoch  722/1000 | loss=    1373.5 | kl_w=0.200 | R²_train=0.130 | R²_test=0.007
+Epoch  723/1000 | loss=    1368.3 | kl_w=0.200 | R²_train=0.131 | R²_test=0.006
+Epoch  724/1000 | loss=    1372.2 | kl_w=0.200 | R²_train=0.130 | R²_test=0.006
+Epoch  725/1000 | loss=    1371.3 | kl_w=0.200 | R²_train=0.133 | R²_test=0.008
+Epoch  726/1000 | loss=    1365.2 | kl_w=0.200 | R²_train=0.132 | R²_test=0.007
+Epoch  727/1000 | loss=    1371.9 | kl_w=0.200 | R²_train=0.131 | R²_test=0.006
+Epoch  728/1000 | loss=    1374.8 | kl_w=0.200 | R²_train=0.133 | R²_test=0.007
+Epoch  729/1000 | loss=    1366.4 | kl_w=0.200 | R²_train=0.132 | R²_test=0.004
+Epoch  730/1000 | loss=    1368.7 | kl_w=0.200 | R²_train=0.132 | R²_test=0.003
+  [step 11679] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[7.014, 5.109, 4.219, 4.774] | gp_outputscale=[0.123, 0.264, 0.271, 0.159] | noise(mean/layer)=[0.077, 0.155, 0.298, 0.298]
+Epoch  731/1000 | loss=    1375.3 | kl_w=0.200 | R²_train=0.133 | R²_test=0.007
+Epoch  732/1000 | loss=    1369.2 | kl_w=0.200 | R²_train=0.135 | R²_test=0.009
+Epoch  733/1000 | loss=    1368.2 | kl_w=0.200 | R²_train=0.134 | R²_test=0.009
+Epoch  734/1000 | loss=    1363.9 | kl_w=0.200 | R²_train=0.132 | R²_test=0.006
+Epoch  735/1000 | loss=    1366.9 | kl_w=0.200 | R²_train=0.133 | R²_test=0.008
+Epoch  736/1000 | loss=    1374.1 | kl_w=0.200 | R²_train=0.133 | R²_test=0.007
+Epoch  737/1000 | loss=    1368.4 | kl_w=0.200 | R²_train=0.134 | R²_test=0.008
+Epoch  738/1000 | loss=    1365.0 | kl_w=0.200 | R²_train=0.133 | R²_test=0.007
+Epoch  739/1000 | loss=    1368.3 | kl_w=0.200 | R²_train=0.135 | R²_test=0.008
+Epoch  740/1000 | loss=    1365.7 | kl_w=0.200 | R²_train=0.133 | R²_test=0.007
+  [step 11839] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[7.093, 5.153, 4.240, 4.823] | gp_outputscale=[0.122, 0.263, 0.268, 0.156] | noise(mean/layer)=[0.077, 0.155, 0.299, 0.299]
+Epoch  741/1000 | loss=    1366.7 | kl_w=0.200 | R²_train=0.133 | R²_test=0.007
+Epoch  742/1000 | loss=    1360.9 | kl_w=0.200 | R²_train=0.135 | R²_test=0.007
+Epoch  743/1000 | loss=    1369.5 | kl_w=0.200 | R²_train=0.136 | R²_test=0.008
+Epoch  744/1000 | loss=    1371.4 | kl_w=0.200 | R²_train=0.137 | R²_test=0.009
+Epoch  745/1000 | loss=    1371.2 | kl_w=0.200 | R²_train=0.136 | R²_test=0.008
+Epoch  746/1000 | loss=    1367.4 | kl_w=0.200 | R²_train=0.136 | R²_test=0.007
+Epoch  747/1000 | loss=    1369.1 | kl_w=0.200 | R²_train=0.135 | R²_test=0.006
+Epoch  748/1000 | loss=    1364.5 | kl_w=0.200 | R²_train=0.136 | R²_test=0.009
+Epoch  749/1000 | loss=    1362.1 | kl_w=0.200 | R²_train=0.135 | R²_test=0.006
+Epoch  750/1000 | loss=    1367.2 | kl_w=0.200 | R²_train=0.135 | R²_test=0.007
+  [step 11999] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[7.169, 5.195, 4.263, 4.872] | gp_outputscale=[0.121, 0.263, 0.264, 0.153] | noise(mean/layer)=[0.077, 0.155, 0.299, 0.299]
+Epoch  751/1000 | loss=    1374.8 | kl_w=0.200 | R²_train=0.133 | R²_test=0.011
+Epoch  752/1000 | loss=    1370.5 | kl_w=0.200 | R²_train=0.131 | R²_test=0.003
+Epoch  753/1000 | loss=    1369.3 | kl_w=0.200 | R²_train=0.131 | R²_test=0.008
+Epoch  754/1000 | loss=    1368.6 | kl_w=0.200 | R²_train=0.129 | R²_test=0.005
+Epoch  755/1000 | loss=    1372.1 | kl_w=0.200 | R²_train=0.132 | R²_test=0.008
+Epoch  756/1000 | loss=    1367.1 | kl_w=0.200 | R²_train=0.133 | R²_test=0.008
+Epoch  757/1000 | loss=    1370.5 | kl_w=0.200 | R²_train=0.132 | R²_test=0.006
+Epoch  758/1000 | loss=    1375.4 | kl_w=0.200 | R²_train=0.135 | R²_test=0.007
+Epoch  759/1000 | loss=    1370.7 | kl_w=0.200 | R²_train=0.135 | R²_test=0.008
+Epoch  760/1000 | loss=    1368.3 | kl_w=0.200 | R²_train=0.133 | R²_test=0.009
+  [step 12159] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[7.242, 5.235, 4.303, 4.926] | gp_outputscale=[0.121, 0.263, 0.258, 0.150] | noise(mean/layer)=[0.077, 0.155, 0.299, 0.299]
+Epoch  761/1000 | loss=    1365.9 | kl_w=0.200 | R²_train=0.137 | R²_test=0.010
+Epoch  762/1000 | loss=    1364.3 | kl_w=0.200 | R²_train=0.135 | R²_test=0.006
+Epoch  763/1000 | loss=    1362.9 | kl_w=0.200 | R²_train=0.137 | R²_test=0.010
+Epoch  764/1000 | loss=    1371.1 | kl_w=0.200 | R²_train=0.129 | R²_test=0.007
+Epoch  765/1000 | loss=    1367.9 | kl_w=0.200 | R²_train=0.132 | R²_test=0.006
+Epoch  766/1000 | loss=    1378.6 | kl_w=0.200 | R²_train=0.128 | R²_test=0.002
+Epoch  767/1000 | loss=    1377.2 | kl_w=0.200 | R²_train=0.130 | R²_test=-0.003
+Epoch  768/1000 | loss=    1375.6 | kl_w=0.200 | R²_train=0.131 | R²_test=0.002
+Epoch  769/1000 | loss=    1369.1 | kl_w=0.200 | R²_train=0.129 | R²_test=0.001
+Epoch  770/1000 | loss=    1375.0 | kl_w=0.200 | R²_train=0.124 | R²_test=-0.003
+  [step 12319] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[7.310, 5.278, 4.339, 4.975] | gp_outputscale=[0.120, 0.261, 0.252, 0.147] | noise(mean/layer)=[0.077, 0.155, 0.299, 0.299]
+Epoch  771/1000 | loss=    1380.5 | kl_w=0.200 | R²_train=0.127 | R²_test=-0.001
+Epoch  772/1000 | loss=    1374.1 | kl_w=0.200 | R²_train=0.124 | R²_test=-0.003
+Epoch  773/1000 | loss=    1377.8 | kl_w=0.200 | R²_train=0.120 | R²_test=-0.001
+Epoch  774/1000 | loss=    1380.4 | kl_w=0.200 | R²_train=0.116 | R²_test=-0.005
+Epoch  775/1000 | loss=    1381.7 | kl_w=0.200 | R²_train=0.116 | R²_test=-0.011
+Epoch  776/1000 | loss=    1396.4 | kl_w=0.200 | R²_train=0.088 | R²_test=-0.023
+Epoch  777/1000 | loss=    1411.2 | kl_w=0.200 | R²_train=0.093 | R²_test=-0.026
+Epoch  778/1000 | loss=    1405.7 | kl_w=0.200 | R²_train=0.100 | R²_test=-0.013
+Epoch  779/1000 | loss=    1393.8 | kl_w=0.200 | R²_train=0.111 | R²_test=-0.008
+Epoch  780/1000 | loss=    1392.0 | kl_w=0.200 | R²_train=0.107 | R²_test=-0.014
+  [step 12479] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[7.383, 5.322, 4.397, 5.036] | gp_outputscale=[0.119, 0.256, 0.240, 0.144] | noise(mean/layer)=[0.078, 0.156, 0.299, 0.299]
+Epoch  781/1000 | loss=    1386.1 | kl_w=0.200 | R²_train=0.111 | R²_test=-0.006
+Epoch  782/1000 | loss=    1385.5 | kl_w=0.200 | R²_train=0.113 | R²_test=-0.007
+Epoch  783/1000 | loss=    1376.2 | kl_w=0.200 | R²_train=0.117 | R²_test=-0.007
+Epoch  784/1000 | loss=    1382.5 | kl_w=0.200 | R²_train=0.118 | R²_test=-0.008
+Epoch  785/1000 | loss=    1381.4 | kl_w=0.200 | R²_train=0.122 | R²_test=-0.000
+Epoch  786/1000 | loss=    1379.5 | kl_w=0.200 | R²_train=0.123 | R²_test=-0.003
+Epoch  787/1000 | loss=    1371.9 | kl_w=0.200 | R²_train=0.123 | R²_test=-0.003
+Epoch  788/1000 | loss=    1374.5 | kl_w=0.200 | R²_train=0.125 | R²_test=-0.001
+Epoch  789/1000 | loss=    1373.9 | kl_w=0.200 | R²_train=0.126 | R²_test=-0.002
+Epoch  790/1000 | loss=    1380.5 | kl_w=0.200 | R²_train=0.125 | R²_test=-0.001
+  [step 12639] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[7.449, 5.366, 4.440, 5.088] | gp_outputscale=[0.118, 0.252, 0.233, 0.142] | noise(mean/layer)=[0.078, 0.156, 0.299, 0.299]
+Epoch  791/1000 | loss=    1376.7 | kl_w=0.200 | R²_train=0.128 | R²_test=0.001
+Epoch  792/1000 | loss=    1374.4 | kl_w=0.200 | R²_train=0.129 | R²_test=0.001
+Epoch  793/1000 | loss=    1374.4 | kl_w=0.200 | R²_train=0.130 | R²_test=0.000
+Epoch  794/1000 | loss=    1375.1 | kl_w=0.200 | R²_train=0.132 | R²_test=0.001
+Epoch  795/1000 | loss=    1375.0 | kl_w=0.200 | R²_train=0.132 | R²_test=0.000
+Epoch  796/1000 | loss=    1370.7 | kl_w=0.200 | R²_train=0.131 | R²_test=0.002
+Epoch  797/1000 | loss=    1369.9 | kl_w=0.200 | R²_train=0.131 | R²_test=-0.002
+Epoch  798/1000 | loss=    1373.0 | kl_w=0.200 | R²_train=0.131 | R²_test=-0.004
+Epoch  799/1000 | loss=    1374.3 | kl_w=0.200 | R²_train=0.131 | R²_test=-0.004
+Epoch  800/1000 | loss=    1372.3 | kl_w=0.200 | R²_train=0.131 | R²_test=-0.002
+  [step 12799] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[7.508, 5.399, 4.467, 5.136] | gp_outputscale=[0.117, 0.252, 0.230, 0.140] | noise(mean/layer)=[0.078, 0.156, 0.299, 0.299]
+Epoch  801/1000 | loss=    1372.4 | kl_w=0.200 | R²_train=0.132 | R²_test=-0.002
+Epoch  802/1000 | loss=    1374.3 | kl_w=0.200 | R²_train=0.132 | R²_test=-0.003
+Epoch  803/1000 | loss=    1372.4 | kl_w=0.200 | R²_train=0.131 | R²_test=-0.006
+Epoch  804/1000 | loss=    1374.0 | kl_w=0.200 | R²_train=0.132 | R²_test=-0.008
+Epoch  805/1000 | loss=    1370.5 | kl_w=0.200 | R²_train=0.131 | R²_test=-0.003
+Epoch  806/1000 | loss=    1377.0 | kl_w=0.200 | R²_train=0.133 | R²_test=-0.000
+Epoch  807/1000 | loss=    1369.8 | kl_w=0.200 | R²_train=0.133 | R²_test=-0.000
+Epoch  808/1000 | loss=    1364.5 | kl_w=0.200 | R²_train=0.136 | R²_test=0.002
+Epoch  809/1000 | loss=    1364.5 | kl_w=0.200 | R²_train=0.136 | R²_test=0.001
+Epoch  810/1000 | loss=    1367.6 | kl_w=0.200 | R²_train=0.135 | R²_test=-0.000
+  [step 12959] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[7.569, 5.427, 4.489, 5.182] | gp_outputscale=[0.117, 0.254, 0.229, 0.137] | noise(mean/layer)=[0.078, 0.156, 0.299, 0.299]
+Epoch  811/1000 | loss=    1363.8 | kl_w=0.200 | R²_train=0.133 | R²_test=0.002
+Epoch  812/1000 | loss=    1365.3 | kl_w=0.200 | R²_train=0.136 | R²_test=0.004
+Epoch  813/1000 | loss=    1366.6 | kl_w=0.200 | R²_train=0.135 | R²_test=0.005
+Epoch  814/1000 | loss=    1367.7 | kl_w=0.200 | R²_train=0.134 | R²_test=-0.000
+Epoch  815/1000 | loss=    1370.5 | kl_w=0.200 | R²_train=0.137 | R²_test=0.006
+Epoch  816/1000 | loss=    1370.9 | kl_w=0.200 | R²_train=0.137 | R²_test=0.007
+Epoch  817/1000 | loss=    1365.7 | kl_w=0.200 | R²_train=0.136 | R²_test=0.004
+Epoch  818/1000 | loss=    1368.5 | kl_w=0.200 | R²_train=0.138 | R²_test=0.004
+Epoch  819/1000 | loss=    1364.7 | kl_w=0.200 | R²_train=0.136 | R²_test=0.006
+Epoch  820/1000 | loss=    1365.9 | kl_w=0.200 | R²_train=0.133 | R²_test=-0.001
+  [step 13119] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[7.631, 5.460, 4.510, 5.227] | gp_outputscale=[0.116, 0.255, 0.228, 0.136] | noise(mean/layer)=[0.078, 0.156, 0.299, 0.299]
+Epoch  821/1000 | loss=    1378.3 | kl_w=0.200 | R²_train=0.116 | R²_test=-0.009
+Epoch  822/1000 | loss=    1378.8 | kl_w=0.200 | R²_train=0.120 | R²_test=-0.006
+Epoch  823/1000 | loss=    1380.7 | kl_w=0.200 | R²_train=0.119 | R²_test=-0.006
+Epoch  824/1000 | loss=    1381.4 | kl_w=0.200 | R²_train=0.125 | R²_test=-0.006
+Epoch  825/1000 | loss=    1375.1 | kl_w=0.200 | R²_train=0.128 | R²_test=-0.004
+Epoch  826/1000 | loss=    1371.3 | kl_w=0.200 | R²_train=0.127 | R²_test=-0.005
+Epoch  827/1000 | loss=    1367.7 | kl_w=0.200 | R²_train=0.130 | R²_test=-0.004
+Epoch  828/1000 | loss=    1371.9 | kl_w=0.200 | R²_train=0.129 | R²_test=-0.002
+Epoch  829/1000 | loss=    1371.3 | kl_w=0.200 | R²_train=0.132 | R²_test=-0.004
+Epoch  830/1000 | loss=    1366.0 | kl_w=0.200 | R²_train=0.132 | R²_test=-0.004
+  [step 13279] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[7.700, 5.497, 4.535, 5.279] | gp_outputscale=[0.116, 0.253, 0.224, 0.133] | noise(mean/layer)=[0.078, 0.156, 0.299, 0.299]
+Epoch  831/1000 | loss=    1369.6 | kl_w=0.200 | R²_train=0.133 | R²_test=-0.003
+Epoch  832/1000 | loss=    1366.6 | kl_w=0.200 | R²_train=0.130 | R²_test=-0.006
+Epoch  833/1000 | loss=    1370.6 | kl_w=0.200 | R²_train=0.133 | R²_test=-0.004
+Epoch  834/1000 | loss=    1373.1 | kl_w=0.200 | R²_train=0.131 | R²_test=-0.006
+Epoch  835/1000 | loss=    1375.9 | kl_w=0.200 | R²_train=0.135 | R²_test=-0.002
+Epoch  836/1000 | loss=    1375.4 | kl_w=0.200 | R²_train=0.136 | R²_test=-0.001
+Epoch  837/1000 | loss=    1374.6 | kl_w=0.200 | R²_train=0.135 | R²_test=0.000
+Epoch  838/1000 | loss=    1373.2 | kl_w=0.200 | R²_train=0.124 | R²_test=-0.008
+Epoch  839/1000 | loss=    1379.4 | kl_w=0.200 | R²_train=0.125 | R²_test=-0.008
+Epoch  840/1000 | loss=    1379.5 | kl_w=0.200 | R²_train=0.126 | R²_test=-0.008
+  [step 13439] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[7.765, 5.533, 4.559, 5.326] | gp_outputscale=[0.115, 0.252, 0.222, 0.132] | noise(mean/layer)=[0.078, 0.156, 0.299, 0.299]
+Epoch  841/1000 | loss=    1373.9 | kl_w=0.200 | R²_train=0.129 | R²_test=-0.010
+Epoch  842/1000 | loss=    1378.3 | kl_w=0.200 | R²_train=0.110 | R²_test=-0.030
+Epoch  843/1000 | loss=    1387.3 | kl_w=0.200 | R²_train=0.118 | R²_test=-0.024
+Epoch  844/1000 | loss=    1379.5 | kl_w=0.200 | R²_train=0.123 | R²_test=-0.027
+Epoch  845/1000 | loss=    1376.1 | kl_w=0.200 | R²_train=0.125 | R²_test=-0.020
+Epoch  846/1000 | loss=    1375.5 | kl_w=0.200 | R²_train=0.129 | R²_test=-0.018
+Epoch  847/1000 | loss=    1371.1 | kl_w=0.200 | R²_train=0.133 | R²_test=-0.014
+Epoch  848/1000 | loss=    1371.9 | kl_w=0.200 | R²_train=0.132 | R²_test=-0.011
+Epoch  849/1000 | loss=    1364.7 | kl_w=0.200 | R²_train=0.133 | R²_test=-0.011
+Epoch  850/1000 | loss=    1369.8 | kl_w=0.200 | R²_train=0.134 | R²_test=-0.011
+  [step 13599] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[7.831, 5.567, 4.586, 5.373] | gp_outputscale=[0.115, 0.251, 0.218, 0.130] | noise(mean/layer)=[0.078, 0.156, 0.299, 0.299]
+Epoch  851/1000 | loss=    1368.1 | kl_w=0.200 | R²_train=0.135 | R²_test=-0.009
+Epoch  852/1000 | loss=    1367.3 | kl_w=0.200 | R²_train=0.134 | R²_test=-0.011
+Epoch  853/1000 | loss=    1367.8 | kl_w=0.200 | R²_train=0.133 | R²_test=-0.014
+Epoch  854/1000 | loss=    1365.6 | kl_w=0.200 | R²_train=0.132 | R²_test=-0.020
+Epoch  855/1000 | loss=    1371.2 | kl_w=0.200 | R²_train=0.131 | R²_test=-0.021
+Epoch  856/1000 | loss=    1370.9 | kl_w=0.200 | R²_train=0.134 | R²_test=-0.010
+Epoch  857/1000 | loss=    1368.4 | kl_w=0.200 | R²_train=0.133 | R²_test=-0.012
+Epoch  858/1000 | loss=    1367.0 | kl_w=0.200 | R²_train=0.136 | R²_test=-0.009
+Epoch  859/1000 | loss=    1366.6 | kl_w=0.200 | R²_train=0.135 | R²_test=-0.010
+Epoch  860/1000 | loss=    1372.7 | kl_w=0.200 | R²_train=0.136 | R²_test=-0.011
+  [step 13759] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[7.888, 5.599, 4.606, 5.414] | gp_outputscale=[0.114, 0.251, 0.217, 0.128] | noise(mean/layer)=[0.078, 0.156, 0.299, 0.299]
+Epoch  861/1000 | loss=    1370.6 | kl_w=0.200 | R²_train=0.136 | R²_test=-0.010
+Epoch  862/1000 | loss=    1371.8 | kl_w=0.200 | R²_train=0.137 | R²_test=-0.010
+Epoch  863/1000 | loss=    1365.3 | kl_w=0.200 | R²_train=0.136 | R²_test=-0.011
+Epoch  864/1000 | loss=    1366.0 | kl_w=0.200 | R²_train=0.138 | R²_test=-0.009
+Epoch  865/1000 | loss=    1367.3 | kl_w=0.200 | R²_train=0.137 | R²_test=-0.010
+Epoch  866/1000 | loss=    1363.0 | kl_w=0.200 | R²_train=0.136 | R²_test=-0.010
+Epoch  867/1000 | loss=    1365.8 | kl_w=0.200 | R²_train=0.140 | R²_test=-0.006
+Epoch  868/1000 | loss=    1359.8 | kl_w=0.200 | R²_train=0.140 | R²_test=-0.009
+Epoch  869/1000 | loss=    1364.3 | kl_w=0.200 | R²_train=0.139 | R²_test=-0.009
+Epoch  870/1000 | loss=    1361.9 | kl_w=0.200 | R²_train=0.139 | R²_test=-0.009
+  [step 13919] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[7.946, 5.631, 4.623, 5.448] | gp_outputscale=[0.114, 0.251, 0.217, 0.127] | noise(mean/layer)=[0.078, 0.156, 0.299, 0.299]
+Epoch  871/1000 | loss=    1373.7 | kl_w=0.200 | R²_train=0.139 | R²_test=-0.006
+Epoch  872/1000 | loss=    1366.8 | kl_w=0.200 | R²_train=0.139 | R²_test=-0.011
+Epoch  873/1000 | loss=    1375.4 | kl_w=0.200 | R²_train=0.140 | R²_test=-0.009
+Epoch  874/1000 | loss=    1368.5 | kl_w=0.200 | R²_train=0.140 | R²_test=-0.008
+Epoch  875/1000 | loss=    1364.0 | kl_w=0.200 | R²_train=0.141 | R²_test=-0.010
+Epoch  876/1000 | loss=    1360.5 | kl_w=0.200 | R²_train=0.142 | R²_test=-0.007
+Epoch  877/1000 | loss=    1364.4 | kl_w=0.200 | R²_train=0.139 | R²_test=-0.010
+Epoch  878/1000 | loss=    1361.0 | kl_w=0.200 | R²_train=0.142 | R²_test=-0.008
+Epoch  879/1000 | loss=    1364.7 | kl_w=0.200 | R²_train=0.140 | R²_test=-0.009
+Epoch  880/1000 | loss=    1365.6 | kl_w=0.200 | R²_train=0.142 | R²_test=-0.013
+  [step 14079] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[8.009, 5.660, 4.641, 5.484] | gp_outputscale=[0.113, 0.253, 0.218, 0.126] | noise(mean/layer)=[0.078, 0.156, 0.299, 0.299]
+Epoch  881/1000 | loss=    1357.7 | kl_w=0.200 | R²_train=0.142 | R²_test=-0.011
+Epoch  882/1000 | loss=    1365.5 | kl_w=0.200 | R²_train=0.144 | R²_test=-0.010
+Epoch  883/1000 | loss=    1358.9 | kl_w=0.200 | R²_train=0.143 | R²_test=-0.002
+Epoch  884/1000 | loss=    1360.2 | kl_w=0.200 | R²_train=0.144 | R²_test=-0.001
+Epoch  885/1000 | loss=    1364.5 | kl_w=0.200 | R²_train=0.143 | R²_test=-0.001
+Epoch  886/1000 | loss=    1361.2 | kl_w=0.200 | R²_train=0.145 | R²_test=-0.001
+Epoch  887/1000 | loss=    1363.9 | kl_w=0.200 | R²_train=0.143 | R²_test=-0.004
+Epoch  888/1000 | loss=    1365.3 | kl_w=0.200 | R²_train=0.144 | R²_test=0.002
+Epoch  889/1000 | loss=    1361.1 | kl_w=0.200 | R²_train=0.145 | R²_test=-0.000
+Epoch  890/1000 | loss=    1356.8 | kl_w=0.200 | R²_train=0.144 | R²_test=-0.000
+  [step 14239] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[8.070, 5.691, 4.654, 5.520] | gp_outputscale=[0.113, 0.254, 0.220, 0.125] | noise(mean/layer)=[0.078, 0.155, 0.299, 0.299]
+Epoch  891/1000 | loss=    1357.1 | kl_w=0.200 | R²_train=0.145 | R²_test=-0.002
+Epoch  892/1000 | loss=    1362.2 | kl_w=0.200 | R²_train=0.145 | R²_test=-0.000
+Epoch  893/1000 | loss=    1359.1 | kl_w=0.200 | R²_train=0.143 | R²_test=-0.001
+Epoch  894/1000 | loss=    1362.0 | kl_w=0.200 | R²_train=0.145 | R²_test=-0.002
+Epoch  895/1000 | loss=    1359.0 | kl_w=0.200 | R²_train=0.145 | R²_test=0.000
+Epoch  896/1000 | loss=    1360.1 | kl_w=0.200 | R²_train=0.145 | R²_test=-0.001
+Epoch  897/1000 | loss=    1359.7 | kl_w=0.200 | R²_train=0.143 | R²_test=-0.004
+Epoch  898/1000 | loss=    1359.9 | kl_w=0.200 | R²_train=0.143 | R²_test=-0.004
+Epoch  899/1000 | loss=    1362.9 | kl_w=0.200 | R²_train=0.145 | R²_test=-0.001
+Epoch  900/1000 | loss=    1362.4 | kl_w=0.200 | R²_train=0.145 | R²_test=0.000
+  [step 14399] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[8.134, 5.724, 4.670, 5.555] | gp_outputscale=[0.113, 0.255, 0.221, 0.124] | noise(mean/layer)=[0.078, 0.155, 0.299, 0.299]
+Epoch  901/1000 | loss=    1360.9 | kl_w=0.200 | R²_train=0.145 | R²_test=-0.000
+Epoch  902/1000 | loss=    1359.2 | kl_w=0.200 | R²_train=0.146 | R²_test=0.000
+Epoch  903/1000 | loss=    1358.0 | kl_w=0.200 | R²_train=0.146 | R²_test=-0.002
+Epoch  904/1000 | loss=    1361.1 | kl_w=0.200 | R²_train=0.145 | R²_test=-0.004
+Epoch  905/1000 | loss=    1355.6 | kl_w=0.200 | R²_train=0.145 | R²_test=-0.002
+Epoch  906/1000 | loss=    1354.9 | kl_w=0.200 | R²_train=0.147 | R²_test=0.001
+Epoch  907/1000 | loss=    1361.5 | kl_w=0.200 | R²_train=0.147 | R²_test=-0.000
+Epoch  908/1000 | loss=    1359.4 | kl_w=0.200 | R²_train=0.147 | R²_test=-0.004
+Epoch  909/1000 | loss=    1364.2 | kl_w=0.200 | R²_train=0.148 | R²_test=0.001
+Epoch  910/1000 | loss=    1361.5 | kl_w=0.200 | R²_train=0.148 | R²_test=0.000
+  [step 14559] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[8.194, 5.757, 4.682, 5.586] | gp_outputscale=[0.112, 0.257, 0.222, 0.123] | noise(mean/layer)=[0.077, 0.155, 0.299, 0.300]
+Epoch  911/1000 | loss=    1358.5 | kl_w=0.200 | R²_train=0.147 | R²_test=0.000
+Epoch  912/1000 | loss=    1363.0 | kl_w=0.200 | R²_train=0.147 | R²_test=-0.001
+Epoch  913/1000 | loss=    1361.4 | kl_w=0.200 | R²_train=0.148 | R²_test=0.000
+Epoch  914/1000 | loss=    1357.6 | kl_w=0.200 | R²_train=0.148 | R²_test=-0.000
+Epoch  915/1000 | loss=    1361.0 | kl_w=0.200 | R²_train=0.148 | R²_test=0.001
+Epoch  916/1000 | loss=    1356.5 | kl_w=0.200 | R²_train=0.147 | R²_test=-0.001
+Epoch  917/1000 | loss=    1357.5 | kl_w=0.200 | R²_train=0.146 | R²_test=-0.001
+Epoch  918/1000 | loss=    1360.1 | kl_w=0.200 | R²_train=0.149 | R²_test=0.000
+Epoch  919/1000 | loss=    1358.0 | kl_w=0.200 | R²_train=0.149 | R²_test=0.000
+Epoch  920/1000 | loss=    1354.2 | kl_w=0.200 | R²_train=0.148 | R²_test=-0.001
+  [step 14719] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[8.255, 5.791, 4.697, 5.617] | gp_outputscale=[0.112, 0.258, 0.224, 0.122] | noise(mean/layer)=[0.077, 0.155, 0.300, 0.300]
+Epoch  921/1000 | loss=    1355.9 | kl_w=0.200 | R²_train=0.148 | R²_test=-0.001
+Epoch  922/1000 | loss=    1360.2 | kl_w=0.200 | R²_train=0.149 | R²_test=0.000
+Epoch  923/1000 | loss=    1356.6 | kl_w=0.200 | R²_train=0.148 | R²_test=0.000
+Epoch  924/1000 | loss=    1353.7 | kl_w=0.200 | R²_train=0.149 | R²_test=-0.001
+Epoch  925/1000 | loss=    1362.2 | kl_w=0.200 | R²_train=0.151 | R²_test=-0.000
+Epoch  926/1000 | loss=    1363.7 | kl_w=0.200 | R²_train=0.150 | R²_test=-0.004
+Epoch  927/1000 | loss=    1356.3 | kl_w=0.200 | R²_train=0.149 | R²_test=-0.004
+Epoch  928/1000 | loss=    1357.0 | kl_w=0.200 | R²_train=0.150 | R²_test=-0.001
+Epoch  929/1000 | loss=    1357.9 | kl_w=0.200 | R²_train=0.151 | R²_test=-0.001
+Epoch  930/1000 | loss=    1357.8 | kl_w=0.200 | R²_train=0.149 | R²_test=-0.002
+  [step 14879] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[8.317, 5.826, 4.712, 5.649] | gp_outputscale=[0.112, 0.259, 0.226, 0.121] | noise(mean/layer)=[0.077, 0.155, 0.300, 0.300]
+Epoch  931/1000 | loss=    1354.3 | kl_w=0.200 | R²_train=0.149 | R²_test=-0.003
+Epoch  932/1000 | loss=    1357.3 | kl_w=0.200 | R²_train=0.150 | R²_test=-0.000
+Epoch  933/1000 | loss=    1351.4 | kl_w=0.200 | R²_train=0.152 | R²_test=-0.001
+Epoch  934/1000 | loss=    1356.7 | kl_w=0.200 | R²_train=0.148 | R²_test=-0.004
+Epoch  935/1000 | loss=    1353.1 | kl_w=0.200 | R²_train=0.149 | R²_test=-0.001
+Epoch  936/1000 | loss=    1355.8 | kl_w=0.200 | R²_train=0.148 | R²_test=-0.002
+Epoch  937/1000 | loss=    1364.4 | kl_w=0.200 | R²_train=0.150 | R²_test=-0.003
+Epoch  938/1000 | loss=    1362.5 | kl_w=0.200 | R²_train=0.151 | R²_test=-0.001
+Epoch  939/1000 | loss=    1358.1 | kl_w=0.200 | R²_train=0.150 | R²_test=-0.001
+Epoch  940/1000 | loss=    1352.4 | kl_w=0.200 | R²_train=0.151 | R²_test=0.001
+  [step 15039] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[8.380, 5.857, 4.728, 5.682] | gp_outputscale=[0.112, 0.261, 0.228, 0.120] | noise(mean/layer)=[0.077, 0.155, 0.300, 0.300]
+Epoch  941/1000 | loss=    1362.5 | kl_w=0.200 | R²_train=0.151 | R²_test=0.001
+Epoch  942/1000 | loss=    1354.4 | kl_w=0.200 | R²_train=0.150 | R²_test=-0.001
+Epoch  943/1000 | loss=    1360.1 | kl_w=0.200 | R²_train=0.149 | R²_test=-0.002
+Epoch  944/1000 | loss=    1361.7 | kl_w=0.200 | R²_train=0.150 | R²_test=-0.001
+Epoch  945/1000 | loss=    1356.3 | kl_w=0.200 | R²_train=0.152 | R²_test=-0.002
+Epoch  946/1000 | loss=    1356.8 | kl_w=0.200 | R²_train=0.149 | R²_test=0.000
+Epoch  947/1000 | loss=    1358.8 | kl_w=0.200 | R²_train=0.150 | R²_test=0.002
+Epoch  948/1000 | loss=    1351.1 | kl_w=0.200 | R²_train=0.151 | R²_test=0.001
+Epoch  949/1000 | loss=    1357.1 | kl_w=0.200 | R²_train=0.148 | R²_test=0.004
+Epoch  950/1000 | loss=    1356.0 | kl_w=0.200 | R²_train=0.151 | R²_test=0.001
+  [step 15199] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[8.443, 5.888, 4.739, 5.715] | gp_outputscale=[0.111, 0.264, 0.231, 0.119] | noise(mean/layer)=[0.077, 0.155, 0.300, 0.300]
+Epoch  951/1000 | loss=    1356.1 | kl_w=0.200 | R²_train=0.152 | R²_test=-0.002
+Epoch  952/1000 | loss=    1353.5 | kl_w=0.200 | R²_train=0.152 | R²_test=-0.001
+Epoch  953/1000 | loss=    1353.7 | kl_w=0.200 | R²_train=0.152 | R²_test=-0.001
+Epoch  954/1000 | loss=    1349.9 | kl_w=0.200 | R²_train=0.151 | R²_test=0.001
+Epoch  955/1000 | loss=    1351.5 | kl_w=0.200 | R²_train=0.150 | R²_test=-0.001
+Epoch  956/1000 | loss=    1354.6 | kl_w=0.200 | R²_train=0.150 | R²_test=0.001
+Epoch  957/1000 | loss=    1356.0 | kl_w=0.200 | R²_train=0.149 | R²_test=-0.001
+Epoch  958/1000 | loss=    1355.6 | kl_w=0.200 | R²_train=0.150 | R²_test=-0.006
+Epoch  959/1000 | loss=    1361.0 | kl_w=0.200 | R²_train=0.149 | R²_test=0.000
+Epoch  960/1000 | loss=    1356.7 | kl_w=0.200 | R²_train=0.148 | R²_test=0.004
+  [step 15359] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[8.503, 5.921, 4.756, 5.748] | gp_outputscale=[0.111, 0.265, 0.233, 0.118] | noise(mean/layer)=[0.077, 0.155, 0.300, 0.300]
+Epoch  961/1000 | loss=    1360.8 | kl_w=0.200 | R²_train=0.148 | R²_test=0.003
+Epoch  962/1000 | loss=    1357.0 | kl_w=0.200 | R²_train=0.143 | R²_test=-0.002
+Epoch  963/1000 | loss=    1358.5 | kl_w=0.200 | R²_train=0.143 | R²_test=-0.000
+Epoch  964/1000 | loss=    1363.3 | kl_w=0.200 | R²_train=0.143 | R²_test=-0.003
+Epoch  965/1000 | loss=    1361.7 | kl_w=0.200 | R²_train=0.148 | R²_test=-0.000
+Epoch  966/1000 | loss=    1365.3 | kl_w=0.200 | R²_train=0.151 | R²_test=0.001
+Epoch  967/1000 | loss=    1353.6 | kl_w=0.200 | R²_train=0.150 | R²_test=0.001
+Epoch  968/1000 | loss=    1365.0 | kl_w=0.200 | R²_train=0.150 | R²_test=-0.003
+Epoch  969/1000 | loss=    1356.2 | kl_w=0.200 | R²_train=0.148 | R²_test=0.003
+Epoch  970/1000 | loss=    1358.3 | kl_w=0.200 | R²_train=0.147 | R²_test=-0.000
+  [step 15519] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[8.561, 5.955, 4.775, 5.785] | gp_outputscale=[0.111, 0.264, 0.233, 0.117] | noise(mean/layer)=[0.077, 0.155, 0.300, 0.300]
+Epoch  971/1000 | loss=    1356.9 | kl_w=0.200 | R²_train=0.149 | R²_test=-0.006
+Epoch  972/1000 | loss=    1362.6 | kl_w=0.200 | R²_train=0.147 | R²_test=0.002
+Epoch  973/1000 | loss=    1365.5 | kl_w=0.200 | R²_train=0.143 | R²_test=0.002
+Epoch  974/1000 | loss=    1361.9 | kl_w=0.200 | R²_train=0.143 | R²_test=0.003
+Epoch  975/1000 | loss=    1375.1 | kl_w=0.200 | R²_train=0.136 | R²_test=-0.014
+Epoch  976/1000 | loss=    1375.7 | kl_w=0.200 | R²_train=0.134 | R²_test=-0.005
+Epoch  977/1000 | loss=    1377.7 | kl_w=0.200 | R²_train=0.137 | R²_test=-0.001
+Epoch  978/1000 | loss=    1371.0 | kl_w=0.200 | R²_train=0.139 | R²_test=-0.001
+Epoch  979/1000 | loss=    1366.3 | kl_w=0.200 | R²_train=0.145 | R²_test=-0.002
+Epoch  980/1000 | loss=    1369.6 | kl_w=0.200 | R²_train=0.144 | R²_test=0.002
+  [step 15679] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[8.623, 5.987, 4.800, 5.826] | gp_outputscale=[0.110, 0.263, 0.229, 0.116] | noise(mean/layer)=[0.078, 0.155, 0.300, 0.300]
+Epoch  981/1000 | loss=    1358.9 | kl_w=0.200 | R²_train=0.146 | R²_test=0.003
+Epoch  982/1000 | loss=    1363.1 | kl_w=0.200 | R²_train=0.145 | R²_test=0.001
+Epoch  983/1000 | loss=    1359.6 | kl_w=0.200 | R²_train=0.147 | R²_test=0.002
+Epoch  984/1000 | loss=    1364.8 | kl_w=0.200 | R²_train=0.148 | R²_test=0.005
+Epoch  985/1000 | loss=    1364.8 | kl_w=0.200 | R²_train=0.148 | R²_test=0.006
+Epoch  986/1000 | loss=    1354.7 | kl_w=0.200 | R²_train=0.149 | R²_test=0.005
+Epoch  987/1000 | loss=    1361.4 | kl_w=0.200 | R²_train=0.149 | R²_test=-0.003
+Epoch  988/1000 | loss=    1358.5 | kl_w=0.200 | R²_train=0.149 | R²_test=-0.003
+Epoch  989/1000 | loss=    1358.0 | kl_w=0.200 | R²_train=0.149 | R²_test=-0.002
+Epoch  990/1000 | loss=    1359.1 | kl_w=0.200 | R²_train=0.150 | R²_test=-0.002
+  [step 15839] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[8.676, 6.011, 4.813, 5.860] | gp_outputscale=[0.110, 0.265, 0.232, 0.115] | noise(mean/layer)=[0.078, 0.155, 0.300, 0.300]
+Epoch  991/1000 | loss=    1356.5 | kl_w=0.200 | R²_train=0.150 | R²_test=0.001
+Epoch  992/1000 | loss=    1354.5 | kl_w=0.200 | R²_train=0.149 | R²_test=-0.003
+Epoch  993/1000 | loss=    1362.4 | kl_w=0.200 | R²_train=0.151 | R²_test=0.001
+Epoch  994/1000 | loss=    1360.4 | kl_w=0.200 | R²_train=0.151 | R²_test=-0.000
+Epoch  995/1000 | loss=    1357.0 | kl_w=0.200 | R²_train=0.151 | R²_test=-0.000
+Epoch  996/1000 | loss=    1359.7 | kl_w=0.200 | R²_train=0.151 | R²_test=-0.000
+Epoch  997/1000 | loss=    1358.2 | kl_w=0.200 | R²_train=0.152 | R²_test=0.001
+Epoch  998/1000 | loss=    1356.8 | kl_w=0.200 | R²_train=0.151 | R²_test=-0.000
+Epoch  999/1000 | loss=    1360.0 | kl_w=0.200 | R²_train=0.153 | R²_test=0.002
+Epoch 1000/1000 | loss=    1356.5 | kl_w=0.200 | R²_train=0.151 | R²_test=-0.001
+  [step 15999] prior_lengthscale=2.000 | gp_lengthscale(mean/layer)=[8.730, 6.038, 4.826, 5.887] | gp_outputscale=[0.110, 0.267, 0.236, 0.115] | noise(mean/layer)=[0.078, 0.155, 0.300, 0.300]
+Saved /home/unix/vrameshl/probabilistic-embeddings/code/saved_models/correlated_resnet_dino_v4.pt
+Overall R²:        0.0326
+R² per layer:      ['0.322', '0.238', '0.031', '0.013']
+Mean rel. uncert:  0.650
+Prior lengthscale: 2.000
+
+=== Per-image KL ===
+  ID  (label=0, n=100) | mean=29.9191  std=1.9235  max=40.1790
+  OOD (label=1, n=100) | mean=29.2355  std=1.2777  min=28.4985
+  Perfectly separable: False
+
+=== Cross-layer var(mu) ===
+  ID  (label=0, n=100) | mean=0.0105  std=0.0122  max=0.0921
+  OOD (label=1, n=100) | mean=0.0063  std=0.0088  min=0.0007
+  Perfectly separable: False
+
+=== Cross-layer var(Y_pred) ===
+  ID  (label=0, n=100) | mean=0.0067  std=0.0065  max=0.0401
+  OOD (label=1, n=100) | mean=0.0042  std=0.0048  min=0.0011
+  Perfectly separable: False
+
+Saved plots/correlated_ood_signals.png

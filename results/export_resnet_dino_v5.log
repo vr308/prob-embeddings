@@ -1,0 +1,54 @@
+Device: cuda
+Loading checkpoint: /local_home/vrameshl/prob-emb-checkpoints/correlated_resnet_dino_v5_ep1000.pt
+  layers=['l1', 'l2', 'l3', 'l4']  L=4  D=256
+  Scoring imagenet_val … n=50000  mean_kl=37.26
+  Scoring imagenetd_background … n=3145  mean_kl=37.26
+  Scoring imagenetd_material … n=573  mean_kl=37.26
+  Scoring imagenetd_texture … n=498  mean_kl=37.26
+  Scoring imagenetc_brightness_s1 … n=50000  mean_kl=37.26
+  Scoring imagenetc_brightness_s3 … n=50000  mean_kl=37.26
+  Scoring imagenetc_brightness_s5 … n=50000  mean_kl=37.26
+  Scoring imagenetc_contrast_s1 … n=50000  mean_kl=37.26
+  Scoring imagenetc_contrast_s3 … n=50000  mean_kl=37.26
+  Scoring imagenetc_contrast_s5 … n=50000  mean_kl=37.26
+  Scoring imagenetc_defocus_blur_s1 … n=50000  mean_kl=37.26
+  Scoring imagenetc_defocus_blur_s3 … n=50000  mean_kl=37.26
+  Scoring imagenetc_defocus_blur_s5 … n=50000  mean_kl=37.26
+  Scoring imagenetc_elastic_transform_s1 … n=50000  mean_kl=37.26
+  Scoring imagenetc_elastic_transform_s3 … n=50000  mean_kl=37.26
+  Scoring imagenetc_elastic_transform_s5 … n=50000  mean_kl=37.26
+  Scoring imagenetc_fog_s1 … n=50000  mean_kl=37.26
+  Scoring imagenetc_fog_s3 … n=50000  mean_kl=37.26
+  Scoring imagenetc_fog_s5 … n=50000  mean_kl=37.26
+  Scoring imagenetc_frost_s1 … n=50000  mean_kl=37.26
+  Scoring imagenetc_frost_s3 … n=50000  mean_kl=37.26
+  Scoring imagenetc_frost_s5 … n=50000  mean_kl=37.26
+  Scoring imagenetc_gaussian_noise_s1 … n=50000  mean_kl=37.26
+  Scoring imagenetc_gaussian_noise_s3 … n=50000  mean_kl=37.26
+  Scoring imagenetc_gaussian_noise_s5 … n=50000  mean_kl=37.26
+  Scoring imagenetc_glass_blur_s1 … n=50000  mean_kl=37.26
+  Scoring imagenetc_glass_blur_s3 … n=50000  mean_kl=37.26
+  Scoring imagenetc_glass_blur_s5 … n=50000  mean_kl=37.26
+  Scoring imagenetc_impulse_noise_s1 … n=50000  mean_kl=37.26
+  Scoring imagenetc_impulse_noise_s3 … n=50000  mean_kl=37.26
+  Scoring imagenetc_impulse_noise_s5 … n=50000  mean_kl=37.26
+  Scoring imagenetc_jpeg_compression_s1 … n=50000  mean_kl=37.26
+  Scoring imagenetc_jpeg_compression_s3 … n=50000  mean_kl=37.26
+  Scoring imagenetc_jpeg_compression_s5 … n=50000  mean_kl=37.26
+  Scoring imagenetc_motion_blur_s1 … n=50000  mean_kl=37.26
+  Scoring imagenetc_motion_blur_s3 … n=50000  mean_kl=37.26
+  Scoring imagenetc_motion_blur_s5 … n=50000  mean_kl=37.26
+  Scoring imagenetc_pixelate_s1 … n=50000  mean_kl=37.26
+  Scoring imagenetc_pixelate_s3 … n=50000  mean_kl=37.26
+  Scoring imagenetc_pixelate_s5 … n=50000  mean_kl=37.26
+  Scoring imagenetc_shot_noise_s1 … n=50000  mean_kl=37.26
+  Scoring imagenetc_shot_noise_s3 … n=50000  mean_kl=37.26
+  Scoring imagenetc_shot_noise_s5 … n=50000  mean_kl=37.26
+  Scoring imagenetc_snow_s1 … n=50000  mean_kl=37.26
+  Scoring imagenetc_snow_s3 … n=50000  mean_kl=37.26
+  Scoring imagenetc_snow_s5 … n=50000  mean_kl=37.26
+  Scoring imagenetc_zoom_blur_s1 … n=50000  mean_kl=37.26
+  Scoring imagenetc_zoom_blur_s3 … n=50000  mean_kl=37.26
+  Scoring imagenetc_zoom_blur_s5 … n=50000  mean_kl=37.26
+
+Saved: /ewsc/ewsc/repu/uncertainty_scores/kl_scores_resnet_dino.csv

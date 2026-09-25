@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 
 os.makedirs("plots", exist_ok=True)
 
-ckpt = torch.load("prob_embeddings.pt", map_location="cpu")
+ckpt = torch.load("saved_models/prob_embeddings.pt", map_location="cpu")
 var  = ckpt["var"]    # (N, D)
 mean = ckpt["mean"]   # (N, D)
 Z    = ckpt["Z"]      # (N, latent_dim)
@@ -68,3 +68,26 @@ print("\nSaved plots/uncertainty_distributions.png")
 # ---- save all measures ----
 torch.save(measures, "image_uncertainties.pt")
 print("Saved image_uncertainties.pt")
+
+# ---- uncertainty heatmaps ----
+n_most   = 20
+n_least  = 20
+top_idx  = u_trace.argsort(descending=True)[:n_most]
+bot_idx  = u_trace.argsort()[:n_least]
+
+ordered_idx   = torch.cat([top_idx, bot_idx])
+var_ordered   = var[ordered_idx].numpy()          # (40, 384)
+labels        = (["most"] * n_most) + (["least"] * n_least)
+
+fig, ax = plt.subplots(figsize=(16, 8))
+im = ax.imshow(var_ordered, aspect="auto", interpolation="nearest", cmap="magma")
+ax.axhline(n_most - 0.5, color="cyan", linewidth=1.5, linestyle="--")
+ax.set_yticks(range(len(ordered_idx)))
+ax.set_yticklabels([f"{labels[i]} [{ordered_idx[i].item()}]" for i in range(len(ordered_idx))], fontsize=6)
+ax.set_xlabel("Embedding dimension")
+ax.set_title("Per-dimension variance — most vs least uncertain images (by trace)")
+fig.colorbar(im, ax=ax, label="variance")
+fig.tight_layout()
+plt.savefig("plots/uncertainty_heatmap.png", dpi=150)
+plt.close()
+print("Saved plots/uncertainty_heatmap.png")
