@@ -17,6 +17,7 @@ Whole images (val / ImageNet-D / ImageNet-C), one file per dataset in --out-dir:
     python extract.py --arch vit_dino --datasets imagenet_val imagenetd imagenetc --out-dir DIR
 Reference set (first n images of one of Sana's json files in /ewsc/ewsc/repu/reference_sets):
     python extract.py --arch vit_dino --ref-json .../imagenet_train_random_5000_seed2025.json --out-dir DIR
+Quadrants of the reference set (add --quadrants to the line above).
 Quadrants (each quadrant resized to 224 x 224) of VisAlign, 2,000 val images (seed 0)
 and 500 images per ImageNet-D split, one file:
     python extract.py --arch vit_dino --quadrants --out-dir /ewsc/ewsc/repu/trajectory_gaussian/multicrop
@@ -150,12 +151,14 @@ def quadrant_items():
     return items
 
 
+def ref_tag(ref_json, n):
+    return os.path.basename(ref_json).replace("imagenet_train_", "").replace(".json", "") + f"_n{n}"
+
+
 @torch.no_grad()
-def extract_quadrants(arch, net, feats, layers, out_dir):
-    out = os.path.join(out_dir, f"quadrant_embeddings_{arch}.pt")
+def extract_quadrants(arch, net, feats, layers, items, out):
     if os.path.exists(out):
         raise FileExistsError(out)
-    items = quadrant_items()
     store = {p: {l: [] for l in layers} for p in QUADRANTS}
     order = []
     for x, idx in DataLoader(PartsDataset(items, transforms(arch)[2]), batch_size=32, num_workers=8):
@@ -186,8 +189,7 @@ class PathsDataset(Dataset):
 @torch.no_grad()
 def extract_reference(arch, net, feats, layers, ref_json, n, out_dir):
     """Whole-image embeddings of the first n images of one of Sana's reference-set json files."""
-    tag = os.path.basename(ref_json).replace("imagenet_train_", "").replace(".json", "")
-    out = os.path.join(out_dir, f"reference_embeddings_{ENCODERS[arch]['key']}_ref_{tag}_n{n}.pt")
+    out = os.path.join(out_dir, f"reference_embeddings_{ENCODERS[arch]['key']}_ref_{ref_tag(ref_json, n)}.pt")
     if os.path.exists(out):
         raise FileExistsError(out)
     paths = json.load(open(ref_json))["paths"][:n]
@@ -246,10 +248,15 @@ def main():
     os.makedirs(args.out_dir, exist_ok=True)
     net, feats, layers = load_model(args.arch)
     net = net.cuda()
-    if args.ref_json:
+    if args.ref_json and args.quadrants:
+        items = [("imagenet_ref", p, 0) for p in json.load(open(args.ref_json))["paths"][:args.n_ref]]
+        out = os.path.join(args.out_dir, f"quadrant_embeddings_{args.arch}_ref_{ref_tag(args.ref_json, args.n_ref)}.pt")
+        extract_quadrants(args.arch, net, feats, layers, items, out)
+    elif args.ref_json:
         extract_reference(args.arch, net, feats, layers, args.ref_json, args.n_ref, args.out_dir)
-    if args.quadrants:
-        extract_quadrants(args.arch, net, feats, layers, args.out_dir)
+    elif args.quadrants:
+        out = os.path.join(args.out_dir, f"quadrant_embeddings_{args.arch}.pt")
+        extract_quadrants(args.arch, net, feats, layers, quadrant_items(), out)
     if args.datasets:
         extract_whole(args.arch, net, feats, layers, args.datasets, args.out_dir)
 

@@ -3,9 +3,11 @@ Quadrant consistency scores (the VisAlign ambiguity term).
 
 Needs the part embeddings from `extract.py --arch ... --quadrants` (VisAlign,
 2,000 ImageNet-val images, 500 per ImageNet-D split). The GCCA space comes from
-the main RepU model fitted on the reference set. The within-image model is
-fitted on 1,000 of the val images (seed 0); the other 1,000 are held out.
-[Interim: once quadrant embeddings of the reference images exist, fit on those.]
+the main RepU model fitted on the reference set (--ref). The within-image model
+is fitted on the reference set's quadrants (--fit-emb, from
+`extract.py --ref-json ... --quadrants`), and all 2,000 val images are held out.
+Without --fit-emb it falls back to fitting on 1,000 of the val images (seed 0)
+and holding out the other 1,000 (how the first quadrant results were made).
 
 Outputs (in --out-dir; never overwritten):
   quadrant_scores_{arch}.csv   dataset, path, label, score   (VisAlign, held-out val, ImageNet-D)
@@ -13,7 +15,8 @@ Outputs (in --out-dir; never overwritten):
       visalign                 label 1 vs label 0
       imagenetd_{split}        vs the held-out val images (a control: should stay near or below 0.5)
 
-    python score_quadrants.py --arch vit_dino --out-dir /ewsc/ewsc/repu/uncertainty_scores_v4
+    python score_quadrants.py --arch vit_dino --out-dir /ewsc/ewsc/repu/uncertainty_scores_v4 \
+        --ref REF_WHOLE.pt --fit-emb REF_QUADRANTS.pt
 """
 import argparse
 import os
@@ -35,6 +38,8 @@ def main():
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--parts", choices=["quadrants", "halves"], default="quadrants")
     ap.add_argument("--emb", default=None, help="part-embedding file (default: quadrant_embeddings_{arch}.pt)")
+    ap.add_argument("--ref", default=None, help="whole-image reference file (default: ENCODERS[arch]['ref'])")
+    ap.add_argument("--fit-emb", default=None, help="reference-set quadrant file to fit the within-image model on")
     ap.add_argument("--q", type=int, default=10)
     args = ap.parse_args()
     tag = "quadrant" if args.parts == "quadrants" else "halves"
@@ -44,7 +49,7 @@ def main():
         if os.path.exists(p):
             raise FileExistsError(p)
 
-    ref = ENCODERS[args.arch]["ref"]
+    ref = args.ref or ENCODERS[args.arch]["ref"]
     names = layer_names(ref)
     repu = RepU(load_layers(ref, names), q=args.q)
 
@@ -56,9 +61,14 @@ def main():
     part_layers = {p: [pe[p][l].double().numpy() for l in names] for p in parts}
 
     val = np.where(ds == "imagenet_val")[0]
-    np.random.default_rng(0).shuffle(val)
-    fit_idx, hold_idx = val[:1000], val[1000:]
-    model = PartConsistency(repu, parts).fit({p: [t[fit_idx] for t in v] for p, v in part_layers.items()})
+    if args.fit_emb:
+        fe = torch.load(args.fit_emb, map_location="cpu", weights_only=False)
+        hold_idx = val
+        model = PartConsistency(repu, parts).fit({p: [fe[p][l].double().numpy() for l in names] for p in parts})
+    else:
+        np.random.default_rng(0).shuffle(val)
+        fit_idx, hold_idx = val[:1000], val[1000:]
+        model = PartConsistency(repu, parts).fit({p: [t[fit_idx] for t in v] for p, v in part_layers.items()})
     s = model.score(part_layers)
 
     rows = [("visalign", s[(ds == "visalign") & (lab == 1)], s[(ds == "visalign") & (lab == 0)])]
