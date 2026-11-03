@@ -10,10 +10,10 @@ Without --fit-emb it falls back to fitting on 1,000 of the val images (seed 0)
 and holding out the other 1,000 (how the first quadrant results were made).
 
 Outputs (in --out-dir; never overwritten):
-  quadrant_scores_{arch}.csv   dataset, path, label, score   (VisAlign, held-out val, ImageNet-D)
-  quadrant_summary_{arch}.csv  set, auroc, auroc_std
-      visalign                 label 1 vs label 0
-      imagenetd_{split}        vs the held-out val images (a control: should stay near or below 0.5)
+  quadrant_scores_{arch}.csv   path, label, score   (VisAlign only)
+  quadrant_summary_{arch}.csv  set, auroc, auroc_std   (VisAlign, label 1 vs label 0)
+The ImageNet-D control (each split vs the held-out val images; should stay near
+or below 0.5, i.e. the term does not respond to distribution shift) is printed only.
 
     python score_quadrants.py --arch vit_dino --out-dir /ewsc/ewsc/repu/uncertainty_scores_v4 \
         --ref REF_WHOLE.pt --fit-emb REF_QUADRANTS.pt
@@ -76,13 +76,14 @@ def main():
     summary = []
     for name, pos, neg in rows:
         a, sd = auroc(pos, neg), auroc_bootstrap(pos, neg)[1]
-        summary.append({"set": name, "auroc": f"{a:.4f}", "auroc_std": f"{sd:.4f}"})
+        if name == "visalign":
+            summary.append({"set": name, "auroc": f"{a:.4f}", "auroc_std": f"{sd:.4f}"})
         print(f"{args.arch} {tag}: {name:<22} auroc={a:.4f} ± {sd:.4f}", flush=True)
 
-    keep = np.sort(np.r_[np.where(ds != "imagenet_val")[0], hold_idx])
+    keep = np.where(ds == "visalign")[0]
     os.makedirs(args.out_dir, exist_ok=True)
-    pd.DataFrame({"dataset": ds[keep], "path": [pe["items"][i][1] for i in keep],
-                  "label": lab[keep], "score": s[keep]}).to_csv(out_scores, index=False, float_format="%.6f")
+    pd.DataFrame({"path": [pe["items"][i][1] for i in keep], "label": lab[keep],
+                  "score": s[keep]}).to_csv(out_scores, index=False, float_format="%.6f")
     pd.DataFrame(summary).to_csv(out_summary, index=False)
     print(f"Saved {out_scores}\nSaved {out_summary}")
 
