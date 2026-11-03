@@ -1,0 +1,19 @@
+arch,title,row,path,score,true,pred
+resnet_simclr,ResNet-50 · SimCLR,lowest,/ewsc/ewsc/repu/data/imagenet/val/n03992509/ILSVRC2012_val_00025303.JPEG,7.684675,Potter's wheel,Potter's wheel
+resnet_simclr,ResNet-50 · SimCLR,lowest,/ewsc/ewsc/repu/data/imagenet/val/n02927161/ILSVRC2012_val_00002058.JPEG,8.283685,Butcher shop,Plastic bag
+resnet_simclr,ResNet-50 · SimCLR,lowest,/ewsc/ewsc/repu/data/imagenet/val/n03494278/ILSVRC2012_val_00019269.JPEG,7.007101,Harmonica,Harmonica
+resnet_simclr,ResNet-50 · SimCLR,highest,/ewsc/ewsc/repu/data/imagenet/val/n02708093/ILSVRC2012_val_00004871.JPEG,123.877475,Analog clock,Analog clock
+resnet_simclr,ResNet-50 · SimCLR,highest,/ewsc/ewsc/repu/data/imagenet/val/n03207743/ILSVRC2012_val_00048226.JPEG,116.923811,Dishrag,Dishrag
+resnet_simclr,ResNet-50 · SimCLR,highest,/ewsc/ewsc/repu/data/imagenet/val/n01496331/ILSVRC2012_val_00047080.JPEG,83.157721,Electric ray,Electric ray
+resnet_dino,ResNet-50 · DINO,lowest,/ewsc/ewsc/repu/data/imagenet/val/n02398521/ILSVRC2012_val_00036081.JPEG,5.916284,Hippopotamus,Hippopotamus
+resnet_dino,ResNet-50 · DINO,lowest,/ewsc/ewsc/repu/data/imagenet/val/n04596742/ILSVRC2012_val_00029572.JPEG,6.407419,Wok,Wok
+resnet_dino,ResNet-50 · DINO,lowest,/ewsc/ewsc/repu/data/imagenet/val/n02965783/ILSVRC2012_val_00048135.JPEG,5.414108,Car mirror,Car mirror
+resnet_dino,ResNet-50 · DINO,highest,/ewsc/ewsc/repu/data/imagenet/val/n04589890/ILSVRC2012_val_00025525.JPEG,110.976699,Window screen,Window screen
+resnet_dino,ResNet-50 · DINO,highest,/ewsc/ewsc/repu/data/imagenet/val/n03938244/ILSVRC2012_val_00001087.JPEG,102.923774,Pillow,Pillow
+resnet_dino,ResNet-50 · DINO,highest,/ewsc/ewsc/repu/data/imagenet/val/n03691459/ILSVRC2012_val_00041210.JPEG,66.971457,Loudspeaker,Radiator
+vit_dino,ViT-S/16 · DINO,lowest,/ewsc/ewsc/repu/data/imagenet/val/n04536866/ILSVRC2012_val_00002201.JPEG,30.613131,Violin,Violin
+vit_dino,ViT-S/16 · DINO,lowest,/ewsc/ewsc/repu/data/imagenet/val/n02791270/ILSVRC2012_val_00018164.JPEG,32.564356,Barbershop,Barbershop
+vit_dino,ViT-S/16 · DINO,lowest,/ewsc/ewsc/repu/data/imagenet/val/n01697457/ILSVRC2012_val_00020667.JPEG,29.346484,African crocodile,Common iguana
+vit_dino,ViT-S/16 · DINO,highest,/ewsc/ewsc/repu/data/imagenet/val/n04417672/ILSVRC2012_val_00007791.JPEG,276.327816,Thatch,Thatch
+vit_dino,ViT-S/16 · DINO,highest,/ewsc/ewsc/repu/data/imagenet/val/n04040759/ILSVRC2012_val_00030121.JPEG,258.041959,Radiator,Radiator
+vit_dino,ViT-S/16 · DINO,highest,/ewsc/ewsc/repu/data/imagenet/val/n06359193/ILSVRC2012_val_00013443.JPEG,199.676848,Web site,Web site

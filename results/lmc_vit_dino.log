@@ -1,0 +1,22 @@
+  fitted lmc R=1 Q=10: train NLL/image=-318.56
+  fitted lmc R=2 Q=10: train NLL/image=-320.56
+  fitted lmc R=3 Q=10: train NLL/image=-321.04
+  fitted lmc R=1 Q=20: train NLL/image=-657.42
+  fitted lmc R=2 Q=20: train NLL/image=-665.84
+  fitted lmc R=3 Q=20: train NLL/image=-666.81
+  fitted lmc R=1 Q=50: train NLL/image=-1711.43
+  fitted lmc R=2 Q=50: train NLL/image=-1733.66
+  fitted lmc R=3 Q=50: train NLL/image=-1739.01
+icm_diagB_Q10    D=0.588/0.725/0.800 mean=0.704 | C mean=0.840
+lmc_R1_Q10       D=0.581/0.703/0.786 mean=0.690 | C mean=0.837
+lmc_R2_Q10       D=0.590/0.713/0.793 mean=0.698 | C mean=0.827
+lmc_R3_Q10       D=0.590/0.712/0.792 mean=0.698 | C mean=0.827
+icm_diagB_Q20    D=0.585/0.758/0.843 mean=0.729 | C mean=0.838
+lmc_R1_Q20       D=0.571/0.735/0.829 mean=0.712 | C mean=0.821
+lmc_R2_Q20       D=0.577/0.732/0.828 mean=0.712 | C mean=0.815
+lmc_R3_Q20       D=0.560/0.726/0.828 mean=0.705 | C mean=0.811
+icm_diagB_Q50    D=0.530/0.746/0.845 mean=0.707 | C mean=0.835
+lmc_R1_Q50       D=0.522/0.731/0.835 mean=0.696 | C mean=0.801
+lmc_R2_Q50       D=0.519/0.732/0.837 mean=0.696 | C mean=0.793
+lmc_R3_Q50       D=0.515/0.734/0.837 mean=0.695 | C mean=0.785
+Saved /ewsc/ewsc/repu/trajectory_gaussian/lmc_vit_dino_summary.csv

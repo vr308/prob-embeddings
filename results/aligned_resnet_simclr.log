@@ -1,0 +1,77 @@
+  unaligned  Q=10  adjacent-layer corr of K: [-0.02, -0.1, -0.13]
+  unaligned  Q=20  adjacent-layer corr of K: [0.02, -0.06, -0.05]
+  unaligned  Q=50  adjacent-layer corr of K: [0.02, -0.01, -0.02]
+  procrustes Q=10  adjacent-layer corr of K: [0.55, 0.73, 0.51]
+  procrustes Q=20  adjacent-layer corr of K: [0.44, 0.64, 0.49]
+  procrustes Q=50  adjacent-layer corr of K: [0.36, 0.54, 0.42]
+  gcca       Q=10  adjacent-layer corr of K: [0.88, 0.95, 0.9]
+  gcca       Q=20  adjacent-layer corr of K: [0.79, 0.92, 0.85]
+  gcca       Q=50  adjacent-layer corr of K: [0.63, 0.81, 0.72]
+  scored imagenet_val
+  scored imagenetd_background
+  scored imagenetd_material
+  scored imagenetd_texture
+  scored imagenetc_brightness_s1
+  scored imagenetc_brightness_s3
+  scored imagenetc_brightness_s5
+  scored imagenetc_contrast_s1
+  scored imagenetc_contrast_s3
+  scored imagenetc_contrast_s5
+  scored imagenetc_defocus_blur_s1
+  scored imagenetc_defocus_blur_s3
+  scored imagenetc_defocus_blur_s5
+  scored imagenetc_elastic_transform_s1
+  scored imagenetc_elastic_transform_s3
+  scored imagenetc_elastic_transform_s5
+  scored imagenetc_fog_s1
+  scored imagenetc_fog_s3
+  scored imagenetc_fog_s5
+  scored imagenetc_frost_s1
+  scored imagenetc_frost_s3
+  scored imagenetc_frost_s5
+  scored imagenetc_gaussian_noise_s1
+  scored imagenetc_gaussian_noise_s3
+  scored imagenetc_gaussian_noise_s5
+  scored imagenetc_glass_blur_s1
+  scored imagenetc_glass_blur_s3
+  scored imagenetc_glass_blur_s5
+  scored imagenetc_impulse_noise_s1
+  scored imagenetc_impulse_noise_s3
+  scored imagenetc_impulse_noise_s5
+  scored imagenetc_jpeg_compression_s1
+  scored imagenetc_jpeg_compression_s3
+  scored imagenetc_jpeg_compression_s5
+  scored imagenetc_motion_blur_s1
+  scored imagenetc_motion_blur_s3
+  scored imagenetc_motion_blur_s5
+  scored imagenetc_pixelate_s1
+  scored imagenetc_pixelate_s3
+  scored imagenetc_pixelate_s5
+  scored imagenetc_shot_noise_s1
+  scored imagenetc_shot_noise_s3
+  scored imagenetc_shot_noise_s5
+  scored imagenetc_snow_s1
+  scored imagenetc_snow_s3
+  scored imagenetc_snow_s5
+  scored imagenetc_zoom_blur_s1
+  scored imagenetc_zoom_blur_s3
+  scored imagenetc_zoom_blur_s5
+mn_unaligned_Q10           D=0.615/0.613/0.737 mean=0.655 | C=0.698
+icmdiag_unaligned_Q10      D=0.614/0.615/0.740 mean=0.656 | C=0.697
+mn_unaligned_Q20           D=0.566/0.575/0.707 mean=0.616 | C=0.708
+icmdiag_unaligned_Q20      D=0.566/0.576/0.708 mean=0.617 | C=0.707
+mn_unaligned_Q50           D=0.577/0.613/0.726 mean=0.639 | C=0.716
+icmdiag_unaligned_Q50      D=0.577/0.612/0.726 mean=0.639 | C=0.716
+mn_procrustes_Q10          D=0.623/0.620/0.720 mean=0.654 | C=0.728
+icmdiag_procrustes_Q10     D=0.617/0.619/0.718 mean=0.651 | C=0.720
+mn_procrustes_Q20          D=0.582/0.604/0.719 mean=0.635 | C=0.742
+icmdiag_procrustes_Q20     D=0.584/0.625/0.742 mean=0.650 | C=0.731
+mn_procrustes_Q50          D=0.566/0.607/0.712 mean=0.628 | C=0.751
+icmdiag_procrustes_Q50     D=0.575/0.624/0.733 mean=0.644 | C=0.737
+mn_gcca_Q10                D=0.660/0.704/0.800 mean=0.721 | C=0.714
+icmdiag_gcca_Q10           D=0.668/0.702/0.798 mean=0.723 | C=0.711
+mn_gcca_Q20                D=0.596/0.649/0.757 mean=0.667 | C=0.726
+icmdiag_gcca_Q20           D=0.607/0.646/0.754 mean=0.669 | C=0.724
+mn_gcca_Q50                D=0.596/0.640/0.753 mean=0.663 | C=0.762
+icmdiag_gcca_Q50           D=0.604/0.640/0.750 mean=0.665 | C=0.762
+Saved /ewsc/ewsc/repu/trajectory_gaussian/aligned_resnet_simclr_summary.csv

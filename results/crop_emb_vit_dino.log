@@ -1,0 +1,3 @@
+Using cache found in /home/unix/vrameshl/.cache/torch/hub/facebookresearch_dino_main
+vit_dino: 200 VisAlign, 2000 val
+Saved /ewsc/ewsc/repu/trajectory_gaussian/crop_embeddings_vit_dino.pt

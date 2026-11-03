@@ -1,0 +1,28 @@
+
+vit_dino
+  Q=10  typicality (whole)     VisAlign 1 vs 0=0.407 | 1 vs held-out val=0.379 | 0 vs held-out val=0.460
+  Q=10  consistency (halves)   VisAlign 1 vs 0=0.578 | 1 vs held-out val=0.595 | 0 vs held-out val=0.518
+  Q=10  total = typ + cons     VisAlign 1 vs 0=0.481 | 1 vs held-out val=0.455 | 0 vs held-out val=0.475
+         within-image K_w adjacent-layer corr: [0.89, 0.94, 0.96, 0.96, 0.97, 0.96, 0.95, 0.93, 0.91]
+  Q=20  typicality (whole)     VisAlign 1 vs 0=0.430 | 1 vs held-out val=0.389 | 0 vs held-out val=0.457
+  Q=20  consistency (halves)   VisAlign 1 vs 0=0.573 | 1 vs held-out val=0.620 | 0 vs held-out val=0.550
+  Q=20  total = typ + cons     VisAlign 1 vs 0=0.500 | 1 vs held-out val=0.487 | 0 vs held-out val=0.490
+         within-image K_w adjacent-layer corr: [0.85, 0.88, 0.92, 0.94, 0.96, 0.95, 0.94, 0.92, 0.89]
+  Q=50  typicality (whole)     VisAlign 1 vs 0=0.423 | 1 vs held-out val=0.400 | 0 vs held-out val=0.470
+  Q=50  consistency (halves)   VisAlign 1 vs 0=0.602 | 1 vs held-out val=0.620 | 0 vs held-out val=0.529
+  Q=50  total = typ + cons     VisAlign 1 vs 0=0.515 | 1 vs held-out val=0.489 | 0 vs held-out val=0.483
+         within-image K_w adjacent-layer corr: [0.81, 0.77, 0.81, 0.87, 0.92, 0.93, 0.91, 0.88, 0.86]
+
+resnet_simclr
+  Q=10  typicality (whole)     VisAlign 1 vs 0=0.481 | 1 vs held-out val=0.461 | 0 vs held-out val=0.482
+  Q=10  consistency (halves)   VisAlign 1 vs 0=0.612 | 1 vs held-out val=0.595 | 0 vs held-out val=0.483
+  Q=10  total = typ + cons     VisAlign 1 vs 0=0.561 | 1 vs held-out val=0.526 | 0 vs held-out val=0.464
+         within-image K_w adjacent-layer corr: [0.76, 0.87, 0.68]
+  Q=20  typicality (whole)     VisAlign 1 vs 0=0.522 | 1 vs held-out val=0.553 | 0 vs held-out val=0.529
+  Q=20  consistency (halves)   VisAlign 1 vs 0=0.610 | 1 vs held-out val=0.657 | 0 vs held-out val=0.552
+  Q=20  total = typ + cons     VisAlign 1 vs 0=0.579 | 1 vs held-out val=0.633 | 0 vs held-out val=0.545
+         within-image K_w adjacent-layer corr: [0.65, 0.81, 0.6]
+  Q=50  typicality (whole)     VisAlign 1 vs 0=0.468 | 1 vs held-out val=0.483 | 0 vs held-out val=0.517
+  Q=50  consistency (halves)   VisAlign 1 vs 0=0.623 | 1 vs held-out val=0.649 | 0 vs held-out val=0.525
+  Q=50  total = typ + cons     VisAlign 1 vs 0=0.559 | 1 vs held-out val=0.585 | 0 vs held-out val=0.521
+         within-image K_w adjacent-layer corr: [0.45, 0.64, 0.43]

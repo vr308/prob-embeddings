@@ -32,7 +32,7 @@ from gpytorch.models import ApproximateGP
 from gpytorch.means import ZeroMean
 from gpytorch.mlls import VariationalELBO
 from gpytorch.variational import VariationalStrategy, CholeskyVariationalDistribution
-from gpytorch.kernels import ScaleKernel, RBFKernel
+from gpytorch.kernels import ScaleKernel, RBFKernel, LinearKernel
 from gpytorch.distributions import MultivariateNormal
 from gpytorch.likelihoods import GaussianLikelihood
 
@@ -240,7 +240,8 @@ class LayerGP(ApproximateGP):
       batch_shape = [D]  -> D independent output dimensions
       kernel hyperparameters theta_l are layer-specific (not shared)
     """
-    def __init__(self, data_dim, latent_dim, n_inducing, inducing_init):
+    def __init__(self, data_dim, latent_dim, n_inducing, inducing_init,
+                 kernel="rbf"):
         batch_shape = torch.Size([data_dim])
         q_u = CholeskyVariationalDistribution(n_inducing, batch_shape=batch_shape)
         q_f = VariationalStrategy(self, inducing_init, q_u,
@@ -249,8 +250,17 @@ class LayerGP(ApproximateGP):
         self.mean_module  = ZeroMean()
         # Constrain outputscale ≥ 0.1 to prevent the degenerate collapse where
         # the GP explains all variance through noise and sets signal → 0.
+        # kernel="linear" is the ablation k(z, z') = s * z^T z' (Bayesian
+        # linear decoder). Its base variance is fixed to 1 so the outputscale
+        # is the only amplitude parameter, as with the RBF kernel.
+        if kernel == "linear":
+            base = LinearKernel()
+            base.variance = 1.0
+            base.raw_variance.requires_grad_(False)
+        else:
+            base = RBFKernel(ard_num_dims=latent_dim)
         self.covar_module = ScaleKernel(
-            RBFKernel(ard_num_dims=latent_dim),
+            base,
             outputscale_constraint=gpytorch.constraints.GreaterThan(0.1),
         )
 
@@ -271,14 +281,16 @@ class CorrelatedGPLVM(gpytorch.Module):
     """
     def __init__(self, n, data_dim, latent_dim, n_inducing, n_layers,
                  hidden_dim=HIDDEN_DIM, encoder_type="attention",
-                 n_heads=4, n_attn_layers=2, log_sigma_min=-1.2):
+                 n_heads=4, n_attn_layers=2, log_sigma_min=-1.2,
+                 decoder_kernel="rbf"):
         super().__init__()
         self.n        = n
         self.n_layers = n_layers
         self.data_dim = data_dim
 
         self.layer_gps = nn.ModuleList([
-            LayerGP(data_dim, latent_dim, n_inducing, torch.randn(n_inducing, latent_dim))
+            LayerGP(data_dim, latent_dim, n_inducing, torch.randn(n_inducing, latent_dim),
+                    kernel=decoder_kernel)
             for _ in range(n_layers)
         ])
 
@@ -305,7 +317,10 @@ def _log_hypers(step, model, likelihoods):
     """Print the GP/prior hyperparameters so their evolution can be tracked."""
     prior_ls   = model.prior.log_lengthscale.exp().item()
     out_scales = [gp.covar_module.outputscale.item() for gp in model.layer_gps]
-    mean_ls    = [gp.covar_module.base_kernel.lengthscale.mean().item() for gp in model.layer_gps]
+    mean_ls    = [gp.covar_module.base_kernel.lengthscale.mean().item()
+                  if getattr(gp.covar_module.base_kernel, "lengthscale", None) is not None
+                  else float("nan")
+                  for gp in model.layer_gps]
     mean_noise = [lh.noise.mean().item() for lh in likelihoods]
     fmt = lambda xs: "[" + ", ".join(f"{x:.3f}" for x in xs) + "]"
     tqdm.write(
@@ -772,6 +787,8 @@ if __name__ == "__main__":
     parser.add_argument("--encoder",       choices=["attention", "mlp"], default="attention",
                         help="'attention': cross-layer self-attention (default); "
                              "'mlp': independent per-layer MLP (legacy).")
+    parser.add_argument("--decoder-kernel", choices=["rbf", "linear"], default="rbf",
+                        help="Kernel of the per-layer GP decoders (linear = ablation).")
     parser.add_argument("--n-heads",       type=int,   default=4,
                         help="Number of attention heads (attention encoder only).")
     parser.add_argument("--n-attn-layers", type=int,   default=2,
@@ -858,6 +875,7 @@ if __name__ == "__main__":
             encoder_type=hp.get("encoder_type", "mlp"),
             n_heads=hp.get("n_heads", 4),
             n_attn_layers=hp.get("n_attn_layers", 2),
+            decoder_kernel=hp.get("decoder_kernel", "rbf"),
         ).to(device)
     else:
         import math as _math
@@ -867,7 +885,9 @@ if __name__ == "__main__":
             hidden_dim=args.hidden_dim, encoder_type=args.encoder,
             n_heads=args.n_heads, n_attn_layers=args.n_attn_layers,
             log_sigma_min=_math.log(args.sigma_min),
+            decoder_kernel=args.decoder_kernel,
         ).to(device)
+        print(f"Decoder kernel: {args.decoder_kernel}  n_inducing={args.n_inducing}")
         print(f"Encoder: {args.encoder}"
               + (f" (heads={args.n_heads}, layers={args.n_attn_layers})"
                  if args.encoder == "attention" else "")
@@ -921,6 +941,7 @@ if __name__ == "__main__":
                     "n_attn_layers": args.n_attn_layers,
                     "beta":          args.beta,
                     "sigma_min":     args.sigma_min,
+                    "decoder_kernel": args.decoder_kernel,
                 },
             }, path)
             print(f"  [checkpoint] Saved {path}")
@@ -974,6 +995,7 @@ if __name__ == "__main__":
                 "n_attn_layers": args.n_attn_layers,
                 "beta":          args.beta,
                 "sigma_min":     args.sigma_min,
+                "decoder_kernel": args.decoder_kernel,
             },
         }, args.ckpt_path)
         print(f"Saved {args.ckpt_path}")

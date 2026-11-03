@@ -1,0 +1,2 @@
+resnet_simclr: 200 VisAlign, 2000 val
+Saved /ewsc/ewsc/repu/trajectory_gaussian/crop_embeddings_resnet_simclr.pt

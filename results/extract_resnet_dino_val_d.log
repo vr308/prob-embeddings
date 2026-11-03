@@ -1,0 +1,13 @@
+Using cache found in /home/unix/vrameshl/.cache/torch/hub/facebookresearch_dino_main
+/local_home/vrameshl/miniconda3/envs/prob-emb/lib/python3.10/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/local_home/vrameshl/miniconda3/envs/prob-emb/lib/python3.10/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=None`.
+  warnings.warn(msg)
+imagenet_val:   0%|          | 0/196 [00:00<?, ?it/s]imagenet_val:  19%|█▉        | 37/196 [00:33<02:23,  1.11it/s]imagenet_val:  19%|█▉        | 37/196 [00:50<02:23,  1.11it/s]imagenet_val:  44%|████▍     | 87/196 [01:03<01:16,  1.42it/s]imagenet_val:  44%|████▍     | 87/196 [01:20<01:16,  1.42it/s]imagenet_val:  70%|███████   | 138/196 [01:34<00:38,  1.53it/s]imagenet_val:  70%|███████   | 138/196 [01:50<00:38,  1.53it/s]imagenet_val:  98%|█████████▊| 193/196 [02:06<00:01,  1.60it/s]imagenet_val: 100%|██████████| 196/196 [02:07<00:00,  1.54it/s]
+saved imagenet_val: n=50000 -> /ewsc/ewsc/repu/embeddings_sana_protocol/reference_embeddings_resnet50_dino_imagenet_val.pt
+imagenetd_background:   0%|          | 0/13 [00:00<?, ?it/s]imagenetd_background:  23%|██▎       | 3/13 [00:30<01:40, 10.04s/it]imagenetd_background: 100%|██████████| 13/13 [00:36<00:00,  2.78s/it]
+saved imagenetd_background: n=3145 -> /ewsc/ewsc/repu/embeddings_sana_protocol/reference_embeddings_resnet50_dino_imagenetd_background.pt
+imagenetd_material:   0%|          | 0/3 [00:00<?, ?it/s]imagenetd_material: 100%|██████████| 3/3 [00:27<00:00,  9.31s/it]
+saved imagenetd_material: n=573 -> /ewsc/ewsc/repu/embeddings_sana_protocol/reference_embeddings_resnet50_dino_imagenetd_material.pt
+imagenetd_texture:   0%|          | 0/2 [00:00<?, ?it/s]imagenetd_texture:  50%|█████     | 1/2 [00:30<00:30, 30.29s/it]imagenetd_texture: 100%|██████████| 2/2 [00:30<00:00, 15.27s/it]
+saved imagenetd_texture: n=498 -> /ewsc/ewsc/repu/embeddings_sana_protocol/reference_embeddings_resnet50_dino_imagenetd_texture.pt

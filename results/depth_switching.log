@@ -1,0 +1,24 @@
+
+vit_dino: L=10, bandwidth h=1.002 (leave-one-out on reference set)
+  VisAlign AUROC: conflict 0.496 | belief_change 0.520 | late_switch 0.551 | final_entropy 0.575 | kde_nll 0.439
+  control ImageNet-D background vs val: conflict 0.591 | belief_change 0.562 | late_switch 0.492 | final_entropy 0.470 | kde_nll 0.644
+  control ImageNet-D material   vs val: conflict 0.650 | belief_change 0.696 | late_switch 0.491 | final_entropy 0.441 | kde_nll 0.772
+  control ImageNet-D texture    vs val: conflict 0.734 | belief_change 0.740 | late_switch 0.466 | final_entropy 0.393 | kde_nll 0.865
+
+resnet_simclr: L=4, bandwidth h=0.893 (leave-one-out on reference set)
+  VisAlign AUROC: conflict 0.493 | belief_change 0.544 | late_switch 0.552 | final_entropy 0.546 | kde_nll 0.503
+  control ImageNet-D background vs val: conflict 0.583 | belief_change 0.570 | late_switch 0.488 | final_entropy 0.430 | kde_nll 0.677
+  control ImageNet-D material   vs val: conflict 0.612 | belief_change 0.623 | late_switch 0.484 | final_entropy 0.393 | kde_nll 0.735
+  control ImageNet-D texture    vs val: conflict 0.672 | belief_change 0.676 | late_switch 0.460 | final_entropy 0.318 | kde_nll 0.830
+
+resnet_dino: L=4, bandwidth h=0.843 (leave-one-out on reference set)
+  VisAlign AUROC: conflict 0.450 | belief_change 0.597 | late_switch 0.558 | final_entropy 0.593 | kde_nll 0.533
+  control ImageNet-D background vs val: conflict 0.596 | belief_change 0.601 | late_switch 0.484 | final_entropy 0.406 | kde_nll 0.652
+  control ImageNet-D material   vs val: conflict 0.631 | belief_change 0.643 | late_switch 0.483 | final_entropy 0.352 | kde_nll 0.727
+  control ImageNet-D texture    vs val: conflict 0.706 | belief_change 0.706 | late_switch 0.426 | final_entropy 0.220 | kde_nll 0.855
+
+vit_aim: L=22, bandwidth h=1.061 (leave-one-out on reference set)
+  VisAlign AUROC: conflict 0.376 | belief_change 0.474 | late_switch 0.442 | final_entropy 0.553 | kde_nll 0.369
+  control ImageNet-D background vs val: conflict 0.577 | belief_change 0.587 | late_switch 0.501 | final_entropy 0.490 | kde_nll 0.614
+  control ImageNet-D material   vs val: conflict 0.643 | belief_change 0.696 | late_switch 0.488 | final_entropy 0.467 | kde_nll 0.745
+  control ImageNet-D texture    vs val: conflict 0.718 | belief_change 0.715 | late_switch 0.494 | final_entropy 0.437 | kde_nll 0.824

@@ -1,0 +1,22 @@
+vit_dino       raw_cosine_halves        Q=    VisAlign AUROC=0.651
+vit_dino       typicality_whole         Q=10  VisAlign AUROC=0.407
+vit_dino       consistency_halves       Q=10  VisAlign AUROC=0.578
+vit_dino       combined_max_percentile  Q=10  VisAlign AUROC=0.511
+vit_dino       typicality_whole         Q=20  VisAlign AUROC=0.430
+vit_dino       consistency_halves       Q=20  VisAlign AUROC=0.573
+vit_dino       combined_max_percentile  Q=20  VisAlign AUROC=0.527
+resnet_simclr  raw_cosine_halves        Q=    VisAlign AUROC=0.641
+resnet_simclr  typicality_whole         Q=10  VisAlign AUROC=0.481
+resnet_simclr  consistency_halves       Q=10  VisAlign AUROC=0.612
+resnet_simclr  combined_max_percentile  Q=10  VisAlign AUROC=0.550
+resnet_simclr  typicality_whole         Q=20  VisAlign AUROC=0.522
+resnet_simclr  consistency_halves       Q=20  VisAlign AUROC=0.610
+resnet_simclr  combined_max_percentile  Q=20  VisAlign AUROC=0.581
+resnet_dino    raw_cosine_halves        Q=    VisAlign AUROC=0.690
+resnet_dino    typicality_whole         Q=10  VisAlign AUROC=0.458
+resnet_dino    consistency_halves       Q=10  VisAlign AUROC=0.614
+resnet_dino    combined_max_percentile  Q=10  VisAlign AUROC=0.579
+resnet_dino    typicality_whole         Q=20  VisAlign AUROC=0.458
+resnet_dino    consistency_halves       Q=20  VisAlign AUROC=0.609
+resnet_dino    combined_max_percentile  Q=20  VisAlign AUROC=0.553
+Saved /ewsc/ewsc/repu/trajectory_gaussian/visalign_final_summary.csv

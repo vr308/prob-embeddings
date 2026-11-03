@@ -1,0 +1,27 @@
+
+vit_dino
+  gmm_last_K20                       VisAlign AUROC = 0.703
+  gmm_traj_K20                       VisAlign AUROC = 0.613
+  gmm_last_K50                       VisAlign AUROC = 0.688
+  gmm_traj_K50                       VisAlign AUROC = 0.600
+  gmm_last_K100                      VisAlign AUROC = 0.652
+  gmm_traj_K100                      VisAlign AUROC = 0.552
+  knn_class_entropy (uses labels)    VisAlign AUROC = 0.689
+
+resnet_simclr
+  gmm_last_K20                       VisAlign AUROC = 0.593
+  gmm_traj_K20                       VisAlign AUROC = 0.526
+  gmm_last_K50                       VisAlign AUROC = 0.604
+  gmm_traj_K50                       VisAlign AUROC = 0.498
+  gmm_last_K100                      VisAlign AUROC = 0.676
+  gmm_traj_K100                      VisAlign AUROC = 0.481
+  knn_class_entropy (uses labels)    VisAlign AUROC = 0.751
+
+resnet_dino
+  gmm_last_K20                       VisAlign AUROC = 0.567
+  gmm_traj_K20                       VisAlign AUROC = 0.640
+  gmm_last_K50                       VisAlign AUROC = 0.636
+  gmm_traj_K50                       VisAlign AUROC = 0.492
+  gmm_last_K100                      VisAlign AUROC = 0.633
+  gmm_traj_K100                      VisAlign AUROC = 0.518
+  knn_class_entropy (uses labels)    VisAlign AUROC = 0.660

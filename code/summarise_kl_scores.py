@@ -23,11 +23,13 @@ SCORE_DIR = "/ewsc/ewsc/repu/uncertainty_scores"
 
 # Per-arch VisAlign AUROC (from visalign_crop_disagreement.py runs).
 # Keyed by arch; values are (kl_whole_auroc, disagree_auroc) or None.
+# Earlier crop-disagreement runs used a backbone pipeline that did not match the
+# GPLVM training embeddings, so no VisAlign AUROCs are currently valid.
 VISALIGN_AUROC = {
-    "vit_dino":      (0.391, 0.621),
+    "vit_dino":      None,
     "vit_aim":       None,
     "resnet_dino":   None,
-    "resnet_simclr": (0.521, 0.623),
+    "resnet_simclr": None,
 }
 
 
@@ -83,10 +85,13 @@ def summarise(arch):
 
 
 def main():
+    global SCORE_DIR
     parser = argparse.ArgumentParser()
     parser.add_argument("--arch", default="all",
                         choices=ARCHS + ["all"])
+    parser.add_argument("--score-dir", default=SCORE_DIR)
     args = parser.parse_args()
+    SCORE_DIR = args.score_dir
 
     targets = ARCHS if args.arch == "all" else [args.arch]
     for arch in targets:

@@ -45,23 +45,16 @@ IMAGENETC_CORRUPTIONS = [
 SEVERITIES = [1, 3, 5]
 
 
-def _emb_path(arch_key, dataset):
-    return os.path.join(EMB_DIR, f"reference_embeddings_{arch_key}_{dataset}.pt")
+def _emb_path(arch_key, dataset, emb_dir=EMB_DIR):
+    return os.path.join(emb_dir, f"reference_embeddings_{arch_key}_{dataset}.pt")
 
 
-def _build_datasets(arch_key):
+def _build_datasets(arch_key, emb_dir=EMB_DIR):
     """Return list of (dataset_label, pt_path) to score — val, ImageNet-D and -C."""
-    datasets = [("imagenet_val", _emb_path(arch_key, "imagenet_val"))]
-    for subtype in ["background", "material", "texture"]:
-        datasets.append((
-            f"imagenetd_{subtype}",
-            _emb_path(arch_key, f"imagenetd_{subtype}")
-        ))
-    for corruption in IMAGENETC_CORRUPTIONS:
-        for sev in SEVERITIES:
-            label = f"imagenetc_{corruption}_s{sev}"
-            datasets.append((label, _emb_path(arch_key, f"imagenetc_{corruption}_s{sev}")))
-    return datasets
+    names = (["imagenet_val"]
+             + [f"imagenetd_{s}" for s in ["background", "material", "texture"]]
+             + [f"imagenetc_{c}_s{s}" for c in IMAGENETC_CORRUPTIONS for s in SEVERITIES])
+    return [(n, _emb_path(arch_key, n, emb_dir)) for n in names]
 
 
 @torch.no_grad()
@@ -94,6 +87,8 @@ def main():
                         choices=["resnet_dino", "resnet_simclr", "vit_dino"])
     parser.add_argument("--ckpt", required=True,
                         help="Path to .pt checkpoint file")
+    parser.add_argument("--emb-dir", default=EMB_DIR,
+                        help="Directory holding reference_embeddings_{arch}_{dataset}.pt files")
     parser.add_argument("--out-dir", default="./kl_exports",
                         help="Directory to write CSV files")
     parser.add_argument("--sigma-min", type=float, default=None,
@@ -131,6 +126,7 @@ def main():
         n_heads=hp.get("n_heads", 4),
         n_attn_layers=hp.get("n_attn_layers", 2),
         log_sigma_min=_math.log(sigma_min),
+        decoder_kernel=hp.get("decoder_kernel", "rbf"),
     ).to(device)
     print(f"  sigma_min={sigma_min} ({'from --sigma-min' if args.sigma_min is not None else 'from checkpoint'})")
     model.load_state_dict(ckpt["model_state_dict"])
@@ -139,7 +135,16 @@ def main():
 
     # -- Score each dataset ----------------------------------------------------
     out_path = os.path.join(args.out_dir, f"kl_scores_{args.arch}.csv")
-    datasets = _build_datasets(arch_file_key)
+    datasets = _build_datasets(arch_file_key, args.emb_dir)
+
+    # Centre with the training-set mean (as in training), not each dataset's own mean,
+    # which would erase the mean shift of an OOD set.
+    train_means = None
+    if proj_Vs is not None:
+        train = torch.load(get_arch_manifest(args.arch)["train"], map_location="cpu",
+                           weights_only=False)
+        train_means = [train["layer_embeddings"][l].float().mean(dim=0) for l in layer_names]
+        del train
 
     with open(out_path, "w", newline="") as f:
         writer = csv.writer(f)
@@ -157,8 +162,8 @@ def main():
             # Apply pre-computed PCA projections if needed
             if proj_Vs is not None:
                 projected = []
-                for t, P in zip(layers, proj_Vs):
-                    t_c = t - t.mean(dim=0, keepdim=True)
+                for t, P, m in zip(layers, proj_Vs, train_means):
+                    t_c = t - m
                     projected.append((t_c @ P).float() if P is not None else t_c.float())
                 layers = projected
 
