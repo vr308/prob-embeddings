@@ -1,41 +1,61 @@
-# Probabilistic Embeddings
+# RepU: uncertainty from layer trajectories
 
-Fits a Gaussian Process Latent Variable Model (GPLVM) to ViT-DINO reference embeddings, producing probabilistic (mean + variance) representations per image.
+An image's uncertainty is how unusual its path through the encoder's layers is.
 
-## Files
+1. Embed the image at L layers of a frozen self-supervised encoder.
+2. Put every layer into one shared Q-dimensional coordinate system (GCCA, Q = 10),
+   so the image becomes a trajectory matrix Y (L layers x Q coordinates).
+3. Fit a matrix-normal distribution, vec(Y) ~ N(0, Sigma (x) K), on 1,000 ImageNet reference images.
+   K is the covariance across depth and Sigma the covariance across coordinates
+   (equivalently an ICM multi-output Gaussian process over depth). Closed form, no training.
+4. Score = negative log-likelihood, 0.5 tr(Sigma^-1 Y^T K^-1 Y). Higher = more uncertain.
 
-| File | Description |
-|------|-------------|
-| `gplvm_run.py` | Main script. Trains a GPLVM with point or Bayesian latent variables on z-normalised embeddings. Saves learned latents, reconstructed means/variances, and diagnostic plots. |
-| `uncertainty_analysis.py` | Loads `prob_embeddings.pt` and computes image-level uncertainty scores (trace, mean variance, entropy, max variance). Saves results to `image_uncertainties.pt` and plots to `plots/`. |
-| `load_data.py` | CLI utility to inspect a reference embeddings `.pt` file — prints shapes, metadata, layer names, and optionally a specific sample. |
-| `extract_data.py` | Minimal script to load and spot-check the raw embeddings payload. |
-| `env.yml` | Conda environment with all dependencies. |
+For semantically ambiguous images (VisAlign), a second term scores how much the image's
+four quadrants disagree with each other, under a within-image matrix-normal fitted on clean images.
 
-## Outputs
+Evaluation: AUROC of each shifted set (ImageNet-D, ImageNet-C) against ImageNet val,
+and of VisAlign label 1 (AI-generated hybrids) vs label 0 (real photos).
 
-| File | Description |
-|------|-------------|
-| `prob_embeddings.pt` | Saved GPLVM outputs: latent Z, reconstructed mean/var, loss curve, normalisation stats. |
-| `image_uncertainties.pt` | Per-image uncertainty tensors (N,) for each measure. |
-| `plots/` | Diagnostic figures: reconstruction heatmaps, ELBO loss, R² histogram, latent scatter, uncertainty distributions. |
+## Code (`code/`)
 
-## Setup
+| File | What it does |
+|------|--------------|
+| `repu/data.py` | Embedding locations per encoder, dataset list, loading, AUROC (+ bootstrap) |
+| `repu/model.py` | GCCA alignment, matrix-normal fit, score: the `RepU` class |
+| `repu/quadrant.py` | Quadrant crops and the within-image consistency model |
+| `extract.py` | Per-layer embeddings for every encoder: whole images, or quadrants |
+| `score.py` | Fit on the reference set; per-image scores and AUROC summary for val, ImageNet-D, ImageNet-C |
+| `score_quadrants.py` | Quadrant consistency scores; VisAlign AUROC and an ImageNet-D control |
+| `baselines.py` | L2 norm, feature variance and Gaussian log-likelihood baselines on the final embedding |
+| `figures/` | Paper figures: class frequency in the top 10%, class over-representation, extreme examples |
+
+Encoders: `vit_dino` (ViT-S/16 DINO), `resnet_simclr` (ResNet-50 SimCLR),
+`resnet_dino` (ResNet-50 DINO), `vit_aim` (AIMv2-L/14, mean-pooled tokens).
+
+## Running
 
 ```bash
-conda env create -f env.yml
-conda activate <env-name>
+conda activate prob-emb
+cd code
+python extract.py --arch vit_dino --datasets imagenet_val imagenetd imagenetc --out-dir DIR
+python extract.py --arch vit_dino --quadrants --out-dir DIR
+python score.py --arch vit_dino --out-dir OUT
+python score_quadrants.py --arch vit_dino --out-dir OUT
+python baselines.py --arch vit_dino --out-dir OUT/baselines
 ```
 
-## Usage
+Scripts never overwrite an existing output file.
 
-```bash
-# Train
-python gplvm_run.py --latent-type point
+## Data
 
-# Analyse uncertainty
-python uncertainty_analysis.py
+Embeddings live under `/ewsc/ewsc/repu/` (paths in `repu/data.py`); images under `/ewsc/ewsc/repu/data/`.
+The current deliverable for Sana is `/ewsc/ewsc/repu/uncertainty_scores_v3/`.
 
-# Inspect raw embeddings
-python load_data.py --layer l10 --sample-index 0
-```
+## Open items
+
+- Refit both terms on Sana's new random 1k reference set (`/ewsc/ewsc/repu/reference_sets/`).
+- Fit the quadrant model on quadrants of the reference images (currently fitted on 1,000 held-out ImageNet-val images).
+- `extract.py --arch vit_aim` is not yet verified against Sana's AIMv2 files.
+
+Older work (GPLVM variants, exact GP, LMC, depth-switching and cluster ambiguity terms)
+is in git history at commit `5b53a93`.
