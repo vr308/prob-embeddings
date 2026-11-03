@@ -9,7 +9,8 @@ Outputs (in --out-dir; existing files are never overwritten):
                        auroc_std from 200 bootstrap resamples; both blank for val)
 Higher score = more uncertain.
 
-    python score.py --arch vit_dino --out-dir /ewsc/ewsc/repu/uncertainty_scores_v4
+    python score.py --arch vit_aim --out-dir /ewsc/ewsc/repu/uncertainty_scores_v4 \
+        --ref /ewsc/ewsc/repu/reference_embeddings_vit_aim_random.pt --n-ref 1000
 """
 import argparse
 import multiprocessing as mp
@@ -36,6 +37,7 @@ def main():
     ap.add_argument("--arch", required=True, choices=list(ENCODERS))
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--ref", default=None, help="reference-set embedding file (default: ENCODERS[arch]['ref'])")
+    ap.add_argument("--n-ref", type=int, default=None, help="fit on the first n reference images only")
     ap.add_argument("--q", type=int, default=10)
     ap.add_argument("--workers", type=int, default=6)
     args = ap.parse_args()
@@ -47,8 +49,8 @@ def main():
 
     ref = args.ref or ENCODERS[args.arch]["ref"]
     names = layer_names(ref)
-    STATE.update(arch=args.arch, layers=names, model=RepU(load_layers(ref, names), q=args.q))
-    print(f"{args.arch}: fitted on {ref} (layers {names}, Q={args.q})", flush=True)
+    STATE.update(arch=args.arch, layers=names, model=RepU(load_layers(ref, names, slice(args.n_ref)), q=args.q))
+    print(f"{args.arch}: fitted on {ref} (first {args.n_ref or 'all'} images, layers {names}, Q={args.q})", flush=True)
 
     sets = [d for d in DATASETS if os.path.exists(emb_path(args.arch, d))]
     STATE["val"] = score_set("imagenet_val")[1]
