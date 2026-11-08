@@ -7,9 +7,9 @@ Encoders and layers:
                  layer3[5], layer4[2] (l23, l32, l35, l42), global-average-pooled
   resnet_dino    dino_resnet50; bn3 of the last block of each stage
                  (layer1[2], layer2[3], layer3[5], layer4[2] = l1..l4), global-average-pooled
-  vit_aim        AIMv2-L/14 (cached HF weights); l1..l22 = mean over patch tokens after each block.
-                 NOTE: not verified against Sana's AIMv2 files (uses ImageNet Normalize).
-Transforms: bicubic Resize(256) + CenterCrop(224), no Normalize (except vit_aim);
+  vit_aim        AIMv2-L/14 (aim.v2 load_pretrained); l{n} = mean over tokens after trunk.blocks[n],
+                 n = 1..22; verified against Sana's reference_embeddings_vit_aim_random.pt (cosine 1.0000)
+Transforms: bicubic Resize(256) + CenterCrop(224), no Normalize;
             ImageNet-C is already 224 x 224 (ToTensor only).
 final_embeddings is always the network output.
 
@@ -41,61 +41,32 @@ SIMCLR_URL = ("https://huggingface.co/lightly-ai/simclrv1-imagenet1k-resnet50-1x
               "/resolve/main/resnet50-1x.pth")
 SIMCLR_HOOKS = {"l23": ("layer2", 3), "l32": ("layer3", 2), "l35": ("layer3", 5), "l42": ("layer4", 2)}
 DINO_RESNET_HOOKS = {"l1": ("layer1", 2), "l2": ("layer2", 3), "l3": ("layer3", 5), "l4": ("layer4", 2)}
-AIM_CKPT = ("/ewsc/ewsc/repu/hf_cache/models--apple--aimv2-large-patch14-224/snapshots/"
-            "fcb5093a9c5b3efb7db5acee213849967fd18210/model.safetensors")
 AIM_LAYERS = [f"l{i}" for i in range(1, 23)]
-NORMALIZE = T.Normalize((0.485, 0.456, 0.406), (0.229, 0.224, 0.225))
 BICUBIC = T.InterpolationMode.BICUBIC
 N_QUAD_VAL, N_QUAD_D = 2000, 500
 
 
-def transforms(arch):
+def transforms(arch=None):
     """(whole image, already-224 image, quadrant) transforms."""
-    extra = [NORMALIZE] if arch == "vit_aim" else []
-    return (T.Compose([T.Resize(256, interpolation=BICUBIC), T.CenterCrop(224), T.ToTensor(), *extra]),
-            T.Compose([T.ToTensor(), *extra]),
-            T.Compose([T.Resize((224, 224), interpolation=BICUBIC), T.ToTensor(), *extra]))
+    return (T.Compose([T.Resize(256, interpolation=BICUBIC), T.CenterCrop(224), T.ToTensor()]),
+            T.ToTensor(),
+            T.Compose([T.Resize((224, 224), interpolation=BICUBIC), T.ToTensor()]))
 
 
 class AIMv2(torch.nn.Module):
-    """AIMv2-L with the HF checkpoint remapped to the `aim` package; fills feats per block."""
+    """AIMv2-L/14 via the official aim loader (as in Sana's code); l{n} = mean over tokens after trunk.blocks[n]."""
     def __init__(self, feats):
         super().__init__()
-        from aim.v2.torch.models import aimv2_large
-        from safetensors.torch import load_file
-        self.net, self.feats = aimv2_large(img_size=224), feats
-        self.net.load_state_dict(self._remap(load_file(AIM_CKPT, device="cpu")), strict=False)
-
-    @staticmethod
-    def _remap(hf):
-        sd, qkv = {}, {}
-        top = {"rms_norm.weight": "trunk.post_trunk_norm.weight",
-               "embeddings.patch_embed.weight": "preprocessor.patchifier.proj.weight",
-               "embeddings.patch_embed.bias": "preprocessor.patchifier.proj.bias",
-               "embeddings.rms_norm.weight": "preprocessor.patchifier.norm.weight"}
-        sub = {"rms_norm1.weight": "norm_1.weight", "rms_norm2.weight": "norm_2.weight",
-               "attention.out_proj.weight": "attn.proj.weight", "ffn.up_proj.weight": "mlp.fc1.weight",
-               "ffn.down_proj.weight": "mlp.fc2.weight", "ffn.gate_proj.weight": "mlp.fc3.weight"}
-        for k, v in hf.items():
-            if k in top:
-                sd[top[k]] = v
-            elif k == "embeddings.position_embedding.weight":
-                sd["preprocessor.pos_embed"] = v.unsqueeze(0)
-            elif k.startswith("encoder.layers."):
-                n, rest = k.split(".")[2], ".".join(k.split(".")[3:])
-                if rest in sub:
-                    sd[f"trunk.blocks.{n}.{sub[rest]}"] = v
-                elif rest.startswith("attention.") and rest.split(".")[1] in ("q_proj", "k_proj", "v_proj"):
-                    qkv.setdefault(n, {})[rest.split(".")[1][0]] = v
-        for n, d in qkv.items():
-            sd[f"trunk.blocks.{n}.attn.qkv.weight"] = torch.cat([d["q"], d["k"], d["v"]], 0)
-        return sd
+        from aim.v2.utils import load_pretrained
+        self.net = load_pretrained("aimv2-large-patch14-224", backend="torch")
+        for n in range(1, 23):
+            self.net.trunk.blocks[n].register_forward_hook(
+                lambda m, i, o, k=f"l{n}": feats.__setitem__(k, o.mean(1).float().cpu()))
 
     def forward(self, x):
-        out, blocks = self.net(x, output_features=True)
-        for i, l in enumerate(AIM_LAYERS):
-            self.feats[l] = blocks[i].mean(1).float().cpu()
-        return out.mean(1)
+        out = self.net(x)
+        out = out[0] if isinstance(out, tuple) else out
+        return out.mean(1) if out.dim() == 3 else out
 
 
 def load_model(arch):

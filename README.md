@@ -55,7 +55,6 @@ The current deliverable for Sana is `/ewsc/ewsc/repu/uncertainty_scores_v3/`.
 
 - Refit both terms on Sana's new random 1k reference set (`/ewsc/ewsc/repu/reference_sets/`).
 - Fit the quadrant model on quadrants of the reference images (currently fitted on 1,000 held-out ImageNet-val images).
-- `extract.py --arch vit_aim` is not yet verified against Sana's AIMv2 files.
 
 Older work (GPLVM variants, exact GP, LMC, depth-switching and cluster ambiguity terms)
 is in git history at commit `5b53a93`.

@@ -39,6 +39,7 @@ def main():
     ap.add_argument("--parts", choices=["quadrants", "halves"], default="quadrants")
     ap.add_argument("--emb", default=None, help="part-embedding file (default: quadrant_embeddings_{arch}.pt)")
     ap.add_argument("--ref", default=None, help="whole-image reference file (default: ENCODERS[arch]['ref'])")
+    ap.add_argument("--n-ref", type=int, default=None, help="fit the main model on the first n reference images only")
     ap.add_argument("--fit-emb", default=None, help="reference-set quadrant file to fit the within-image model on")
     ap.add_argument("--q", type=int, default=10)
     args = ap.parse_args()
@@ -51,7 +52,7 @@ def main():
 
     ref = args.ref or ENCODERS[args.arch]["ref"]
     names = layer_names(ref)
-    repu = RepU(load_layers(ref, names), q=args.q)
+    repu = RepU(load_layers(ref, names, slice(args.n_ref)), q=args.q)
 
     pe = torch.load(args.emb or f"{QUAD_DIR}/quadrant_embeddings_{args.arch}.pt",
                     map_location="cpu", weights_only=False)

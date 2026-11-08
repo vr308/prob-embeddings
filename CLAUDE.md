@@ -22,10 +22,10 @@ See `README.md` for the method and file map. This file holds working rules.
 | ViT-S/16 DINO | .714 / .790 / .871 | .820 | .713 |
 | ResNet-50 SimCLR | .708 / .705 / .795 | .669 | .679 |
 | ResNet-50 DINO | .746 / .769 / .866 | .782 | .718 |
-| AIMv2-L/14 (mean-pooled) | .687 / .774 / .858 | .841 | — |
+| AIMv2-L/14 (mean-pooled) | .687 / .774 / .858 | .841 | .682 |
 
 Outputs: /ewsc/ewsc/repu/uncertainty_scores_v4/. Sana's reference embeddings: /ewsc/ewsc/repu/reference_embeddings_{key}_random.pt
-(5,000 images, json order; use --n-ref 1000). AIMv2 quadrants need Sana's AIMv2 extraction code (ours does not match).
+(5,000 images, json order; use --n-ref 1000). extract.py reproduces all four encoders exactly (AIMv2 via aim.v2 load_pretrained).
 
 ## History
 
