@@ -49,12 +49,11 @@ Scripts never overwrite an existing output file.
 ## Data
 
 Embeddings live under `/ewsc/ewsc/repu/` (paths in `repu/data.py`); images under `/ewsc/ewsc/repu/data/`.
-The current deliverable for Sana is `/ewsc/ewsc/repu/uncertainty_scores_v3/`.
+The current deliverable for Sana is `/ewsc/ewsc/repu/uncertainty_scores_v4/` (all models fitted on the first 1,000 images of Sana's random reference set).
 
 ## Open items
 
-- Refit both terms on Sana's new random 1k reference set (`/ewsc/ewsc/repu/reference_sets/`).
-- Fit the quadrant model on quadrants of the reference images (currently fitted on 1,000 held-out ImageNet-val images).
+- How to combine the shift score and the quadrant score into one number.
 
 Older work (GPLVM variants, exact GP, LMC, depth-switching and cluster ambiguity terms)
 is in git history at commit `5b53a93`.
