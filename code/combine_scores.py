@@ -25,7 +25,7 @@ import pandas as pd
 import torch
 from torchvision.datasets import ImageFolder
 
-from repu.data import DATA_DIR, ENCODERS, IMAGENETD_SPLITS, R, auroc, emb_path, layer_names, load_layers
+from repu.data import DATA_DIR, ENCODERS, IMAGENETD_SPLITS, R, auroc, auroc_bootstrap, emb_path, layer_names, load_layers
 from repu.model import RepU
 from repu.quadrant import QUADRANTS, PartConsistency
 
@@ -102,10 +102,11 @@ def main():
         tests += [(f"imagenetd_{c}", ds == f"imagenetd_{c}", val) for c in IMAGENETD_SPLITS]
         for name, pos, neg in tests:
             r = dict(arch=arch, set=name, shift=auroc(s_shift[pos], s_shift[neg]),
-                     quad=auroc(s_quad[pos], s_quad[neg]), combined=auroc(comb[pos], comb[neg]))
+                     quad=auroc(s_quad[pos], s_quad[neg]), combined=auroc(comb[pos], comb[neg]),
+                     combined_std=auroc_bootstrap(comb[pos], comb[neg])[1])
             auc_rows.append(r)
             print(f"{arch:<14} {name:<22} AUROC shift={r['shift']:.3f} quad={r['quad']:.3f} "
-                  f"combined={r['combined']:.3f}", flush=True)
+                  f"combined={r['combined']:.3f} ± {r['combined_std']:.3f}", flush=True)
         groups = [("imagenet_val", val), ("visalign_real", (ds == "visalign") & (lab == 0)),
                   ("visalign_hybrid", (ds == "visalign") & (lab == 1))]
         groups += [(f"imagenetd_{c}", ds == f"imagenetd_{c}") for c in IMAGENETD_SPLITS]
