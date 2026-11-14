@@ -13,7 +13,7 @@ the same way. The larger percentile decides the type of uncertainty:
 Evaluation images (those with quadrant embeddings): 2,000 ImageNet val, VisAlign (200),
 500 per ImageNet-D split. AUROC: VisAlign label 1 vs 0; each ImageNet-D split vs val.
 
-Outputs (results/combined/): routing_auroc.csv, routing_fractions.csv
+Outputs (results/combined/): routing_auroc.csv, routing_fractions.csv (incl. mean/std of the combined score per set)
 
     python combine_scores.py --arch vit_dino resnet_simclr resnet_dino vit_aim
 """
@@ -111,9 +111,10 @@ def main():
         groups += [(f"imagenetd_{c}", ds == f"imagenetd_{c}") for c in IMAGENETD_SPLITS]
         for name, m in groups:
             f = {k: float((route[m] == k).mean()) for k in ("typical", "shift", "ambiguity")}
-            frac_rows.append(dict(arch=arch, set=name, n=int(m.sum()), **f))
+            frac_rows.append(dict(arch=arch, set=name, n=int(m.sum()), **f,
+                                  mean_combined=float(comb[m].mean()), std_combined=float(comb[m].std())))
             print(f"{arch:<14} {name:<22} typical={f['typical']:.2f} shift={f['shift']:.2f} "
-                  f"ambiguity={f['ambiguity']:.2f}", flush=True)
+                  f"ambiguity={f['ambiguity']:.2f}  combined mean={comb[m].mean():.3f} sd={comb[m].std():.3f}", flush=True)
     pd.DataFrame(auc_rows).to_csv(f"{OUT}/routing_auroc.csv", index=False, float_format="%.4f")
     pd.DataFrame(frac_rows).to_csv(f"{OUT}/routing_fractions.csv", index=False, float_format="%.4f")
     print(f"Saved {OUT}/routing_auroc.csv, routing_fractions.csv")
