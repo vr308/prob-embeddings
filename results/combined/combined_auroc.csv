@@ -1,0 +1,9 @@
+arch,set,n_pos,n_neg,shift,quad,combined,quad_wins_pos
+vit_dino,visalign,100,100,0.3804,0.7129,0.6792,0.8500
+vit_dino,imagenetd_background,500,1000,0.7258,0.6273,0.7044,0.4120
+vit_dino,imagenetd_material,500,1000,0.7978,0.4750,0.7545,0.2360
+vit_dino,imagenetd_texture,498,1000,0.8715,0.4758,0.8438,0.1827
+resnet_dino,visalign,100,100,0.4040,0.7181,0.6202,0.8300
+resnet_dino,imagenetd_background,500,1000,0.7589,0.6315,0.7347,0.3560
+resnet_dino,imagenetd_material,500,1000,0.7679,0.4212,0.7007,0.2020
+resnet_dino,imagenetd_texture,498,1000,0.8647,0.4235,0.8109,0.1104
