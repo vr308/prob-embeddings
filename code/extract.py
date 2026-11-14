@@ -122,8 +122,9 @@ def quadrant_items():
     return items
 
 
-def ref_tag(ref_json, n):
-    return os.path.basename(ref_json).replace("imagenet_train_", "").replace(".json", "") + f"_n{n}"
+def ref_tag(ref_json, n, start=0):
+    tag = os.path.basename(ref_json).replace("imagenet_train_", "").replace(".json", "")
+    return tag + (f"_from{start}" if start else "") + f"_n{n}"
 
 
 @torch.no_grad()
@@ -214,14 +215,17 @@ def main():
     ap.add_argument("--datasets", nargs="+", default=[], choices=["imagenet_val", "imagenetd", "imagenetc"])
     ap.add_argument("--quadrants", action="store_true")
     ap.add_argument("--ref-json", default=None, help="one of Sana's reference-set json files")
-    ap.add_argument("--n-ref", type=int, default=1000, help="use the first n images of --ref-json")
+    ap.add_argument("--n-ref", type=int, default=1000, help="use n images of --ref-json")
+    ap.add_argument("--ref-start", type=int, default=0, help="index of the first image used (default 0)")
     args = ap.parse_args()
     os.makedirs(args.out_dir, exist_ok=True)
     net, feats, layers = load_model(args.arch)
     net = net.cuda()
     if args.ref_json and args.quadrants:
-        items = [("imagenet_ref", p, 0) for p in json.load(open(args.ref_json))["paths"][:args.n_ref]]
-        out = os.path.join(args.out_dir, f"quadrant_embeddings_{args.arch}_ref_{ref_tag(args.ref_json, args.n_ref)}.pt")
+        paths = json.load(open(args.ref_json))["paths"][args.ref_start:args.ref_start + args.n_ref]
+        items = [("imagenet_ref", p, 0) for p in paths]
+        tag = ref_tag(args.ref_json, args.n_ref, args.ref_start)
+        out = os.path.join(args.out_dir, f"quadrant_embeddings_{args.arch}_ref_{tag}.pt")
         extract_quadrants(args.arch, net, feats, layers, items, out)
     elif args.ref_json:
         extract_reference(args.arch, net, feats, layers, args.ref_json, args.n_ref, args.out_dir)
