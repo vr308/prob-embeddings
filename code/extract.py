@@ -21,6 +21,8 @@ Quadrants of the reference set (add --quadrants to the line above).
 Quadrants (each quadrant resized to 224 x 224) of VisAlign, 2,000 val images (seed 0)
 and 500 images per ImageNet-D split, one file:
     python extract.py --arch vit_dino --quadrants --out-dir /ewsc/ewsc/repu/trajectory_gaussian/multicrop
+All ImageNet-D images, quadrants (one file):
+    python extract.py --arch vit_dino --quadrants --imagenetd-full --out-dir /ewsc/ewsc/repu/trajectory_gaussian/multicrop
 """
 import argparse
 import json
@@ -214,6 +216,8 @@ def main():
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--datasets", nargs="+", default=[], choices=["imagenet_val", "imagenetd", "imagenetc"])
     ap.add_argument("--quadrants", action="store_true")
+    ap.add_argument("--imagenetd-full", action="store_true",
+                    help="with --quadrants: embed quadrants of all ImageNet-D images (one file)")
     ap.add_argument("--ref-json", default=None, help="one of Sana's reference-set json files")
     ap.add_argument("--n-ref", type=int, default=1000, help="use n images of --ref-json")
     ap.add_argument("--ref-start", type=int, default=0, help="index of the first image used (default 0)")
@@ -229,6 +233,11 @@ def main():
         extract_quadrants(args.arch, net, feats, layers, items, out)
     elif args.ref_json:
         extract_reference(args.arch, net, feats, layers, args.ref_json, args.n_ref, args.out_dir)
+    elif args.quadrants and args.imagenetd_full:
+        items = [(f"imagenetd_{s}", p, 1) for s in IMAGENETD_SPLITS
+                 for p, _ in ImageFolder(f"{DATA_DIR}/ImageNet-D/{s}").samples]
+        out = os.path.join(args.out_dir, f"quadrant_embeddings_{args.arch}_imagenetd_full.pt")
+        extract_quadrants(args.arch, net, feats, layers, items, out)
     elif args.quadrants:
         out = os.path.join(args.out_dir, f"quadrant_embeddings_{args.arch}.pt")
         extract_quadrants(args.arch, net, feats, layers, quadrant_items(), out)

@@ -11,7 +11,8 @@ the same way. The larger percentile decides the type of uncertainty:
   combined = max(percentile_shift, percentile_quad)    (for ranking / AUROC)
 
 Evaluation images (those with quadrant embeddings): 2,000 ImageNet val, VisAlign (200),
-500 per ImageNet-D split. AUROC: VisAlign label 1 vs 0; each ImageNet-D split vs val.
+and all ImageNet-D images if quadrant_embeddings_{arch}_imagenetd_full.pt exists
+(otherwise the 500-per-split subsets). AUROC: VisAlign label 1 vs 0; each ImageNet-D split vs val.
 
 Outputs (results/combined/): routing_auroc.csv, routing_fractions.csv (incl. mean/std of the combined score per set)
 
@@ -96,6 +97,12 @@ def main():
         if not os.path.exists(test_file):
             test_file = f"{QUAD}/multicrop_embeddings_{arch}.pt"
         pe = torch.load(test_file, map_location="cpu", weights_only=False)
+        full_d = f"{QUAD}/quadrant_embeddings_{arch}_imagenetd_full.pt"
+        if os.path.exists(full_d):     # replace the 500-image ImageNet-D subsets with the full splits
+            fd = torch.load(full_d, map_location="cpu", weights_only=False)
+            keep = [i for i, it in enumerate(pe["items"]) if not it[0].startswith("imagenetd_")]
+            pe = {"items": [pe["items"][i] for i in keep] + fd["items"],
+                  **{p: {l: torch.cat([pe[p][l][keep], fd[p][l]]) for l in names} for p in QUADRANTS}}
         items = pe["items"]
         ds = np.array([d for d, _, _ in items])
         lab = np.array([l for _, _, l in items])
