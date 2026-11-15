@@ -104,6 +104,8 @@ def main():
     ap.add_argument("--arch", required=True, choices=list(REF_KEY))
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--limit", type=int, default=None, help="test run: only the first n images per set")
+    ap.add_argument("--corruptions", nargs="+", default=IMAGENETC_CORRUPTIONS,
+                    help="only these corruptions (to split one backbone across several GPUs)")
     args = ap.parse_args()
     out = os.path.join(args.out_dir, args.arch)
     os.makedirs(out, exist_ok=True)
@@ -140,28 +142,43 @@ def main():
         return df
 
     val = run_set("imagenet_val", f"{DATA_DIR}/imagenet/val", False)
-    auc_rows, frac_rows = [], []
-
     def summarise(name, df):
-        frac_rows.append(dict(set=name, n=len(df), **{k: float((df.route == k).mean())
-                                                      for k in ("typical", "shift", "ambiguity")}))
+        """Report one set, then rebuild both summaries from every per-set file on disk, so several
+        processes working on different corruptions of the same backbone never overwrite each other."""
+        f = {k: float((df.route == k).mean()) for k in ("typical", "shift", "ambiguity")}
         if name != "imagenet_val":
-            r = dict(set=name, n=len(df),
-                     **{k: auroc(df[f"score_{k}"].values, val[f"score_{k}"].values)
-                        for k in ("shift", "quad", "combined")},
-                     combined_std=auroc_bootstrap(df.score_combined.values, val.score_combined.values)[1])
-            auc_rows.append(r)
-            print(f"{args.arch:<14} {name:<34} AUROC shift={r['shift']:.3f} quad={r['quad']:.3f} "
-                  f"combined={r['combined']:.3f} ± {r['combined_std']:.3f}   "
-                  f"routed shift={frac_rows[-1]['shift']:.2f} ambiguity={frac_rows[-1]['ambiguity']:.2f}", flush=True)
-        pd.DataFrame(auc_rows).to_csv(os.path.join(out, "routing_summary_auroc.csv"), index=False, float_format="%.4f")
-        pd.DataFrame(frac_rows).to_csv(os.path.join(out, "routing_summary_fractions.csv"), index=False,
-                                       float_format="%.4f")
+            a = {k: auroc(df[f"score_{k}"].values, val[f"score_{k}"].values) for k in ("shift", "quad", "combined")}
+            print(f"{args.arch:<14} {name:<34} AUROC shift={a['shift']:.3f} quad={a['quad']:.3f} "
+                  f"combined={a['combined']:.3f}   routed shift={f['shift']:.2f} ambiguity={f['ambiguity']:.2f}",
+                  flush=True)
+        auc_rows, frac_rows = [], []
+        old = os.path.join(out, "routing_summary_auroc.csv")
+        done = pd.read_csv(old).set_index("set") if os.path.exists(old) else pd.DataFrame()
+        names = ["imagenet_val"] + [f"imagenetc_{c}_s{s}" for c in IMAGENETC_CORRUPTIONS for s in SEVERITIES]
+        for n in names:
+            p = os.path.join(out, f"routing_scores_{n}.csv")
+            if not os.path.exists(p):
+                continue
+            d = df if n == name else pd.read_csv(p)
+            frac_rows.append(dict(set=n, n=len(d), **{k: float((d.route == k).mean())
+                                                      for k in ("typical", "shift", "ambiguity")}))
+            if n != "imagenet_val" and n != name and n in done.index:
+                auc_rows.append(dict(set=n, **done.loc[n].to_dict()))
+            elif n != "imagenet_val":
+                auc_rows.append(dict(set=n, n=len(d),
+                                     **{k: auroc(d[f"score_{k}"].values, val[f"score_{k}"].values)
+                                        for k in ("shift", "quad", "combined")},
+                                     combined_std=auroc_bootstrap(d.score_combined.values, val.score_combined.values)[1]))
+        for fname, rows in (("routing_summary_auroc.csv", auc_rows), ("routing_summary_fractions.csv", frac_rows)):
+            tmp = os.path.join(out, f".{fname}.{os.getpid()}.tmp")
+            pd.DataFrame(rows).to_csv(tmp, index=False, float_format="%.4f")
+            os.replace(tmp, os.path.join(out, fname))
+        return f
 
-    summarise("imagenet_val", val)
-    print(f"{args.arch:<14} imagenet_val routed typical={frac_rows[-1]['typical']:.2f} "
-          f"shift={frac_rows[-1]['shift']:.2f} ambiguity={frac_rows[-1]['ambiguity']:.2f}", flush=True)
-    for c in IMAGENETC_CORRUPTIONS:
+    fv = summarise("imagenet_val", val)
+    print(f"{args.arch:<14} imagenet_val routed typical={fv['typical']:.2f} "
+          f"shift={fv['shift']:.2f} ambiguity={fv['ambiguity']:.2f}", flush=True)
+    for c in args.corruptions:
         for s in SEVERITIES:
             name = f"imagenetc_{c}_s{s}"
             summarise(name, run_set(name, f"{DATA_DIR}/ImageNet-C/{c}/{s}", True))
