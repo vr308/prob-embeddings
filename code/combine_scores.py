@@ -15,7 +15,7 @@ Evaluation images (those with quadrant embeddings): 2,000 ImageNet val, VisAlign
 
 Outputs (results/combined/): routing_auroc.csv, routing_fractions.csv (incl. mean/std of the combined score per set)
 
-    python combine_scores.py --arch vit_dino resnet_simclr resnet_dino vit_aim
+    python combine_scores.py --scores-dir /ewsc/ewsc/repu/uncertainty_scores_v5
 """
 import argparse
 import os
@@ -64,8 +64,16 @@ def percentile(cal, s):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--arch", nargs="+", default=list(ENCODERS))
+    ap.add_argument("--scores-dir", default=None,
+                    help="also write per-image routing scores and summaries here (never overwritten)")
     args = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
+    if args.scores_dir:
+        os.makedirs(args.scores_dir, exist_ok=True)
+        for a in args.arch:
+            p = f"{args.scores_dir}/routing_scores_{a}.csv"
+            if os.path.exists(p):
+                raise FileExistsError(p)
     auc_rows, frac_rows = [], []
     for arch in args.arch:
         ref_file = f"{R}/reference_embeddings_{REF_KEY[arch]}_random.pt"
@@ -96,6 +104,12 @@ def main():
         p_shift, p_quad = percentile(cal_shift, s_shift), percentile(cal_quad, s_quad)
         comb = np.maximum(p_shift, p_quad)
         route = np.where(comb < THRESH, "typical", np.where(p_shift >= p_quad, "shift", "ambiguity"))
+        if args.scores_dir:
+            pd.DataFrame({"dataset": ds, "path": [it[1] for it in items], "label": lab,
+                          "score_shift": s_shift, "score_quad": s_quad,
+                          "percentile_shift": p_shift, "percentile_quad": p_quad,
+                          "score_combined": comb, "route": route}).to_csv(
+                f"{args.scores_dir}/routing_scores_{arch}.csv", index=False, float_format="%.6f")
 
         val = ds == "imagenet_val"
         tests = [("visalign", (ds == "visalign") & (lab == 1), (ds == "visalign") & (lab == 0))]
@@ -119,6 +133,13 @@ def main():
     pd.DataFrame(auc_rows).to_csv(f"{OUT}/routing_auroc.csv", index=False, float_format="%.4f")
     pd.DataFrame(frac_rows).to_csv(f"{OUT}/routing_fractions.csv", index=False, float_format="%.4f")
     print(f"Saved {OUT}/routing_auroc.csv, routing_fractions.csv")
+    if args.scores_dir:
+        for name, rows in (("routing_summary_auroc.csv", auc_rows), ("routing_summary_fractions.csv", frac_rows)):
+            p = f"{args.scores_dir}/{name}"
+            if os.path.exists(p):
+                raise FileExistsError(p)
+            pd.DataFrame(rows).to_csv(p, index=False, float_format="%.4f")
+        print(f"Saved per-image routing scores and summaries to {args.scores_dir}")
 
 
 if __name__ == "__main__":
