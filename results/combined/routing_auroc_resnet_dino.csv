@@ -1,0 +1,5 @@
+arch,set,shift,quad,combined,combined_std
+resnet_dino,visalign,0.4040,0.7181,0.6523,0.0365
+resnet_dino,imagenetd_background,0.7457,0.6534,0.7225,0.0051
+resnet_dino,imagenetd_material,0.7685,0.4208,0.6695,0.0114
+resnet_dino,imagenetd_texture,0.8657,0.4284,0.7827,0.0093

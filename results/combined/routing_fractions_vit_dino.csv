@@ -1,0 +1,7 @@
+arch,set,n,typical,shift,ambiguity,mean_combined,std_combined
+vit_dino,imagenet_val,50000,0.8592,0.0519,0.0889,0.6187,0.2386
+vit_dino,visalign_real,100,0.9400,0.0100,0.0500,0.5420,0.2090
+vit_dino,visalign_hybrid,100,0.8500,0.0100,0.1400,0.6863,0.2121
+vit_dino,imagenetd_background,3145,0.6712,0.1192,0.2095,0.7737,0.1913
+vit_dino,imagenetd_material,573,0.6597,0.2094,0.1309,0.7832,0.1882
+vit_dino,imagenetd_texture,498,0.4438,0.4217,0.1345,0.8645,0.1508

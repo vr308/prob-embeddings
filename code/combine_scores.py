@@ -10,7 +10,8 @@ the same way. The larger percentile decides the type of uncertainty:
   route = shift / ambiguity if max percentile >= THRESH, else typical
   combined = max(percentile_shift, percentile_quad)    (for ranking / AUROC)
 
-Evaluation images (those with quadrant embeddings): 2,000 ImageNet val, VisAlign (200),
+Evaluation images (those with quadrant embeddings): ImageNet val (all 50,000 if
+quadrant_embeddings_{arch}_imagenet_val_full.pt exists, else 2,000), VisAlign (200),
 and all ImageNet-D images if quadrant_embeddings_{arch}_imagenetd_full.pt exists
 (otherwise the 500-per-split subsets). AUROC: VisAlign label 1 vs 0; each ImageNet-D split vs val.
 
@@ -72,9 +73,10 @@ def main():
     if args.scores_dir:
         os.makedirs(args.scores_dir, exist_ok=True)
         for a in args.arch:
-            p = f"{args.scores_dir}/routing_scores_{a}.csv"
-            if os.path.exists(p):
-                raise FileExistsError(p)
+            for p in (f"{args.scores_dir}/routing_scores_{a}.csv", f"{args.scores_dir}/routing_summary_auroc_{a}.csv",
+                      f"{args.scores_dir}/routing_summary_fractions_{a}.csv"):
+                if os.path.exists(p):
+                    raise FileExistsError(p)
     auc_rows, frac_rows = [], []
     for arch in args.arch:
         ref_file = f"{R}/reference_embeddings_{REF_KEY[arch]}_random.pt"
@@ -103,6 +105,13 @@ def main():
             keep = [i for i, it in enumerate(pe["items"]) if not it[0].startswith("imagenetd_")]
             pe = {"items": [pe["items"][i] for i in keep] + fd["items"],
                   **{p: {l: torch.cat([pe[p][l][keep], fd[p][l]]) for l in names} for p in QUADRANTS}}
+        full_val = f"{QUAD}/quadrant_embeddings_{arch}_imagenet_val_full.pt"
+        if os.path.exists(full_val):   # replace the 2,000 val images with all 50,000
+            fv = torch.load(full_val, map_location="cpu", weights_only=False)
+            keep = [i for i, it in enumerate(pe["items"]) if it[0] != "imagenet_val"]
+            pe = {"items": [pe["items"][i] for i in keep] + fv["items"],
+                  **{p: {l: torch.cat([pe[p][l][keep], fv[p][l]]) for l in names} for p in QUADRANTS}}
+            del fv
         items = pe["items"]
         ds = np.array([d for d, _, _ in items])
         lab = np.array([l for _, _, l in items])
@@ -137,15 +146,16 @@ def main():
                                   mean_combined=float(comb[m].mean()), std_combined=float(comb[m].std())))
             print(f"{arch:<14} {name:<22} typical={f['typical']:.2f} shift={f['shift']:.2f} "
                   f"ambiguity={f['ambiguity']:.2f}  combined mean={comb[m].mean():.3f} sd={comb[m].std():.3f}", flush=True)
-    pd.DataFrame(auc_rows).to_csv(f"{OUT}/routing_auroc.csv", index=False, float_format="%.4f")
-    pd.DataFrame(frac_rows).to_csv(f"{OUT}/routing_fractions.csv", index=False, float_format="%.4f")
-    print(f"Saved {OUT}/routing_auroc.csv, routing_fractions.csv")
+    tag = "_".join(args.arch)
+    pd.DataFrame(auc_rows).to_csv(f"{OUT}/routing_auroc_{tag}.csv", index=False, float_format="%.4f")
+    pd.DataFrame(frac_rows).to_csv(f"{OUT}/routing_fractions_{tag}.csv", index=False, float_format="%.4f")
+    print(f"Saved {OUT}/routing_auroc_{tag}.csv, routing_fractions_{tag}.csv")
     if args.scores_dir:
-        for name, rows in (("routing_summary_auroc.csv", auc_rows), ("routing_summary_fractions.csv", frac_rows)):
-            p = f"{args.scores_dir}/{name}"
-            if os.path.exists(p):
-                raise FileExistsError(p)
-            pd.DataFrame(rows).to_csv(p, index=False, float_format="%.4f")
+        for a in args.arch:
+            pd.DataFrame([r for r in auc_rows if r["arch"] == a]).to_csv(
+                f"{args.scores_dir}/routing_summary_auroc_{a}.csv", index=False, float_format="%.4f")
+            pd.DataFrame([r for r in frac_rows if r["arch"] == a]).to_csv(
+                f"{args.scores_dir}/routing_summary_fractions_{a}.csv", index=False, float_format="%.4f")
         print(f"Saved per-image routing scores and summaries to {args.scores_dir}")
 
 

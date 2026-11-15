@@ -21,7 +21,7 @@ Quadrants of the reference set (add --quadrants to the line above).
 Quadrants (each quadrant resized to 224 x 224) of VisAlign, 2,000 val images (seed 0)
 and 500 images per ImageNet-D split, one file:
     python extract.py --arch vit_dino --quadrants --out-dir /ewsc/ewsc/repu/trajectory_gaussian/multicrop
-All ImageNet-D images, quadrants (one file):
+All ImageNet-D (--imagenetd-full) or all ImageNet val (--imagenet-val-full) images, quadrants (one file):
     python extract.py --arch vit_dino --quadrants --imagenetd-full --out-dir /ewsc/ewsc/repu/trajectory_gaussian/multicrop
 """
 import argparse
@@ -218,6 +218,8 @@ def main():
     ap.add_argument("--quadrants", action="store_true")
     ap.add_argument("--imagenetd-full", action="store_true",
                     help="with --quadrants: embed quadrants of all ImageNet-D images (one file)")
+    ap.add_argument("--imagenet-val-full", action="store_true",
+                    help="with --quadrants: embed quadrants of all 50,000 ImageNet val images (one file)")
     ap.add_argument("--ref-json", default=None, help="one of Sana's reference-set json files")
     ap.add_argument("--n-ref", type=int, default=1000, help="use n images of --ref-json")
     ap.add_argument("--ref-start", type=int, default=0, help="index of the first image used (default 0)")
@@ -233,6 +235,10 @@ def main():
         extract_quadrants(args.arch, net, feats, layers, items, out)
     elif args.ref_json:
         extract_reference(args.arch, net, feats, layers, args.ref_json, args.n_ref, args.out_dir)
+    elif args.quadrants and args.imagenet_val_full:
+        items = [("imagenet_val", p, 0) for p, _ in ImageFolder(f"{DATA_DIR}/imagenet/val").samples]
+        out = os.path.join(args.out_dir, f"quadrant_embeddings_{args.arch}_imagenet_val_full.pt")
+        extract_quadrants(args.arch, net, feats, layers, items, out)
     elif args.quadrants and args.imagenetd_full:
         items = [(f"imagenetd_{s}", p, 1) for s in IMAGENETD_SPLITS
                  for p, _ in ImageFolder(f"{DATA_DIR}/ImageNet-D/{s}").samples]

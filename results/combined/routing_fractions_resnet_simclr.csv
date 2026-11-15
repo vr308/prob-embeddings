@@ -1,0 +1,7 @@
+arch,set,n,typical,shift,ambiguity,mean_combined,std_combined
+resnet_simclr,imagenet_val,50000,0.8600,0.0594,0.0805,0.6171,0.2453
+resnet_simclr,visalign_real,100,0.8600,0.0500,0.0900,0.5718,0.2504
+resnet_simclr,visalign_hybrid,100,0.8200,0.0100,0.1700,0.6946,0.2185
+resnet_simclr,imagenetd_background,3145,0.6134,0.1695,0.2172,0.7837,0.2019
+resnet_simclr,imagenetd_material,573,0.8028,0.1536,0.0436,0.6890,0.2146
+resnet_simclr,imagenetd_texture,498,0.6807,0.2791,0.0402,0.7583,0.1997

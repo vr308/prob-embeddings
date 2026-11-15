@@ -1,0 +1,5 @@
+arch,set,shift,quad,combined,combined_std
+vit_dino,visalign,0.3804,0.7129,0.6960,0.0382
+vit_dino,imagenetd_background,0.7143,0.6361,0.6939,0.0043
+vit_dino,imagenetd_material,0.7896,0.4620,0.7062,0.0102
+vit_dino,imagenetd_texture,0.8713,0.4687,0.8150,0.0083
