@@ -1,7 +1,0 @@
-\section{Discussion}
-
-In this work we present \texttt{RepU}, a novel approach for estimating uncertainty in pretrained self-supervised representation learning models. By leveraging intermediate embeddings and measuring their layerwise stability with respect to a reference neighborhood, we obtain an efficient, general uncertainty score that applies across architectures and domains. Empirically, \texttt{RepU} captures a wide range of uncertainty types using a single forward pass. This enables practical use cases such as flagging unreliable samples before downstream inference, improving dataset curation, and auditing pretrained encoders. Importantly, \texttt{RepU} is model-agnostic and requires no retraining or architectural modification.
-
-Our framework has limitations. Choosing intermediate layers to measure stability benefits from architecture awareness to achieve optimal performance; however, prior work on CNN and transformer layer behavior \citep{olah2017feature, ghiasi2022vision, amir2021deep} supports informed selection rather than exhaustive search. In addition, \texttt{RepU} is not probabilistically calibrated. Future work could learn calibrated mappings from instability to confidence.
-
-Overall, our results show that uncertainty in SSL models can be inferred from internal cross-layer dynamics. We expect this insight to be increasingly valuable as pretrained representation models are deployed in real-world and safety-critical settings.
