@@ -16,7 +16,7 @@ four quadrants disagree with each other, under a within-image matrix-normal fitt
 Evaluation: AUROC of each shifted set (ImageNet-D, ImageNet-C) against ImageNet val,
 and of VisAlign label 1 (AI-generated hybrids) vs label 0 (real photos).
 
-## Code (`code/`)
+## Code (`src/`)
 
 | File | What it does |
 |------|--------------|
@@ -36,7 +36,7 @@ Encoders: `vit_dino` (ViT-S/16 DINO), `resnet_simclr` (ResNet-50 SimCLR),
 
 ```bash
 conda activate prob-emb
-cd code
+cd src
 python extract.py --arch vit_dino --datasets imagenet_val imagenetd imagenetc --out-dir DIR
 python extract.py --arch vit_dino --quadrants --out-dir DIR
 python score.py --arch vit_dino --out-dir OUT
